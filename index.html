@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Гонконг · 15–19 декабря 2026 · Гид для двоих</title>
-  <meta name="description" content="Билеты Бангкок–Гонконг (15–19 дек), 4 тихие прогулочные локации с бутик-отелями и 12 нишевых архивов, японских брендов, винтажных сумок и украшений." />
-  <meta property="og:title" content="Гонконг · 15–19 декабря 2026 · Гид для двоих" />
-  <meta property="og:description" content="Прямые ссылки на билеты, 4 тихие прогулочные зоны с бутик-отелями и 12 редких архивных магазинов без ТЦ." />
+  <title>Гонконг · 15–19 декабря 2026 · Цены, Отели, Финансы и Архивы</title>
+  <meta name="description" content="Гонконг на двоих (15–19 дек 2026): дешёвые билеты, честный разбор 4 прогулочных зон и 10 бутик-отелей с ценами, калькулятор бюджета и 12 нишевых архивных магазинов." />
+  <meta property="og:title" content="Гонконг · 15–19 декабря 2026 · Гид, Отели с ценами и Бюджет" />
+  <meta property="og:description" content="Билеты BKK–HKG, 4 тихие прогулочные зоны с ценами за ночь и 4 ночи, калькулятор бюджета на двоих и 12 редких архивных магазинов." />
   <style>
     :root {
       --bg: #f7f5f0;
       --surface: #ffffff;
       --surface-subtle: #f1eee7;
-      --border: #e5e0d5;
+      --border: #e4dfd4;
       --text: #1c1917;
       --text-muted: #57534e;
       --accent: #0f766e;
@@ -23,6 +23,8 @@
       --danger-soft: #fef2f2;
       --success: #15803d;
       --success-soft: #f0fdf4;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
       --shadow: 0 1px 2px rgba(28, 25, 23, 0.04), 0 6px 20px rgba(28, 25, 23, 0.04);
       --radius: 16px;
       --radius-sm: 12px;
@@ -41,9 +43,11 @@
         --accent-text: #042f2e;
         --link: #5eead4;
         --danger: #f87171;
-        --danger-soft: rgba(248, 113, 113, 0.1);
+        --danger-soft: rgba(248, 113, 113, 0.12);
         --success: #4ade80;
-        --success-soft: rgba(74, 222, 128, 0.1);
+        --success-soft: rgba(74, 222, 128, 0.12);
+        --amber: #fbbf24;
+        --amber-soft: rgba(251, 191, 36, 0.12);
         --shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
       }
     }
@@ -60,9 +64,11 @@
       --accent-text: #042f2e;
       --link: #5eead4;
       --danger: #f87171;
-      --danger-soft: rgba(248, 113, 113, 0.1);
+      --danger-soft: rgba(248, 113, 113, 0.12);
       --success: #4ade80;
-      --success-soft: rgba(74, 222, 128, 0.1);
+      --success-soft: rgba(74, 222, 128, 0.12);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.12);
       --shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
     }
 
@@ -103,14 +109,14 @@
     }
 
     .container {
-      max-width: 1020px;
+      max-width: 1060px;
       margin: 0 auto;
-      padding: 20px 16px 56px;
+      padding: 18px 14px 56px;
     }
 
     @media (min-width: 640px) {
       .container {
-        padding: 32px 24px 64px;
+        padding: 28px 24px 64px;
       }
     }
 
@@ -121,7 +127,7 @@
       border-radius: var(--radius);
       padding: 20px;
       box-shadow: var(--shadow);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     @media (min-width: 640px) {
@@ -177,6 +183,13 @@
       font-weight: 600;
     }
 
+    .badge-amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: transparent;
+      font-weight: 600;
+    }
+
     h1 {
       margin: 0 0 8px;
       font-size: 22px;
@@ -186,9 +199,7 @@
     }
 
     @media (min-width: 640px) {
-      h1 {
-        font-size: 26px;
-      }
+      h1 { font-size: 26px; }
     }
 
     h2 {
@@ -217,7 +228,7 @@
       margin: 0;
       color: var(--text-muted);
       font-size: 14px;
-      max-width: 660px;
+      max-width: 680px;
     }
 
     .hero-actions {
@@ -237,8 +248,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 10px 14px;
+      gap: 6px;
+      padding: 9px 14px;
       border-radius: 12px;
       font-size: 13px;
       font-weight: 600;
@@ -246,7 +257,7 @@
       background: var(--surface);
       color: var(--text);
       cursor: pointer;
-      transition: opacity 0.15s ease, border-color 0.15s ease;
+      transition: opacity 0.15s ease, border-color 0.15s ease, background 0.15s ease;
     }
 
     .btn:hover {
@@ -259,8 +270,12 @@
       border-color: var(--accent);
     }
 
-    .btn-primary:hover {
-      opacity: 0.92;
+    .btn-primary:hover { opacity: 0.92; }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 9px;
     }
 
     .weather-note {
@@ -269,9 +284,7 @@
     }
 
     @media (min-width: 768px) {
-      .weather-note {
-        text-align: right;
-      }
+      .weather-note { text-align: right; }
     }
 
     /* Tabs */
@@ -286,7 +299,7 @@
 
     .scroller {
       display: flex;
-      align-items: center;
+      align-items: stretch;
       overflow-x: auto;
       scrollbar-width: none;
       --fade-size: 2.5rem;
@@ -303,39 +316,44 @@
       scroll-padding-inline: var(--fade-size);
     }
 
-    .scroller::-webkit-scrollbar {
-      display: none;
-    }
-
+    .scroller::-webkit-scrollbar { display: none; }
     .scroller.more-start { --fade-start: var(--fade-size); }
     .scroller.more-end { --fade-end: var(--fade-size); }
 
-    @keyframes reveal-fade-start {
-      to { --fade-start: var(--fade-size); }
-    }
-
-    @keyframes hide-fade-end {
-      from { --fade-end: var(--fade-size); }
-    }
+    @keyframes reveal-fade-start { to { --fade-start: var(--fade-size); } }
+    @keyframes hide-fade-end { from { --fade-end: var(--fade-size); } }
 
     [role="tab"] {
       position: relative;
       flex: none;
       white-space: nowrap;
-      padding: 12px 16px;
+      padding: 10px 15px 12px;
       background: transparent;
       border: none;
       font: inherit;
-      font-size: 14px;
-      font-weight: 600;
+      text-align: left;
       color: var(--text-muted);
       cursor: pointer;
       transition: color 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
 
-    [role="tab"]:hover {
-      color: var(--text);
+    .tab-title {
+      font-size: 13.5px;
+      font-weight: 650;
+      line-height: 1.2;
     }
+
+    .tab-sub {
+      font-size: 11.5px;
+      font-weight: 500;
+      opacity: 0.8;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    [role="tab"]:hover { color: var(--text); }
 
     [role="tab"]:focus-visible {
       outline: 2px solid var(--accent);
@@ -366,14 +384,17 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 18px;
       box-shadow: var(--shadow);
     }
 
-    .card-highlight {
-      border-color: var(--accent);
+    @media (min-width: 640px) {
+      .card { padding: 22px; }
     }
 
+    .card-highlight { border-color: var(--accent); }
+
+    .stack-xs { display: flex; flex-direction: column; gap: 5px; }
     .stack-sm { display: flex; flex-direction: column; gap: 8px; }
     .stack-md { display: flex; flex-direction: column; gap: 14px; }
     .stack-lg { display: flex; flex-direction: column; gap: 18px; }
@@ -385,9 +406,7 @@
     }
 
     @media (min-width: 720px) {
-      .grid-2 {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     .grid-3 {
@@ -396,10 +415,8 @@
       gap: 14px;
     }
 
-    @media (min-width: 780px) {
-      .grid-3 {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
+    @media (min-width: 820px) {
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
 
     .grid-4 {
@@ -409,15 +426,11 @@
     }
 
     @media (min-width: 600px) {
-      .grid-4 {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
-    @media (min-width: 900px) {
-      .grid-4 {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
+    @media (min-width: 920px) {
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
 
     .subcard {
@@ -431,9 +444,7 @@
       gap: 12px;
     }
 
-    .subcard-highlight {
-      border-color: var(--accent);
-    }
+    .subcard-highlight { border-color: var(--accent); }
 
     .link-card {
       text-decoration: none;
@@ -468,7 +479,7 @@
 
     .eyebrow {
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 650;
       color: var(--accent);
       display: block;
       margin-bottom: 2px;
@@ -496,10 +507,68 @@
       color: var(--text);
     }
 
-    .callout {
+    /* Price Strip inside Hotel Cards */
+    .price-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .price-main {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .price-night {
+      font-size: 16px;
+      font-weight: 750;
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .price-total {
+      font-size: 13px;
+      font-weight: 650;
+      color: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .price-thb {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .day-story {
       background: var(--surface-subtle);
       border-radius: var(--radius-sm);
       padding: 14px 16px;
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pros-cons {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 720px) {
+      .pros-cons { grid-template-columns: 1fr 1fr; }
+    }
+
+    .callout {
+      background: var(--surface-subtle);
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
       font-size: 13px;
       color: var(--text);
     }
@@ -514,21 +583,42 @@
       border: 1px solid var(--border);
     }
 
+    .callout-amber {
+      background: var(--amber-soft);
+      border: 1px solid var(--border);
+    }
+
+    .pay-block {
+      font-size: 12.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 6px;
+    }
+
+    .pay-yes {
+      color: var(--text);
+    }
+
+    .pay-no {
+      color: var(--text-muted);
+    }
+
     .links-footer {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       padding-top: 10px;
       border-top: 1px solid var(--border);
-      font-size: 13px;
+      font-size: 12.5px;
     }
 
     .links-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       font-weight: 600;
     }
 
@@ -553,9 +643,7 @@
       transition: all 0.15s ease;
     }
 
-    .pill:hover {
-      border-color: var(--accent);
-    }
+    .pill:hover { border-color: var(--accent); }
 
     .pill[aria-pressed="true"] {
       background: var(--accent);
@@ -565,19 +653,133 @@
     }
 
     ul.clean-list {
-      margin: 6px 0 0;
+      margin: 4px 0 0;
       padding-left: 18px;
       color: var(--text-muted);
       font-size: 13px;
     }
 
-    ul.clean-list li {
-      margin-bottom: 4px;
+    ul.clean-list li { margin-bottom: 4px; }
+
+    /* Finance Calculator */
+    .calc-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 13.5px;
+      cursor: pointer;
     }
 
-    .is-hidden {
-      display: none !important;
+    .calc-select:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
     }
+
+    .calc-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 650;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .summary-hero {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .big-total {
+      font-size: 28px;
+      line-height: 1.15;
+      font-weight: 800;
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    @media (min-width: 640px) {
+      .big-total { font-size: 32px; }
+    }
+
+    .bar-track {
+      display: flex;
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--border);
+    }
+
+    .bar-seg-flight { background: #0ea5e9; }
+    .bar-seg-hotel { background: var(--accent); }
+    .bar-seg-daily { background: #f59e0b; }
+    .bar-seg-shop { background: #a855f7; }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 720px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-subtle);
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    tr.is-selected-row {
+      background: var(--accent-soft);
+    }
+
+    .range-input {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .is-hidden { display: none !important; }
 
     footer {
       margin-top: 32px;
@@ -596,11 +798,11 @@
           <div class="badges">
             <span class="badge badge-accent">15 – 19 декабря 2026 (4 ночи / 5 дней)</span>
             <span class="badge">2 взрослых · Бангкок ↔ Гонконг</span>
-            <span class="badge">Спокойный эстетичный ритм</span>
+            <span class="badge badge-amber">Итого бюджет на 2-х: от ~$1 700 до ~$3 400</span>
           </div>
-          <h1>Гонконг для прогулок, бутик-отелей и редких архивов</h1>
+          <h1>Гонконг: где жить, за что платим и как будет выглядеть каждый день</h1>
           <p class="lead">
-            Вылет туда после 09:00, обратно — комфортно под check-out в 11:00–12:00. Тихие зелёные локации на острове Гонконг, где приятно просто выйти из дверей и гулять, плюс инсайдерские архивные бутики, японские бренды, винтажные сумки и авторские украшения без ТЦ и толп.
+            Разбор 4 тихих прогулочных зон и 10 несетевых бутик-отелей с реальными декабрьскими ценами за ночь и за все 4 ночи, честным сравнением «что получаем / за что не переплачиваем», калькулятором общего бюджета и картой 12 редких архивных магазинов.
           </p>
         </div>
 
@@ -613,12 +815,12 @@
               🌓
             </button>
           </div>
-          <span class="weather-note">Декабрь в Гонконге: +16…+21°C, сухо и солнечно</span>
+          <span class="weather-note">Декабрь в Гонконге: +16…+21°C · Курс: $1 ≈ ฿34,5</span>
         </div>
       </div>
     </header>
 
-    <!-- Main Tabs -->
+    <!-- Main Tabs (with prices right on tabs; Itinerary moved to end!) -->
     <main>
       <div class="tablist-wrap">
         <div
@@ -628,31 +830,908 @@
           role="tablist"
           aria-label="Разделы гида по Гонконгу"
         >
-          <button type="button" role="tab" id="tab-flights" aria-selected="true" focusgroupstart>
-            ✈️ Билеты (15–19 дек)
+          <button type="button" role="tab" id="tab-hotels" aria-selected="true" focusgroupstart>
+            <span class="tab-title">🌿 Локации, Отели и Цены</span>
+            <span class="tab-sub">$195–585/ночь · $800–2 340 / 4н</span>
           </button>
-          <button type="button" role="tab" id="tab-hotels" aria-selected="false">
-            🌿 Локации и Отели (4 зоны)
+          <button type="button" role="tab" id="tab-finance" aria-selected="false">
+            <span class="tab-title">💰 Финансы и Суммы</span>
+            <span class="tab-sub">Калькулятор · $1 700–3 400 / 2ч</span>
+          </button>
+          <button type="button" role="tab" id="tab-flights" aria-selected="false">
+            <span class="tab-title">✈️ Билеты (15–19 дек)</span>
+            <span class="tab-sub">$280–520 за двоих туда-обр.</span>
           </button>
           <button type="button" role="tab" id="tab-shops" aria-selected="false">
-            👜 Архивы, Японцы и Винтаж (12)
+            <span class="tab-title">👜 Архивы и Винтаж (12)</span>
+            <span class="tab-sub">Без ТЦ · Японцы, сумки, ювелирка</span>
           </button>
           <button type="button" role="tab" id="tab-itinerary" aria-selected="false">
-            🚶 Маршруты на 5 дней
+            <span class="tab-title">🚶 Идеи прогулок</span>
+            <span class="tab-sub">Опционально · 5 направлений</span>
           </button>
         </div>
       </div>
 
       <div id="panels-container">
 
-        <!-- PANEL 1: FLIGHTS -->
-        <div role="tabpanel" id="panel-flights" aria-labelledby="tab-flights" tabindex="0">
+        <!-- ========================================================= -->
+        <!-- PANEL 1 (DEFAULT): LOCATIONS, HOTELS, PRICES & DAILY VIBE -->
+        <!-- ========================================================= -->
+        <div role="tabpanel" id="panel-hotels" aria-labelledby="tab-hotels" tabindex="0">
+          <div class="panel-inner">
+
+            <!-- Price Orientation Ladder -->
+            <section class="card stack-md">
+              <div class="row-between">
+                <div>
+                  <h2>Ориентир по ценам отелей в Гонконге (15–19 декабря · 4 ночи)</h2>
+                  <p class="muted">Середина декабря — лучший и самый популярный сезон (сухо, +19°C), поэтому цены выше летних. Ниже указаны реальные ориентиры <strong>уже с учётом +13% обязательных сборов Гонконга</strong> (10% service charge + 3% налог HAT).</p>
+                </div>
+                <span class="badge badge-accent">10 несетевых бутиков · 4 зоны</span>
+              </div>
+
+              <div class="grid-3">
+                <div class="subcard">
+                  <div class="stack-xs">
+                    <span class="eyebrow">Уровень 1 · Разумный бутик</span>
+                    <h4>$195 – $275 / ночь</h4>
+                    <div class="price-total">$780 – $1 100 за 4 ночи (~฿27–38k)</div>
+                    <p class="muted"><strong>Отели:</strong> Ying'nFlo, 99 Bonham (будни), the Figo, Little Tai Hang, TUVE.</p>
+                    <p class="muted"><strong>За что платим:</strong> идеальная тихая локация, чистота, дизайн, отсутствие толп. <strong>На чём экономим:</strong> без пафосного лобби, бассейна и швейцаров; в the Figo и TUVE компактные номера (18–22 м²), а вот в <strong>99 Bonham</strong> и <strong>Little Tai Hang</strong> за эти же деньги неожиданно просторно!</p>
+                  </div>
+                </div>
+
+                <div class="subcard subcard-highlight">
+                  <div class="stack-xs">
+                    <span class="eyebrow">Уровень 2 · Простор и «живём как в кино»</span>
+                    <h4>$270 – $420 / ночь</h4>
+                    <div class="price-total">$1 080 – $1 680 за 4 ночи (~฿37–58k)</div>
+                    <p class="muted"><strong>Отели:</strong> The Pottinger, Hotel Madera Hollywood, The Fleming.</p>
+                    <p class="muted"><strong>За что платим:</strong> авторская архитектура из гида Michelin, мрамор/латунь, большие номера (в Madera Hollywood аж 54 м²!), ощущение дорогого бутик-фильма с первой секунды выхода в коридор.</p>
+                  </div>
+                </div>
+
+                <div class="subcard">
+                  <div class="stack-xs">
+                    <span class="eyebrow-muted">Уровень 3 · Приватность и 5★ люкс</span>
+                    <h4>$430 – $585 / ночь</h4>
+                    <div class="price-total">$1 720 – $2 340 за 4 ночи (~฿59–81k)</div>
+                    <p class="muted"><strong>Отели:</strong> The Hari Hong Kong, The Jervois.</p>
+                    <p class="muted"><strong>За что платим:</strong> максимум тишины (в The Jervois 1–2 сьюта на этаже — никого в лифте), премиальный сервис 5★, роскошный лаунж с библиотекой и террасой (The Hari). <strong>Честно:</strong> на улицах вокруг будет та же красота, что и у отелей за $250 — доплата идёт именно за статус и квадратные метры.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="callout callout-danger">
+                <strong style="color:var(--danger)">❌ За что НЕ надо платить (куда не селиться):</strong>
+                отели в <strong>Tsim Sha Tsui (Nathan Rd)</strong> и <strong>Mong Kok</strong> иногда на $50–70/ночь дешевле, но выходя из дверей, вы попадаете в плотную туристическую толпу, шум и узкие тротуары. Экономия $250 за поездку убьёт весь кайф прогулок.
+              </div>
+
+              <!-- Filters: Zone + Budget -->
+              <div class="stack-sm">
+                <div class="filters" role="group" aria-label="Фильтр по зонам">
+                  <span class="muted" style="font-weight:600">Зона:</span>
+                  <button type="button" class="pill zone-filter-btn" data-zone="all" aria-pressed="true">Все 4 зоны</button>
+                  <button type="button" class="pill zone-filter-btn" data-zone="poho" aria-pressed="false">1. PoHo / Sheung Wan ($800–2 340)</button>
+                  <button type="button" class="pill zone-filter-btn" data-zone="taihang" aria-pressed="false">2. Tai Hang / Victoria Park ($920–1 120)</button>
+                  <button type="button" class="pill zone-filter-btn" data-zone="starstreet" aria-pressed="false">3. Starstreet / Wan Chai ($840–2 040)</button>
+                  <button type="button" class="pill zone-filter-btn" data-zone="central" aria-pressed="false">4. Pottinger / Hollywood ($1 080–1 440)</button>
+                </div>
+
+                <div class="filters" role="group" aria-label="Фильтр по цене за 4 ночи">
+                  <span class="muted" style="font-weight:600">Бюджет за 4 ночи:</span>
+                  <button type="button" class="pill tier-filter-btn" data-tier="all" aria-pressed="true">Любой бюджет</button>
+                  <button type="button" class="pill tier-filter-btn" data-tier="opt" aria-pressed="false">До $1 150 (оптимально)</button>
+                  <button type="button" class="pill tier-filter-btn" data-tier="mid" aria-pressed="false">$1 100 – $1 700 (дизайн-простор)</button>
+                  <button type="button" class="pill tier-filter-btn" data-tier="lux" aria-pressed="false">$1 700+ (5★ люкс)</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- ==================================== -->
+            <!-- ZONE 1: POHO / UPPER SHEUNG WAN -->
+            <!-- ==================================== -->
+            <section class="card card-highlight stack-md zone-card" data-zone="poho">
+              <div class="row-between">
+                <div>
+                  <span class="eyebrow">Зона №1 · Главный фаворит под ваш запрос (10/10)</span>
+                  <h3>PoHo &amp; Tai Ping Shan (Upper Sheung Wan)</h3>
+                </div>
+                <div class="badges" style="margin:0">
+                  <span class="badge badge-solid">$195–$585 / ночь</span>
+                  <span class="badge badge-accent">$800–$2 340 за 4 ночи</span>
+                </div>
+              </div>
+
+              <!-- Daily Life Scenario -->
+              <div class="day-story">
+                <strong>☕ Как будет выглядеть ваш день: вышли из дверей — и что дальше?</strong>
+                <p class="muted">
+                  <strong>Утро:</strong> выходите на спокойную улицу с нормальным тротуаром — через 3–4 минуты подъёма по красивым улочкам попадаете на <em>Tai Ping Shan Street</em> и <em>Po Hing Fong</em>. Здесь зелёные деревья, коты на порогах галерей, ни одного ТЦ и лучшие спешелти-кофейни города (<em>Halfway Coffee</em> с фарфоровыми чашками, <em>Barista Jam</em>, <em>Gwee</em>).<br/>
+                  <strong>День:</strong> каждый день можно уходить в новую сторону прямо пешком от двери — на восток к <em>Hollywood Road, PMQ, Tai Kwun</em> и винтажным салонам; вверх в зелёный <em>Ботанический сад и Hong Kong Park</em> (15–20 мин); на запад в атмосферный <em>Sai Ying Pun</em> и на закатную набережную.<br/>
+                  <strong>Вечер:</strong> ужин в камерных бистро, якитори <em>Yardbird</em> или винный бар на тротуаре — и 5 минут спокойной прогулки обратно в отель без такси.
+                </p>
+                <div class="pros-cons">
+                  <div class="callout callout-success">
+                    <strong style="color:var(--success)">✓ Что получится ЛУЧШЕ всего:</strong>
+                    <ul class="clean-list">
+                      <li>Винтажные сумки, оправы и авторская ювелирка (<strong>HULA, BangBang70s, Select 18, Vintage 1961, OBELLERY, okura</strong>) — всё в 3–12 минутах пешком!</li>
+                      <li>Самая высокая плотность эстетичных кофеен, галерей и красивых переулков для прогулок без машин.</li>
+                      <li>Аэропорт-экспресс до станции Hong Kong в 10 мин пешком / 4 мин на такси.</li>
+                    </ul>
+                  </div>
+                  <div class="callout callout-amber">
+                    <strong style="color:var(--amber)">△ Где придётся пойти на компромисс:</strong>
+                    <ul class="clean-list">
+                      <li>Рельеф со ступенями и горками (красиво, как в Лиссабоне, но после 15 000 шагов ноги приятно гудят).</li>
+                      <li>До кластера главных японских архивов (<em>INK, DELstore, Hide &amp; Seek, Luddite</em> в Causeway Bay) — 12 минут на Uber (~$8) или 15 мин на винтажном трамвае.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Hotels in Zone 1 -->
+              <div class="grid-3">
+                <!-- 99 Bonham -->
+                <article class="subcard subcard-highlight hotel-item" data-tier="opt mid" data-hotel-id="99bonham">
+                  <div class="stack-sm">
+                    <div class="row-between">
+                      <h4>99 Bonham</h4>
+                      <span class="badge badge-solid">Лучшая цена/качество</span>
+                    </div>
+                    <span class="mono muted">99 Bonham Strand · 40–45 м² сьюты</span>
+
+                    <div class="price-box">
+                      <div class="price-main">
+                        <span class="price-night">~$205–285 / ночь</span>
+                        <span class="price-total">$820–1 140 / 4н</span>
+                      </div>
+                      <span class="price-thb">~฿28 300 – ฿39 300 за 4 ночи (с налогами +13%)</span>
+                    </div>
+
+                    <div class="pay-block">
+                      <div class="pay-yes"><strong>✓ За что платим:</strong> итальянский дизайн Antonio Citterio, панорамные окна в пол, мраморная ванная, бельё Frette и <strong>реально большой номер 40+ м²</strong> (в 2 раза больше стандарта HK!).</div>
+                      <div class="pay-no"><strong>— Что не получаем:</strong> нет ресторана/бассейна внутри (в этом районе завтрак в 30 секундах в кофейне на углу).</div>
+                    </div>
+                  </div>
+                  <div class="stack-xs">
+                    <button type="button" class="btn btn-sm select-for-calc" data-hotel-id="99bonham">🧮 Подставить в калькулятор</button>
+                    <div class="links-footer">
+                      <div class="links-group">
+                        <a href="https://www.google.com/maps/search/?api=1&query=99+Bonham+Sheung+Wan+Hong+Kong" target="_blank" rel="noopener noreferrer">Карта ↗</a>
+                        <a href="https://www.trip.com/hotels/list?city=58&keyword=99%20Bonham" target="_blank" rel="noopener noreferrer">Trip.com ↗</a>
+                        <a href="https://www.booking.com/searchresults.html?ss=99+Bonham+Hong+Kong&checkin=2026-12-15&checkout=2026-12-19&group_adults=2" target="_blank" rel="noopener noreferrer">Booking ↗</a>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- the Figo -->
+                <article class="subcard hotel-item" data-tier="opt" data-hotel-id="figo">
+                  <div class="stack-sm">
+                    <div class="row-between">
+                      <h4>the Figo</h4>
+                      <span class="badge">Уют 4★ + патио</span>
+                    </div>
+                    <span class="mono muted">77-91 Queen's Rd W · 18–28 м²</span>
+
+                    <div class="price-box">
+                      <div class="price-main">
+                        <span class="price-night">~$215–265 / ночь</span>
+                        <span class="price-total">$860–1 060 / 4н</span>
+                      </div>
+                      <span class="price-thb">~฿29 700 – ฿36 600 за 4 ночи (с налогами +13%)</span>
+                    </div>
+
+                    <div class="pay-block">
+                      <div class="pay-yes"><strong>✓ За что платим:</strong> тихий отель на 4-м этаже с собственным зелёным патио-террасой и бесплатным кофе в лаунже, ровно под лестницами в парк Blake Garden и PoHo.</div>
+                      <div class="pay-no"><strong>— Что не получаем:</strong> базовые номера компактные (~18 м²); если нужен простор, берите Magnolia Suite (+$60/ночь), иначе по цене/площади выгоднее 99 Bonham.</div>
+                    </div>
+                  </div>
+                  <div class="stack-xs">
+                    <button type="button" class="btn btn-sm select-for-calc" data-hotel-id="figo">🧮 Подставить в калькулятор</button>
+                    <div class="links-footer">
+                      <div class="links-group">
+                        <a href="https://www.google.com/maps/search/?api=1&query=the+Figo+Hotel+Sheung+Wan+Hong+Kong" target="_blank" rel="noopener noreferrer">Карта ↗</a>
+                        <a href="https://www.trip.com/hotels/list?city=58&keyword=the%20Figo" target="_blank" rel="noopener noreferrer">Trip.com ↗</a>
+                        <a href="https://www.booking.com/searchresults.html?ss=the+Figo+Hong+Kong&checkin=2026-12-15&checkout=2026-12-19&group_adults=2" target="_blank" rel="noopener noreferrer">Booking ↗</a>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- The Jervois -->
+                <article class="subcard hotel-item" data-tier="lux" data-hotel-id="jervois">
+                  <div class="stack-sm">
+                    <div class="row-between">
+                      <h4>The Jervois</h4>
+                      <span class="badge badge-amber">Люкс-сьюты 5★</span>
+                    </div>
+                    <span class="mono muted">89 Jervois Street · 45–65 м²</span>
+
+                    <div class="price-box">
+                      <div class="price-main">
+                        <span class="price-night">~$480–585 / ночь</span>
+                        <span class="price-total">$1 920–2 340 / 4н</span>
+                      </div>
+                      <span class="price-thb">~฿66 200 – ฿80 700 за 4 ночи (с налогами +13%)</span>
+                    </div>
+
+                    <div class="pay-block">
+                      <div class="pay-yes"><strong>✓ За что платим:</strong> абсолютная приватность (всего 1–2 сьюта на этаже!), французский дизайн Кристиана Лиэгра, своя мини-кухня и ощущение собственной дизайнерской квартиры в центре.</div>
+                      <div class="pay-no"><strong>— Что не получаем:</strong> классический 5★ ресторан/спа-инфраструктуру (это именно формат luxury residence). Вдвое дороже 99 Bonham на соседней улице!</div>
+                    </div>
+                  </div>
+                  <div class="stack-xs">
+                    <button type="button" class="btn btn-sm select-for-calc" data-hotel-id="jervois">🧮 Подставить в калькулятор</button>
+                    <div class="links-footer">
+                      <div class="links-group">
+                        <a href="https://www.google.com/maps/search/?api=1&query=The+Jervois+89+Jervois+Street+Sheung+Wan+Hong+Kong" target="_blank" rel="noopener noreferrer">Карта ↗</a>
+                        <a href="https://www.trip.com/hotels/list?city=58&keyword=The%20Jervois" target="_blank" rel="noopener noreferrer">Trip.com ↗</a>
+                        <a href="https://www.booking.com/searchresults.html?ss=The+Jervois+Hong+Kong&checkin=2026-12-15&checkout=2026-12-19&group_adults=2" target="_blank" rel="noopener noreferrer">Booking ↗</a>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <!-- ==================================== -->
+            <!-- ZONE 2: TAI HANG & VICTORIA PARK -->
+            <!-- ==================================== -->
+            <section class="card stack-md zone-card" data-zone="taihang">
+              <div class="row-between">
+                <div>
+                  <span class="eyebrow">Зона №2 · Самый спокойный «токийский» район + лучшая цена</span>
+                  <h3>Tai Hang &amp; Victoria Park</h3>
+                </div>
+                <div class="badges" style="margin:0">
+                  <span class="badge badge-solid">$230–$280 / ночь</span>
+                  <span class="badge badge-accent">$920–$1 120 за 4 ночи</span>
+                </div>
+              </div>
+
+              <div class="day-story">
+                <strong>🌳 Как будет выглядеть ваш день: вышли из дверей — и что дальше?</strong>
+                <p class="muted">
+                  <strong>Утро:</strong> просыпаетесь в малоэтажной тихой «деревне» за парком, где почти нет туристов и нет автобусов. Вышли — сразу зелёные аллеи огромного <strong>Victoria Park</strong> (ровные дорожки, никаких крутых лестниц!) и тихие кофейни <em>SonneCAD</em> или <em>Fineprint</em> на соседней улочке <em>Wun Sha Street</em>.<br/>
+                  <strong>День:</strong> 7 минут неспешной прогулки <em>насквозь через парк</em> — и вы на тихих модных переулках Causeway Bay (<em>Paterson St, Pak Sha Rd, Haven St</em>), где стоят <strong>все главные японские архивы</strong> (INK, DELstore, Hide &amp; Seek, Luddite). В другую сторону — свежая широкая набережная <em>East Coast Park</em> у воды.<br/>
+                  <strong>Вечер:</strong> ужинаете в культовых локальных бистро Тайхана (<em>Nocino</em>, <em>Second Draft</em>, лапшичные) в абсолютном уюте без толп.
+                </p>
+                <div class="pros-cons">
+                  <div class="callout callout-success">
+                    <strong style="color:var(--success)">✓ Что получится ЛУЧШЕ всего:</strong>
+                    <ul class="clean-list">
+                      <li><strong>Японская мода и авангард</strong> (INK, DELstore, Hide &amp; Seek, Luddite) — прямо пешком через парк!</li>
+                      <li><strong>Самый плоский и мягкий рельеф</strong> для долгих прогулок по парку и набережной без крутых подъёмов.</li>
+                      <li>Лучшие дизайнерские отели 4★ за честные ~$230–275/ночь без наценки Централа.</li>
+                    </ul>
+                  </div>
+                  <div class="callout callout-amber">
+                    <strong style="color:var(--amber)">△ Где придётся пойти на компромисс:</strong>
+                    <ul class="clean-list">
+                      <li>Сам квартал Tai Hang компактный (обходится за 20 минут), поэтому на 2–3-й день за винтажными сумками в PoHo / Сохо нужно проехать 10–12 мин на такси/метро или прокатиться на винтажном трамвае.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <!-- Little Tai Hang -->
+                <article class="subcard subcard-highlight hotel-item" data-tier="opt" data-hotel-id="littletaihang">
+                  <div class="stack-sm">
+                    <div class="row-between">
+                      <h4>Little Tai Hang</h4>
+                      <span class="badge badge-solid">Топ уют за эти деньги</span>
+                    </div>
+                    <span class="mono muted">98 Tung Lo Wan Rd · 28–36 м² · вид на парк/залив</span>
+
+                    <div class="price-box">
+                      <div class="price-main">
+                        <span class="price-night">~$230–270 / ночь</span>
+                        <span class="price-total">$920–1 080 / 4н</span>
+                      </div>
+                      <span class="price-thb">~฿31 700 – ฿37 300 за 4 ночи (с налогами +13%)</span>
+                    </div>
+
+                    <div class="pay-block">
+                      <div class="pay-yes"><strong>✓ За что платим:</strong> красный кирпичный дом напротив крон Victoria Park, светлый скандинавско-ретро интерьер, отличная площадь (~30 м²), в угловых студиях — вид на гавань и зелёная плиточная ванна.</div>
+                      <div class="pay-no"><strong>— Что не получаем:</strong> формата «отель с завтраком-шведским столом» нет, но прямо под домом лучшие завтраки и пекарни Тайхана.</div>
+                    </div>
+                  </div>
+                  <div class="stack-xs">
+                    <button type="button" class="btn btn-sm select-for-calc" data-hotel-id="littletaihang">🧮 Подставить в калькулятор</button>
+                    <div class="links-footer">
+                      <div class="links-group">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Little+Tai+Hang+98+Tung+Lo+Wan+Road+Hong+Kong" target="_blank" rel="noopener noreferrer">Карта ↗</a>
+                        <a href="https://www.trip.com/hotels/list?city=58&keyword=Little%20Tai%20Hang" target="_blank" rel="noopener noreferrer">Trip.com ↗</a>
+                        <a href="https://www.booking.com/searchresults.html?ss=Little+Tai+Hang+Hong+Kong&checkin=2026-12-15&checkout=2026-12-19&group_adults=2" target="_blank" rel="noopener noreferrer">Booking ↗</a>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- TUVE -->
+                <article class="subcard hotel-item" data-tier="opt mid" data-hotel-id="tuve">
+                  <div class="stack-sm">
+                    <div class="row-between">
+                      <h4>TUVE</h4>
+                      <span class="badge badge-accent">Michelin Минимализм</span>
+                    </div>
+                    <span class="mono muted">16 Tsing Fung St · 18–25 м² · 66 номеров</span>
+
+                    <div class="price-box">
+                      <div class="price-main">
+                        <span class="price-night">~$240–280 / ночь</span>
+                        <span class="price-total">$960–1 120 / 4н</span>
+                      </div>
+                      <span class="price-thb">~฿33 100 – ฿38 600 за 4 ночи (с налогами +13%)</span>
+                    </div>
+
+                    <div class="pay-block">
+                      <div class="pay-yes"><strong>✓ За что платим:</strong> культовая архитектурная эстетика (скрытая бронзовая дверь без вывески, бетон, дерево, мрамор, косметика Le Labo), тихая гастро-улочка в 2 мин от Victoria Park и набережной.</div>
+                      <div class="pay-no"><strong>— Что не получаем:</strong> большого простора в базовых номерах Comfort (~18 м²) — если любите разложить 2 чемодана свободно, лучше брать категорию Premier (~25 м²) или Little Tai Hang.</div>
+                    </div>
+                  </div>
+                  <div class="stack-xs">
+                    <button type="button" class="btn btn-sm select-for-calc" data-hotel-id="tuve">🧮 Подставить в калькулятор</button>
+                    <div class="links-footer">
+                      <div class="links-group">
+                        <a href="https://www.google.com/maps/search/?api=1&query=TUVE+Hotel+16+Tsing+Fung+Street+Hong+Kong" target="_blank" rel="noopener noreferrer">Карта ↗</a>
+                        <a href="https://www.trip.com/hotels/list?city=58&keyword=TUVE%20Hong%20Kong" target="_blank" rel="noopener noreferrer">Trip.com ↗</a>
+                        <a href="https://www.booking.com/searchresults.html?ss=TUVE+Hong+Kong&checkin=2026-12-15&checkout=2026-12-19&group_adults=2" target="_blank" rel="noopener noreferrer">Booking ↗</a>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <!-- ==================================== -->
+            <!-- ZONE 3: STARSTREET & UPPER WAN CHAI -->
+            <!-- ==================================== -->
+            <section class="card stack-md zone-card" data-zone="starstreet">
+              <div class="row-between">
+                <div>
+                  <span class="eyebrow-muted">Зона №3 · Середина острова: горный парк + трамвай в обе стороны</span>
+                  <h3>Starstreet Precinct &amp; Upper Wan Chai</h3>
+                </div>
+                <div class="badges" style="margin:0">
+                  <span class="badge">$205–$510 / ночь</span>
+                  <span class="badge">$820–$2 040 за 4 ночи</span>
+                </div>
+              </div>
+
+              <div class="day-story">
+                <strong>🌿 Как будет выглядеть ваш день: вышли из дверей — и что дальше?</strong>
+                <p class="muted">
+                  <strong>Утро:</strong> выходите на тихие улочки <em>Star St, Moon St, Sun St</em> или к историческому кварталу <em>Blue House</em>. Кофе во французской пекарне, заход в концепт-сторы <em>kapok</em> и <em>Monocle</em>.<br/>
+                  <strong>День:</strong> поднимаетесь в <strong>Hong Kong Park</strong> (оранжереи, пруды, тихие дорожки) или выходите на <strong>Bowen Road Trail</strong> — лучшую в Гонконге плоскую тропу в зелени над небоскрёбами, где можно «идти, идти и идти» в тишине. А если нужен шопинг — вы ровно посередине: 8–10 минут до японских архивов Causeway Bay и 10 минут до PoHo/Central.<br/>
+                  <strong>Вечер:</strong> ужин в итальянской остерии или винном бистро на Star Street (без шума ночных баров, они ближе к нижней Lockhart Rd).
+                </p>
+                <div class="pros-cons">
+                  <div class="callout callout-success">
+                    <strong style="color:var(--success)">✓ Что получится ЛУЧШЕ всего:</strong>
+                    <ul class="clean-list">
+                      <li><strong>Лучшие зелёные прогулки:</strong> Hong Kong Park и панорамная тропа Bowen Road прямо над головой.</li>
+                      <li><strong>Идеальный центр между двумя шопинг-полюсами</strong> (одинаково близко и к PoHo, и к Causeway Bay).</li>
+                      <li>Самые кинематографичные дизайн-отели (The Fleming и The Hari).</li>
+                    </ul>
+                  </div>
+                  <div class="callout callout-amber">
+                    <strong style="color:var(--amber)">△ Где придётся пойти на компромисс:</strong>
+                    <ul class="clean-list">
+                      <li>Если выбрать The Fleming или The Hari, первые 200 метров от дверей — это живая деловая улица Wan Chai (не хаос, тротуары широкие, но камерный Starstreet в 5–7 мин пешком). Зато у Ying'nFlo выход сразу на тихую историческую улочку!</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid-3">
+                <!-- Ying'nFlo -->
+                <article class="subcard hotel-item" data-tier="opt" data-hotel-id="yingnflo">
+                  <div class="stack-sm">
+                    <div class="row-between">
+                      <h4>Ying'nFlo, Wan Chai Gap</h4>
+                      <span class="badge badge-solid">Самый выгодный</span>
+                    </div>
+                    <span class="mono muted">3-5 Wan Chai Gap Rd · 22–28 м²</span>
+
+                    <div class="price-box">
+                      <div class="price-main">
+                        <span class="price-night">~$195–235 / ночь</span>
+                        <span class="price-total">$780–940 / 4н</span>
+                      </div>
+                      <span class="price-thb">~฿26 900 – ฿32 400 за 4 ночи (с налогами +13%)</span>
+                    </div>
+
+                    <div class="pay-block">
+                      <div class="pay-yes"><strong>✓ За что платим:</strong> самый приятный выход прямо на тихую улочку у исторического Blue House, подъём к зелёной тропе Bowen Road и 5 минут до Starstreet. Свежий ремонт, чистые номера, лаунж.</div>
+                      <div class="pay-no"><strong>— Что не получаем:</strong> люксовой отделки (дизайн молодежный, бодрый, без мрамора).</div>
+                    </div>
+                  </div>
+                  <div class="stack-xs">
+                    <button type="button" class="btn btn-sm select-for-calc" data-hotel-id="yingnflo">🧮 Подставить в калькулятор</button>
+                    <div class="links-footer">
+                      <div class="links-group">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Ying'nFlo+Wan+Chai+Gap+Road+Hong+Kong" target="_blank" rel="noopener noreferrer">Карта ↗</a>
+                        <a href="https://www.trip.com/hotels/list?city=58&keyword=Ying%27nFlo%20Wan%20Chai" target="_blank" rel="noopener noreferrer">Trip.com ↗</a>
+                        <a href="https://www.booking.com/searchresults.html?ss=Ying%27nFlo+Wan+Chai+Hong+Kong&checkin=2026-12-15&checkout=2026-12-19&group_adults=2" target="_blank" rel="noopener noreferrer">Booking ↗</a>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- The Fleming -->
+                <article class="subcard hotel-item" data-tier="mid" data-hotel-id="fleming">
+                  <div class="stack-sm">
+                    <div class="row-between">
+                      <h4>The Fleming</h4>
+                      <span class="badge badge-accent">Michelin · Кино-вайб</span>
+                    </div>
+                    <span class="mono muted">41 Fleming Rd · 22–36 м² · 66 номеров</span>
+
+                    <div class="price-box">
+                      <div class="price-main">
+                        <span class="price-night">~$340–415 / ночь</span>
+                        <span class="price-total">$1 360–1 660 / 4н</span>
+                      </div>
+                      <span class="price-thb">~฿46 900 – ฿57 300 за 4 ночи (с налогами +13%)</span>
+                    </div>
+
+                    <div class="pay-block">
+                      <div class="pay-yes"><strong>✓ За что платим:</strong> один из самых красивых бутик-отелей Азии в стиле гонконгских паромов 60-х (изумрудные стены, латунь, тёплое дерево, авторский парфюм), рейтинг гостей 9.4/10 и отличная остерия внизу.</div>
+                      <div class="pay-no"><strong>— Что не получаем:</strong> тихого зелёного двора прямо за порогом — Fleming Road оживлённая днём (но в номерах тихо, а до Starstreet 6 мин пешком).</div>
+                    </div>
+                  </div>
+                  <div class="stack-xs">
+                    <button type="button" class="btn btn-sm select-for-calc" data-hotel-id="fleming">🧮 Подставить в калькулятор</button>
+                    <div class="links-footer">
+                      <div class="links-group">
+                        <a href="https://www.google.com/maps/search/?api=1&query=The+Fleming+41+Fleming+Road+Wan+Chai+Hong+Kong" target="_blank" rel="noopener noreferrer">Карта ↗</a>
+                        <a href="https://www.trip.com/hotels/list?city=58&keyword=The%20Fleming" target="_blank" rel="noopener noreferrer">Trip.com ↗</a>
+                        <a href="https://www.booking.com/searchresults.html?ss=The+Fleming+Hong+Kong&checkin=2026-12-15&checkout=2026-12-19&group_adults=2" target="_blank" rel="noopener noreferrer">Booking ↗</a>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- The Hari -->
+                <article class="subcard hotel-item" data-tier="lux" data-hotel-id="hari">
+                  <div class="stack-sm">
+                    <div class="row-between">
+                      <h4>The Hari Hong Kong</h4>
+                      <span class="badge badge-amber">5★ Люкс-дизайн</span>
+                    </div>
+                    <span class="mono muted">330 Lockhart Rd · 25–30 м²</span>
+
+                    <div class="price-box">
+                      <div class="price-main">
+                        <span class="price-night">~$430–510 / ночь</span>
+                        <span class="price-total">$1 720–2 040 / 4н</span>
+                      </div>
+                      <span class="price-thb">~฿59 300 – ฿70 400 за 4 ночи (с налогами +13%)</span>
+                    </div>
+
+                    <div class="pay-block">
+                      <div class="pay-yes"><strong>✓ За что платим:</strong> роскошная эстетика Тары Бернерд (библиотека, бархат, мрамор, открытая зелёная терраса и японский ресторан Zoku внутри), всего 7–8 мин пешком до японских архивов Causeway Bay.</div>
+                      <div class="pay-no"><strong>— Что не получаем:</strong> камерности маленького дома (210 номеров — это уже крупный 5★ дизайн-отель, и выход на оживлённую Lockhart Rd).</div>
+                    </div>
+                  </div>
+                  <div class="stack-xs">
+                    <button type="button" class="btn btn-sm select-for-calc" data-hotel-id="hari">🧮 Подставить в калькулятор</button>
+                    <div class="links-footer">
+                      <div class="links-group">
+                        <a href="https://www.google.com/maps/search/?api=1&query=The+Hari+Hong+Kong" target="_blank" rel="noopener noreferrer">Карта ↗</a>
+                        <a href="https://www.trip.com/hotels/list?city=58&keyword=The%20Hari%20Hong%20Kong" target="_blank" rel="noopener noreferrer">Trip.com ↗</a>
+                        <a href="https://www.booking.com/searchresults.html?ss=The+Hari+Hong+Kong&checkin=2026-12-15&checkout=2026-12-19&group_adults=2" target="_blank" rel="noopener noreferrer">Booking ↗</a>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <!-- ==================================== -->
+            <!-- ZONE 4: HISTORIC POTTINGER & HOLLYWOOD -->
+            <!-- ==================================== -->
+            <section class="card stack-md zone-card" data-zone="central">
+              <div class="row-between">
+                <div>
+                  <span class="eyebrow-muted">Зона №4 · Каменные ступени XIX века, дворы Tai Kwun и Ботанический сад</span>
+                  <h3>Historic Pottinger &amp; Hollywood Road</h3>
+                </div>
+                <div class="badges" style="margin:0">
+                  <span class="badge">$270–$360 / ночь</span>
+                  <span class="badge">$1 080–$1 440 за 4 ночи</span>
+                </div>
+              </div>
+
+              <div class="day-story">
+                <strong>🏛️ Как будет выглядеть ваш день: вышли из дверей — и что дальше?</strong>
+                <p class="muted">
+                  <strong>Утро:</strong> открываете двери — перед вами исторические гранитные ступени <em>Pottinger Street</em> или антикварная <em>Hollywood Road</em>. Через 2 минуты — тихие кирпичные дворы арт-кластера <strong>Tai Kwun</strong>, через 6 минут вверх — <strong>Ботанический сад</strong>.<br/>
+                  <strong>День:</strong> вы буквально живёте внутри главной прогулочной артерии старого Гонконга: прямо напротив дверей — архив <strong>HULA</strong>, за углом — <strong>PMQ / OBELLERY</strong> и <strong>BangBang70s</strong>, а через 5 минут пешком на запад начинается тихий <strong>PoHo</strong>.<br/>
+                  <strong>Вечер:</strong> ужин в Сохо или коктейль во внутреннем дворе Tai Kwun, и 3 минуты до кровати.
+                </p>
+                <div class="pros-cons">
+                  <div class="callout callout-success">
+                    <strong style="color:var(--success)">✓ Что получится ЛУЧШЕ всего:</strong>
+                    <ul class="clean-list">
+                      <li>Максимальная кинематографичность старого Гонконга прямо с порога + Ботанический сад в 6 минутах.</li>
+                      <li>До Airport Express (Hong Kong Station) можно дойти пешком за 8 минут.</li>
+                    </ul>
+                  </div>
+                  <div class="callout callout-amber">
+                    <strong style="color:var(--amber)">△ Где придётся пойти на компромисс:</strong>
+                    <ul class="clean-list">
+                      <li>Это всё же граница Централа — днём здесь оживлённее, чем в PoHo или Tai Hang, а по вечерам в пятницу/субботу в паре кварталов ниже шумят бары Lan Kwai Fong (сами номера тихие, но улица более динамичная).</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <!-- The Pottinger -->
+                <article class="subcard hotel-item" data-tier="mid" data-hotel-id="pottinger">
+                  <div class="stack-sm">
+                    <div class="row-between">
+                      <h4>The Pottinger Hong Kong</h4>
+                      <span class="badge badge-accent">Heritage 5★ · 68 номеров</span>
+                    </div>
+                    <span class="mono muted">74 Queen's Rd Central / 21 Stanley St · 23–33 м²</span>
+
+                    <div class="price-box">
+                      <div class="price-main">
+                        <span class="price-night">~$275–350 / ночь</span>
+                        <span class="price-total">$1 100–1 400 / 4н</span>
+                      </div>
+                      <span class="price-thb">~฿38 000 – ฿48 300 за 4 ночи (с налогами +13%)</span>
+                    </div>
+
+                    <div class="pay-block">
+                      <div class="pay-yes"><strong>✓ За что платим:</strong> классический колониально-гонконгский шарм, камерный масштаб (всего 68 номеров), выход прямо на каменную лестницу Pottinger Street, рейтинг локации 9.7/10.</div>
+                      <div class="pay-no"><strong>— Что не получаем:</strong> больших пространств в базовых Classic (23 м²), и днём у нижнего выхода много офисных прохожих.</div>
+                    </div>
+                  </div>
+                  <div class="stack-xs">
+                    <button type="button" class="btn btn-sm select-for-calc" data-hotel-id="pottinger">🧮 Подставить в калькулятор</button>
+                    <div class="links-footer">
+                      <div class="links-group">
+                        <a href="https://www.google.com/maps/search/?api=1&query=The+Pottinger+Hong+Kong" target="_blank" rel="noopener noreferrer">Карта ↗</a>
+                        <a href="https://www.trip.com/hotels/list?city=58&keyword=The%20Pottinger%20Hong%20Kong" target="_blank" rel="noopener noreferrer">Trip.com ↗</a>
+                        <a href="https://www.booking.com/searchresults.html?ss=The+Pottinger+Hong+Kong&checkin=2026-12-15&checkout=2026-12-19&group_adults=2" target="_blank" rel="noopener noreferrer">Booking ↗</a>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Hotel Madera Hollywood -->
+                <article class="subcard subcard-highlight hotel-item" data-tier="mid" data-hotel-id="madera">
+                  <div class="stack-sm">
+                    <div class="row-between">
+                      <h4>Hotel Madera Hollywood</h4>
+                      <span class="badge badge-solid">Сьюты 54 м² · Напротив HULA</span>
+                    </div>
+                    <span class="mono muted">53-55 Hollywood Road · 54–70 м² · всего 38 сьютов</span>
+
+                    <div class="price-box">
+                      <div class="price-main">
+                        <span class="price-night">~$280–360 / ночь</span>
+                        <span class="price-total">$1 120–1 440 / 4н</span>
+                      </div>
+                      <span class="price-thb">~฿38 600 – ฿49 700 за 4 ночи (с налогами +13%)</span>
+                    </div>
+
+                    <div class="pay-block">
+                      <div class="pay-yes"><strong>✓ За что платим:</strong> <strong>огромные дизайнерские сьюты от 54 м²</strong> с гардеробной и мини-кухней прямо на Hollywood Road (в 20 метрах от HULA и Tai Kwun!), рейтинг чистоты 9.5/10, завтраки в спешелти-кофейне Cupping Room.</div>
+                      <div class="pay-no"><strong>— Что не получаем:</strong> супер-минимализма (интерьер слегка театральный, с отсылками к золотому веку кино).</div>
+                    </div>
+                  </div>
+                  <div class="stack-xs">
+                    <button type="button" class="btn btn-sm select-for-calc" data-hotel-id="madera">🧮 Подставить в калькулятор</button>
+                    <div class="links-footer">
+                      <div class="links-group">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Hotel+Madera+Hollywood+53+Hollywood+Road+Central+Hong+Kong" target="_blank" rel="noopener noreferrer">Карта ↗</a>
+                        <a href="https://www.trip.com/hotels/list?city=58&keyword=Hotel%20Madera%20Hollywood" target="_blank" rel="noopener noreferrer">Trip.com ↗</a>
+                        <a href="https://www.booking.com/searchresults.html?ss=Hotel+Madera+Hollywood+Hong+Kong&checkin=2026-12-15&checkout=2026-12-19&group_adults=2" target="_blank" rel="noopener noreferrer">Booking ↗</a>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+          </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- PANEL 2: FINANCE & BUDGET CALCULATOR -->
+        <!-- ========================================================= -->
+        <div role="tabpanel" id="panel-finance" aria-labelledby="tab-finance" hidden="until-found">
+          <div class="panel-inner">
+
+            <!-- 3 Ready Presets -->
+            <section class="card stack-md">
+              <div class="stack-xs">
+                <h2>Готовые сценарии бюджета (на двоих, 15–19 декабря · 4 ночи / 5 дней)</h2>
+                <p class="muted">Нажмите на любой сценарий, чтобы сразу увидеть разбивку ниже — или соберите свою комбинацию билетов и отеля вручную.</p>
+              </div>
+
+              <div class="grid-3">
+                <button type="button" class="subcard link-card preset-btn" data-flight="hkexpress_bag" data-hotel="99bonham" data-daily="comfort" style="text-align:left;cursor:pointer">
+                  <div class="stack-xs">
+                    <span class="eyebrow">Сценарий 1 · Разумный эстет</span>
+                    <h3>~$2 030 за двоих</h3>
+                    <span class="price-thb">~$1 015 с чел. · ~฿70 000 на двоих</span>
+                    <p class="muted">HK Express (с 1 общим чемоданом) + <strong>99 Bonham</strong> в PoHo (40 м²) + вкусная еда, кофе и такси.</p>
+                  </div>
+                  <span style="font-size:12px;font-weight:600;color:var(--link)">Применить сценарий →</span>
+                </button>
+
+                <button type="button" class="subcard subcard-highlight link-card preset-btn" data-flight="emirates" data-hotel="madera" data-daily="comfort" style="text-align:left;cursor:pointer">
+                  <div class="stack-xs">
+                    <span class="eyebrow">Сценарий 2 · Золотая середина</span>
+                    <h3>~$2 450 за двоих</h3>
+                    <span class="price-thb">~$1 225 с чел. · ~฿84 500 на двоих</span>
+                    <p class="muted"><strong>Emirates A380</strong> (багаж 30 кг и ужин!) + <strong>Madera Hollywood</strong> (сьют 54 м²) или The Pottinger + рестораны и коктейли.</p>
+                  </div>
+                  <span style="font-size:12px;font-weight:600;color:var(--link)">Применить сценарий →</span>
+                </button>
+
+                <button type="button" class="subcard link-card preset-btn" data-flight="emirates" data-hotel="jervois" data-daily="gastro" style="text-align:left;cursor:pointer">
+                  <div class="stack-xs">
+                    <span class="eyebrow-muted">Сценарий 3 · Максимальный кайф</span>
+                    <h3>~$3 650 за двоих</h3>
+                    <span class="price-thb">~$1 825 с чел. · ~฿126 000 на двоих</span>
+                    <p class="muted"><strong>Emirates A380</strong> + <strong>The Jervois</strong> (5★ люкс-сьют в PoHo) + лучшие гастро-рестораны (Yardbird, Mora, бары).</p>
+                  </div>
+                  <span style="font-size:12px;font-weight:600;color:var(--link)">Применить сценарий →</span>
+                </button>
+              </div>
+            </section>
+
+            <!-- Interactive Calculator -->
+            <section class="card stack-md">
+              <h2>Конструктор вашего бюджета</h2>
+
+              <div class="grid-2">
+                <!-- Controls -->
+                <div class="stack-md">
+                  <div>
+                    <label class="calc-label" for="calc-flight">1. Перелёт Бангкок ↔ Гонконг (за 2 взрослых, туда-обратно)</label>
+                    <select id="calc-flight" class="calc-select">
+                      <option value="hkexpress_light" data-cost="330">HK Express (BKK, только ручная кладь 7 кг) — ~$330</option>
+                      <option value="hkexpress_bag" data-cost="390" selected>HK Express (BKK + 1 общий чемодан 20 кг) — ~$390</option>
+                      <option value="gba" data-cost="380">Greater Bay Airlines (BKK, дневной, с багажом) — ~$380</option>
+                      <option value="dmk" data-cost="340">Thai Lion Air / AirAsia (DMK, с 1 чемоданом) — ~$340</option>
+                      <option value="emirates" data-cost="470">Emirates A380 (BKK, багаж 25–30 кг каждому + еда!) — ~$470</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label class="calc-label" for="calc-hotel">2. Отель на 4 ночи (15–19 декабря, уже с налогами +13%)</label>
+                    <select id="calc-hotel" class="calc-select">
+                      <option value="yingnflo" data-night="215" data-zone="Starstreet / Wan Chai">Ying'nFlo, Wan Chai Gap — ~$215/н ($860 за 4н)</option>
+                      <option value="figo" data-night="240" data-zone="PoHo / Sheung Wan">the Figo (PoHo) — ~$240/н ($960 за 4н)</option>
+                      <option value="99bonham" data-night="245" data-zone="PoHo / Sheung Wan" selected>99 Bonham (PoHo, 40+ м²) — ~$245/н ($980 за 4н)</option>
+                      <option value="littletaihang" data-night="250" data-zone="Tai Hang / Victoria Park">Little Tai Hang (у парка, ~30 м²) — ~$250/н ($1 000 за 4н)</option>
+                      <option value="tuve" data-night="260" data-zone="Tai Hang / Victoria Park">TUVE (Michelin минимализм) — ~$260/н ($1 040 за 4н)</option>
+                      <option value="pottinger" data-night="310" data-zone="Pottinger / Central">The Pottinger (Heritage 5★) — ~$310/н ($1 240 за 4н)</option>
+                      <option value="madera" data-night="320" data-zone="Hollywood Rd / Central">Hotel Madera Hollywood (сьют 54 м²) — ~$320/н ($1 280 за 4н)</option>
+                      <option value="fleming" data-night="375" data-zone="Wan Chai / Starstreet">The Fleming (Michelin 60-е) — ~$375/н ($1 500 за 4н)</option>
+                      <option value="hari" data-night="470" data-zone="Wan Chai / Causeway Bay">The Hari Hong Kong (5★ дизайн) — ~$470/н ($1 880 за 4н)</option>
+                      <option value="jervois" data-night="530" data-zone="PoHo / Sheung Wan">The Jervois (5★ люкс-сьюты PoHo) — ~$530/н ($2 120 за 4н)</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label class="calc-label" for="calc-daily">3. Еда, кофе, коктейли, Airport Express и такси (5 дней на двоих)</label>
+                    <select id="calc-daily" class="calc-select">
+                      <option value="calm" data-cost="460">Спокойно (~$92/день на 2-х · $460): кофе, дим-самы, бистро, метро/трамвай + Airport Express</option>
+                      <option value="comfort" data-cost="660" selected>Комфортно (~$132/день на 2-х · $660): спешелти-кофе, хорошие рестораны, бокал вина, Uber по желанию</option>
+                      <option value="gastro" data-cost="1060">Гастро-максимум (~$212/день на 2-х · $1 060): Yardbird, Mora, коктейль-бары (Bar Leone), такси везде</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <div class="row-between">
+                      <label class="calc-label" for="calc-shop" style="margin:0">4. Закладка на шопинг в архивах / винтаже (опционально)</label>
+                      <span id="calc-shop-val" class="mono" style="font-weight:700;color:var(--accent)">$0</span>
+                    </div>
+                    <input id="calc-shop" class="range-input" type="range" min="0" max="2000" step="50" value="0" />
+                    <div class="row-between muted" style="font-size:11.5px">
+                      <span>$0 (только сама поездка)</span>
+                      <span>$1 000</span>
+                      <span>$2 000</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Live Summary -->
+                <div class="summary-hero">
+                  <div class="row-between">
+                    <div>
+                      <span class="eyebrow">Итоговая сумма за поездку (на двоих)</span>
+                      <div id="sum-total-usd" class="big-total">$2 030</div>
+                      <div id="sum-total-thb" class="muted" style="font-weight:600">≈ ฿70 035 бат · ~$1 015 с человека</div>
+                    </div>
+                    <span id="sum-zone-badge" class="badge badge-solid">PoHo / Sheung Wan</span>
+                  </div>
+
+                  <!-- Breakdown list -->
+                  <div class="stack-xs" style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px;font-size:13px">
+                    <div class="row-between">
+                      <span>✈️ Билеты (туда-обратно, 2 чел.)</span>
+                      <strong id="line-flight" class="mono">$390</strong>
+                    </div>
+                    <div class="row-between">
+                      <span id="line-hotel-label">🏨 Отель (4 ночи × $245)</span>
+                      <strong id="line-hotel" class="mono">$980</strong>
+                    </div>
+                    <div class="row-between">
+                      <span>☕ Еда, кофе, транспорт (5 дней)</span>
+                      <strong id="line-daily" class="mono">$660</strong>
+                    </div>
+                    <div id="line-shop-row" class="row-between is-hidden">
+                      <span>👜 Шопинг в архивах и винтаже</span>
+                      <strong id="line-shop" class="mono">$0</strong>
+                    </div>
+                  </div>
+
+                  <!-- Visual Bar -->
+                  <div class="stack-xs">
+                    <div class="bar-track" aria-hidden="true">
+                      <div id="bar-flight" class="bar-seg-flight" style="width:19%"></div>
+                      <div id="bar-hotel" class="bar-seg-hotel" style="width:48%"></div>
+                      <div id="bar-daily" class="bar-seg-daily" style="width:33%"></div>
+                      <div id="bar-shop" class="bar-seg-shop" style="width:0%"></div>
+                    </div>
+                    <div class="legend-row">
+                      <span><i class="dot" style="background:#0ea5e9"></i>Билеты <strong id="pct-flight">19%</strong></span>
+                      <span><i class="dot" style="background:var(--accent)"></i>Отель <strong id="pct-hotel">48%</strong></span>
+                      <span><i class="dot" style="background:#f59e0b"></i>Еда и такси <strong id="pct-daily">33%</strong></span>
+                      <span id="leg-shop" class="is-hidden"><i class="dot" style="background:#a855f7"></i>Шопинг <strong id="pct-shop">0%</strong></span>
+                    </div>
+                  </div>
+
+                  <p class="muted" style="font-size:12px">
+                    <strong>Ориентир цен на месте в Гонконге:</strong> Airport Express туда-обр. ~$30/чел · чашка спешелти-кофе ~$6–7 · завтрак/ланч на двоих ~$28–40 · хороший ужин с напитками на двоих ~$70–110 · такси/Uber по острову ~$7–12 за поездку · трамвай Ding Ding ~$0.40!
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <!-- Master Comparison Table -->
+            <section class="card stack-md">
+              <div class="stack-xs">
+                <h2>Сводная таблица всех 10 отелей (что и сколько стоит в сумме)</h2>
+                <p class="muted">Кликните по любой строке, чтобы сразу подставить отель в калькулятор выше.</p>
+              </div>
+
+              <div class="table-wrap">
+                <table id="compare-table">
+                  <thead>
+                    <tr>
+                      <th>Отель</th>
+                      <th>Зона</th>
+                      <th>Площадь</th>
+                      <th>В сутки (с +13%)</th>
+                      <th>За 4 ночи</th>
+                      <th>Отель + Билеты (2 чел.)</th>
+                      <th>Главная ценность / за что платим</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr data-hotel-id="yingnflo" style="cursor:pointer">
+                      <td><strong>Ying'nFlo Wan Chai Gap</strong></td>
+                      <td>Starstreet / Wan Chai</td>
+                      <td class="mono">22–28 м²</td>
+                      <td class="mono">~$195–235</td>
+                      <td class="mono"><strong>$780–940</strong></td>
+                      <td class="mono">~$1 170–1 330</td>
+                      <td>Самый доступный вход на тихую улицу у парка и Bowen Rd</td>
+                    </tr>
+                    <tr data-hotel-id="99bonham" class="is-selected-row" style="cursor:pointer">
+                      <td><strong>99 Bonham ★</strong></td>
+                      <td>PoHo / Sheung Wan</td>
+                      <td class="mono"><strong>40–45 м²</strong></td>
+                      <td class="mono">~$205–285</td>
+                      <td class="mono"><strong>$820–1 140</strong></td>
+                      <td class="mono">~$1 210–1 530</td>
+                      <td>Топ цена/качество: сьют 40 м² с дизайном в лучшей зоне PoHo</td>
+                    </tr>
+                    <tr data-hotel-id="figo" style="cursor:pointer">
+                      <td><strong>the Figo</strong></td>
+                      <td>PoHo / Sheung Wan</td>
+                      <td class="mono">18–28 м²</td>
+                      <td class="mono">~$215–265</td>
+                      <td class="mono"><strong>$860–1 060</strong></td>
+                      <td class="mono">~$1 250–1 450</td>
+                      <td>Домашний уют + зелёное патио у лестниц в PoHo</td>
+                    </tr>
+                    <tr data-hotel-id="littletaihang" style="cursor:pointer">
+                      <td><strong>Little Tai Hang ★</strong></td>
+                      <td>Tai Hang / Park</td>
+                      <td class="mono">28–36 м²</td>
+                      <td class="mono">~$230–270</td>
+                      <td class="mono"><strong>$920–1 080</strong></td>
+                      <td class="mono">~$1 310–1 470</td>
+                      <td>Тишина у Victoria Park + 7 мин пешком до японских архивов</td>
+                    </tr>
+                    <tr data-hotel-id="tuve" style="cursor:pointer">
+                      <td><strong>TUVE</strong></td>
+                      <td>Tai Hang / Tin Hau</td>
+                      <td class="mono">18–25 м²</td>
+                      <td class="mono">~$240–280</td>
+                      <td class="mono"><strong>$960–1 120</strong></td>
+                      <td class="mono">~$1 350–1 510</td>
+                      <td>Архитектурный Michelin-минимализм, бетон, Le Labo</td>
+                    </tr>
+                    <tr data-hotel-id="pottinger" style="cursor:pointer">
+                      <td><strong>The Pottinger</strong></td>
+                      <td>Pottinger / Central</td>
+                      <td class="mono">23–33 м²</td>
+                      <td class="mono">~$275–350</td>
+                      <td class="mono"><strong>$1 100–1 400</strong></td>
+                      <td class="mono">~$1 490–1 790</td>
+                      <td>Исторический 5★ шарм, выход на гранитные ступени и Tai Kwun</td>
+                    </tr>
+                    <tr data-hotel-id="madera" style="cursor:pointer">
+                      <td><strong>Hotel Madera Hollywood ★</strong></td>
+                      <td>Hollywood Rd / Central</td>
+                      <td class="mono"><strong>54–70 м²</strong></td>
+                      <td class="mono">~$280–360</td>
+                      <td class="mono"><strong>$1 120–1 440</strong></td>
+                      <td class="mono">~$1 510–1 830</td>
+                      <td>Огромный сьют 54 м² прямо напротив HULA и у Tai Kwun</td>
+                    </tr>
+                    <tr data-hotel-id="fleming" style="cursor:pointer">
+                      <td><strong>The Fleming</strong></td>
+                      <td>Wan Chai / Starstreet</td>
+                      <td class="mono">22–36 м²</td>
+                      <td class="mono">~$340–415</td>
+                      <td class="mono"><strong>$1 360–1 660</strong></td>
+                      <td class="mono">~$1 750–2 050</td>
+                      <td>Культовый дизайн 60-х (гид Michelin), рейтинг 9.4/10</td>
+                    </tr>
+                    <tr data-hotel-id="hari" style="cursor:pointer">
+                      <td><strong>The Hari Hong Kong</strong></td>
+                      <td>Wan Chai / CWB</td>
+                      <td class="mono">25–30 м²</td>
+                      <td class="mono">~$430–510</td>
+                      <td class="mono"><strong>$1 720–2 040</strong></td>
+                      <td class="mono">~$2 110–2 430</td>
+                      <td>5★ люкс с библиотекой, террасой и ресторанами внутри</td>
+                    </tr>
+                    <tr data-hotel-id="jervois" style="cursor:pointer">
+                      <td><strong>The Jervois</strong></td>
+                      <td>PoHo / Sheung Wan</td>
+                      <td class="mono"><strong>45–65 м²</strong></td>
+                      <td class="mono">~$480–585</td>
+                      <td class="mono"><strong>$1 920–2 340</strong></td>
+                      <td class="mono">~$2 310–2 730</td>
+                      <td>Максимум приватности: 1–2 люкс-сьюта на этаже в PoHo</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+          </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- PANEL 3: FLIGHTS -->
+        <!-- ========================================================= -->
+        <div role="tabpanel" id="panel-flights" aria-labelledby="tab-flights" hidden="until-found">
           <div class="panel-inner">
             <section class="card stack-md">
               <div class="stack-sm">
-                <h2>Куда нажать, чтобы купить дешевле всего</h2>
+                <h2>Куда нажать, чтобы купить билеты дешевле всего (15–19 декабря, 2 чел.)</h2>
                 <p class="muted">
-                  Во всех ссылках ниже уже подставлены актуальные даты <strong>15.12.2026 — 19.12.2026</strong>, <strong>2 взрослых</strong>, прямые рейсы. Для азиатских лоукостов (HK Express, Greater Bay Airlines) самые низкие цены без накруток обычно даёт <strong>Trip.com</strong> или прямой сайт авиакомпании.
+                  Во всех ссылках уже подставлены даты <strong>15.12.2026 — 19.12.2026</strong>, <strong>2 взрослых</strong>, прямые рейсы. Для азиатских лоукостов самые низкие цены без наценок обычно на <strong>Trip.com</strong> или напрямую на сайте авиакомпании.
                 </p>
               </div>
 
@@ -706,14 +1785,13 @@
             <section class="card stack-md">
               <div class="row-between">
                 <div>
-                  <h2>Идеальные прямые рейсы под ваш график</h2>
-                  <p class="muted">Check-out в отелях Гонконга обычно в 11:00–12:00 · Airport Express до HKG идёт ровно 24 минуты</p>
+                  <h2>Лучшие прямые рейсы под ваш график (туда после 09:00 · обратно под check-out)</h2>
+                  <p class="muted">Check-out в Гонконге обычно в 11:00–12:00 · Airport Express до HKG идёт 24 минуты</p>
                 </div>
                 <span class="badge badge-accent">Перелёт ~2ч 45м – 3ч 05м</span>
               </div>
 
               <div class="grid-2">
-                <!-- HK Express -->
                 <article class="subcard">
                   <div class="stack-md">
                     <div class="row-between">
@@ -721,26 +1799,32 @@
                         <span class="eyebrow">Вариант 1 · Самый дешёвый из BKK</span>
                         <h3>HK Express (лоукост Cathay)</h3>
                       </div>
-                      <span class="badge mono">~$140–190 / чел.</span>
+                      <span class="badge mono">$280–380 за 2-х</span>
+                    </div>
+                    <div class="price-box">
+                      <div class="price-main">
+                        <span class="price-night">~$140–190 / чел.</span>
+                        <span class="price-total">~$390 за 2-х с 1 чемоданом</span>
+                      </div>
+                      <span class="price-thb">~฿9 700 – ฿13 500 за двоих туда-обратно</span>
                     </div>
                     <div class="stack-sm">
                       <div class="leg-box">
                         <div class="leg-title">Туда · Вт, 15 декабря</div>
-                        <div class="muted"><strong>UO 705</strong> · <span class="mono">10:40 BKK → 14:35 HKG</span> (или дневной <span class="mono">12:00 → 15:55</span>). Выспитесь и приедете в отель ровно к заселению (15:00).</div>
+                        <div class="muted"><strong>UO 705</strong> · <span class="mono">10:40 BKK → 14:35 HKG</span> (или <span class="mono">12:00 → 15:55</span>). Приезжаете ровно к заселению (15:00).</div>
                       </div>
                       <div class="leg-box">
                         <div class="leg-title">Обратно · Сб, 19 декабря</div>
-                        <div class="muted"><strong>UO 702</strong> · <span class="mono">16:55 HKG → 19:00 BKK</span>. Идеально под выезд из отеля в 12:00: неспешный кофе, в 14:00 выезд в аэропорт.</div>
+                        <div class="muted"><strong>UO 702</strong> · <span class="mono">16:55 HKG → 19:00 BKK</span>. Выехали в 12:00, не спеша выпили кофе и в 14:00 поехали в аэропорт.</div>
                       </div>
                     </div>
                   </div>
                   <div class="links-footer">
-                    <span class="muted">Ручная кладь 7 кг в базе, багаж +$25–35</span>
+                    <span class="muted">Ручная кладь 7 кг в базе</span>
                     <a href="https://www.hkexpress.com/en/flights-from-hong-kong-to-bangkok" target="_blank" rel="noopener noreferrer"><strong>Сайт HK Express ↗</strong></a>
                   </div>
                 </article>
 
-                <!-- Emirates -->
                 <article class="subcard subcard-highlight">
                   <div class="stack-md">
                     <div class="row-between">
@@ -748,66 +1832,71 @@
                         <span class="eyebrow">Вариант 2 · Секретный лайфхак (A380 + багаж!)</span>
                         <h3>Emirates (прямой рейс BKK–HKG)</h3>
                       </div>
-                      <span class="badge badge-solid mono">~$210–260 / чел.</span>
+                      <span class="badge badge-solid mono">$420–520 за 2-х</span>
+                    </div>
+                    <div class="price-box">
+                      <div class="price-main">
+                        <span class="price-night">~$210–260 / чел.</span>
+                        <span class="price-total">Багаж 25–30 кг каждому!</span>
+                      </div>
+                      <span class="price-thb">~฿14 500 – ฿18 000 за двоих (ужин и вино включены)</span>
                     </div>
                     <div class="stack-sm">
                       <div class="leg-box">
                         <div class="leg-title">Туда · Вт, 15 декабря</div>
-                        <div class="muted"><strong>EK 384</strong> · <span class="mono">13:45 / 14:00 BKK → 17:40 HKG</span> на двухэтажном Airbus A380. Комфортный вылет без раннего подъёма.</div>
+                        <div class="muted"><strong>EK 384</strong> · <span class="mono">13:45 / 14:00 BKK → 17:40 HKG</span> на двухэтажном Airbus A380.</div>
                       </div>
                       <div class="leg-box">
                         <div class="leg-title">Обратно · Сб, 19 декабря</div>
-                        <div class="muted"><strong>EK 385</strong> · <span class="mono">21:00 / 21:30 HKG → 23:15 BKK</span>. После check-out в 12:00 оставляете чемоданы на ресепшене и гуляете весь 5-й день!</div>
+                        <div class="muted"><strong>EK 385</strong> · <span class="mono">21:00 / 21:30 HKG → 23:15 BKK</span>. После check-out в 12:00 чемоданы в отеле — у вас полноценный 5-й день!</div>
                       </div>
                     </div>
                   </div>
                   <div class="links-footer">
-                    <span class="muted">✓ Багаж 25–30 кг, ужин и напитки включены</span>
+                    <span class="muted">Всего на ~$80 дороже лоукоста с багажом за двоих</span>
                     <a href="https://www.emirates.com/english/destinations/bkk/hkg/flights-from-bangkok-to-hong-kong/" target="_blank" rel="noopener noreferrer"><strong>Сайт Emirates ↗</strong></a>
                   </div>
                 </article>
 
-                <!-- Greater Bay -->
                 <article class="subcard">
                   <div class="stack-md">
                     <div class="row-between">
                       <div>
-                        <span class="eyebrow-muted">Вариант 3 · Баланс цены и дневного времени</span>
-                        <h3>Greater Bay Airlines (из BKK)</h3>
+                        <span class="eyebrow-muted">Вариант 3 · Дневной баланс (BKK)</span>
+                        <h3>Greater Bay Airlines</h3>
                       </div>
-                      <span class="badge mono">~$150–210 / чел.</span>
+                      <span class="badge mono">$300–420 за 2-х</span>
                     </div>
                     <div class="stack-sm">
                       <div class="leg-box">
                         <div class="leg-title">Туда · Вт, 15 декабря</div>
-                        <div class="muted"><strong>HB 282 / HB 284</strong> · дневные вылеты из Бангкока после <span class="mono">11:00</span> или <span class="mono">14:00 BKK</span>.</div>
+                        <div class="muted"><strong>HB 282 / HB 284</strong> · дневные вылеты после <span class="mono">11:00</span> или <span class="mono">14:00 BKK</span>.</div>
                       </div>
                       <div class="leg-box">
                         <div class="leg-title">Обратно · Сб, 19 декабря</div>
-                        <div class="muted"><strong>HB 283</strong> · вылет около <span class="mono">15:00–16:20 HKG</span>, отличная стыковка с check-out в полдень.</div>
+                        <div class="muted"><strong>HB 283</strong> · вылет около <span class="mono">15:00–16:20 HKG</span>.</div>
                       </div>
                     </div>
                   </div>
                   <div class="links-footer">
-                    <span class="muted">Часто выгоднее HK Express, если нужен багаж</span>
+                    <span class="muted">~$150–210 / чел. · удобно с багажом</span>
                     <a href="https://www.greaterbay-airlines.com/th/en_TH/book/flying-with-us/flight-schedule.html" target="_blank" rel="noopener noreferrer"><strong>Сайт Greater Bay ↗</strong></a>
                   </div>
                 </article>
 
-                <!-- AirAsia / Lion Air -->
                 <article class="subcard">
                   <div class="stack-md">
                     <div class="row-between">
                       <div>
-                        <span class="eyebrow-muted">Вариант 4 · Если удобнее аэропорт DMK</span>
+                        <span class="eyebrow-muted">Вариант 4 · Из Донмыанга (DMK)</span>
                         <h3>Thai Lion Air / Thai AirAsia</h3>
                       </div>
-                      <span class="badge mono">~$140–185 / чел.</span>
+                      <span class="badge mono">$280–370 за 2-х</span>
                     </div>
                     <div class="stack-sm">
                       <div class="leg-box">
                         <div class="leg-title">Туда · Вт, 15 декабря</div>
-                        <div class="muted"><strong>SL 360</strong> (<span class="mono">09:15 DMK → 13:00 HKG</span>) или <strong>FD 508</strong> (<span class="mono">10:15 DMK → 14:00 HKG</span>).</div>
+                        <div class="muted"><strong>SL 360</strong> (<span class="mono">09:15 DMK → 13:00 HKG</span>) или <strong>FD 508</strong> (<span class="mono">10:15 → 14:00</span>).</div>
                       </div>
                       <div class="leg-box">
                         <div class="leg-title">Обратно · Сб, 19 декабря</div>
@@ -816,7 +1905,7 @@
                     </div>
                   </div>
                   <div class="links-footer">
-                    <span class="muted">Вылет и прилёт в старом аэропорту DMK</span>
+                    <span class="muted">~$140–185 / чел. · старый аэропорт DMK</span>
                     <div class="links-group">
                       <a href="https://www.airasia.com/en/gb" target="_blank" rel="noopener noreferrer">AirAsia ↗</a>
                       <a href="https://www.lionairthai.com/en/" target="_blank" rel="noopener noreferrer">Lion Air ↗</a>
@@ -824,342 +1913,20 @@
                   </div>
                 </article>
               </div>
-
-              <div class="callout">
-                <strong>Совет перед покупкой:</strong> если планируете покупать в Гонконге архивную одежду, обувь или винтажные сумки, сравните цену HK Express <em>с доплатой за чемодан</em> против <strong>Emirates</strong> (или Cathay Pacific / Hong Kong Airlines) — с багажом разница часто всего $20–40 на человека, а комфорт на A380 несопоставим.
-              </div>
             </section>
           </div>
         </div>
 
-        <!-- PANEL 2: LOCATIONS & HOTELS -->
-        <div role="tabpanel" id="panel-hotels" aria-labelledby="tab-hotels" hidden="until-found">
-          <div class="panel-inner">
-            <section class="card stack-md">
-              <div class="row-between">
-                <h2>4 прогулочные зоны (и куда точно НЕ надо)</h2>
-                <span class="badge badge-accent">Остров Гонконг</span>
-              </div>
-              <p class="muted">
-                На острове Гонконг отличные широкие тротуары, зелёные парки и удобные переходы, но всё решает микрорайон. В правильной зоне вы просто выходите из дверей отеля — и все 5 дней гуляете в разные стороны в удовольствие.
-              </p>
-
-              <div class="grid-2">
-                <div class="callout callout-danger stack-sm">
-                  <strong style="color:var(--danger)">❌ Куда селиться НЕ стоит</strong>
-                  <p class="muted">
-                    <strong>Tsim Sha Tsui (Nathan Road)</strong>, <strong>Mong Kok</strong>, <strong>барный нижний Wan Chai</strong> и <strong>эпицентр Causeway Bay (у Sogo)</strong> — это туристический хаос, зазывалы, тесные толпы и шумные трассы.
-                  </p>
-                </div>
-                <div class="callout callout-success stack-sm">
-                  <strong style="color:var(--success)">✓ Наша стратегия: 4 камерных анклава</strong>
-                  <p class="muted">
-                    Малоэтажные зелёные улицы, спешелти-кофейни и парки у дома. Все отели ниже <strong>несетевые (или камерные до ~70 номеров)</strong>, чистые и дизайнерские — от оптимальных 4★ до бутиков уровня люкс.
-                  </p>
-                </div>
-              </div>
-
-              <div class="filters" role="group" aria-label="Фильтр локаций">
-                <button type="button" class="pill zone-filter-btn" data-zone="all" aria-pressed="true">Все 4 зоны</button>
-                <button type="button" class="pill zone-filter-btn" data-zone="poho" aria-pressed="false">1. PoHo / Upper Sheung Wan (Топ)</button>
-                <button type="button" class="pill zone-filter-btn" data-zone="starstreet" aria-pressed="false">2. Starstreet &amp; Hong Kong Park</button>
-                <button type="button" class="pill zone-filter-btn" data-zone="taihang" aria-pressed="false">3. Tai Hang &amp; Victoria Park</button>
-                <button type="button" class="pill zone-filter-btn" data-zone="central" aria-pressed="false">4. Historic Pottinger &amp; Tai Kwun</button>
-              </div>
-            </section>
-
-            <!-- Zone 1 -->
-            <section class="card card-highlight stack-md zone-card" data-zone="poho">
-              <div class="row-between">
-                <div>
-                  <span class="eyebrow">Зона №1 · Идеальное попадание 10/10</span>
-                  <h3>PoHo &amp; Tai Ping Shan (Upper Sheung Wan)</h3>
-                </div>
-                <span class="badge badge-solid">Бруклин Гонконга</span>
-              </div>
-
-              <div class="grid-2">
-                <div class="stack-sm">
-                  <strong>Что вокруг, когда выходишь из отеля</strong>
-                  <p class="muted">
-                    Самый эстетский, тихий и живой квартал без ТЦ. Зелёные улочки со ступенями (<em>Tai Ping Shan St, Po Hing Fong, Shin Hing St, Tung St</em>), парк <em>Blake Garden</em>, храм <em>Man Mo Temple</em> с витыми благовониями, уличные коты и лучшие кофейни (<em>Halfway Coffee, Gwee, Barista Jam</em>).
-                  </p>
-                </div>
-                <div class="stack-sm">
-                  <strong>Куда гулять 5 дней в разные стороны</strong>
-                  <ul class="clean-list">
-                    <li><strong>На восток:</strong> Hollywood Rd → PMQ → Tai Kwun и галереи Сохо (10–15 мин).</li>
-                    <li><strong>Вверх в зелень:</strong> Ботанический сад и Hong Kong Park (15–20 мин).</li>
-                    <li><strong>На запад:</strong> Sai Ying Pun (Third St) и закатная набережная залива.</li>
-                    <li><strong>У дома:</strong> винтаж <em>Select 18, Vintage 1961, HULA, BangBang70s, okura</em>.</li>
-                  </ul>
-                </div>
-              </div>
-
-              <div class="grid-3">
-                <div class="subcard">
-                  <div class="stack-sm">
-                    <div class="row-between">
-                      <h4>The Jervois</h4>
-                      <span class="badge badge-accent">Люкс-сьюты</span>
-                    </div>
-                    <span class="mono muted">89 Jervois Street</span>
-                    <p class="muted">Бутик от дизайнера Кристиана Лиэгра: всего по 1–2 просторных сьюта на этаже, абсолютная тишина, окна в пол, мини-кухня. 2 минуты пешком вверх до сердца PoHo.</p>
-                  </div>
-                  <div class="links-footer">
-                    <div class="links-group">
-                      <a href="https://www.google.com/maps/search/?api=1&query=The+Jervois+89+Jervois+Street+Sheung+Wan+Hong+Kong" target="_blank" rel="noopener noreferrer">Карта ↗</a>
-                      <a href="https://www.trip.com/hotels/list?city=58&keyword=The%20Jervois" target="_blank" rel="noopener noreferrer">Trip.com ↗</a>
-                      <a href="https://www.booking.com/searchresults.html?ss=The+Jervois+Hong+Kong&checkin=2026-12-15&checkout=2026-12-19&group_adults=2" target="_blank" rel="noopener noreferrer">Booking ↗</a>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="subcard">
-                  <div class="stack-sm">
-                    <div class="row-between">
-                      <h4>99 Bonham</h4>
-                      <span class="badge">Дизайн 4.5★</span>
-                    </div>
-                    <span class="mono muted">99 Bonham Strand</span>
-                    <p class="muted">Стеклянная башня по проекту итальянцев Antonio Citterio: мраморные ванные, бельё Frette, панорамные окна, 84 номера, тихий переулок в 4 минутах от Hollywood Road.</p>
-                  </div>
-                  <div class="links-footer">
-                    <div class="links-group">
-                      <a href="https://www.google.com/maps/search/?api=1&query=99+Bonham+Sheung+Wan+Hong+Kong" target="_blank" rel="noopener noreferrer">Карта ↗</a>
-                      <a href="https://www.trip.com/hotels/list?city=58&keyword=99%20Bonham" target="_blank" rel="noopener noreferrer">Trip.com ↗</a>
-                      <a href="https://www.booking.com/searchresults.html?ss=99+Bonham+Hong+Kong&checkin=2026-12-15&checkout=2026-12-19&group_adults=2" target="_blank" rel="noopener noreferrer">Booking ↗</a>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="subcard">
-                  <div class="stack-sm">
-                    <div class="row-between">
-                      <h4>the Figo</h4>
-                      <span class="badge">Оптимально 4★</span>
-                    </div>
-                    <span class="mono muted">77-91 Queen's Road West</span>
-                    <p class="muted">Уютный независимый бутик на 4-м этаже с зелёным закрытым патио. Номера компактные, но чистые и стильные, а за углом — лестницы в Blake Garden и PoHo.</p>
-                  </div>
-                  <div class="links-footer">
-                    <div class="links-group">
-                      <a href="https://www.google.com/maps/search/?api=1&query=the+Figo+Hotel+Sheung+Wan+Hong+Kong" target="_blank" rel="noopener noreferrer">Карта ↗</a>
-                      <a href="https://www.trip.com/hotels/list?city=58&keyword=the%20Figo" target="_blank" rel="noopener noreferrer">Trip.com ↗</a>
-                      <a href="https://www.booking.com/searchresults.html?ss=the+Figo+Hong+Kong&checkin=2026-12-15&checkout=2026-12-19&group_adults=2" target="_blank" rel="noopener noreferrer">Booking ↗</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            <!-- Zone 2 -->
-            <section class="card stack-md zone-card" data-zone="starstreet">
-              <div class="row-between">
-                <div>
-                  <span class="eyebrow-muted">Зона №2 · Европейский квартал у горного парка</span>
-                  <h3>Starstreet Precinct &amp; Upper Wan Chai</h3>
-                </div>
-                <span class="badge">Зелень + Камерность</span>
-              </div>
-
-              <div class="grid-2">
-                <div class="stack-sm">
-                  <strong>Что вокруг при выходе</strong>
-                  <p class="muted">
-                    Три тихие переплетённые улочки (<em>Star St, Moon St, Sun St</em>) у подножия зелёного холма, спрятанные от больших проспектов. Французские пекарни, цветочные лавки, флагманский концепт-стор <em>kapok</em> и магазин <em>Monocle</em>.
-                  </p>
-                </div>
-                <div class="stack-sm">
-                  <strong>Куда гулять</strong>
-                  <p class="muted">
-                    Прямо из квартала — переход в роскошный <strong>Hong Kong Park</strong> (оранжереи, пруды, водопады) и выход на <strong>Bowen Road Trail</strong> — плоскую видовую тропу в зелени над городом. В другую сторону — исторический <em>Blue House</em> и 7 минут на трамвае до архивов Causeway Bay.
-                  </p>
-                </div>
-              </div>
-
-              <div class="grid-3">
-                <div class="subcard">
-                  <div class="stack-sm">
-                    <div class="row-between">
-                      <h4>The Fleming</h4>
-                      <span class="badge badge-accent">Michelin 4.5★</span>
-                    </div>
-                    <span class="mono muted">41 Fleming Road</span>
-                    <p class="muted">Культовый 66-номерный бутик в эстетике гонконгских паромов 60-х: изумрудные стены, латунь, тёплое дерево, уютная итальянская остерия внизу.</p>
-                  </div>
-                  <div class="links-footer">
-                    <div class="links-group">
-                      <a href="https://www.google.com/maps/search/?api=1&query=The+Fleming+41+Fleming+Road+Wan+Chai+Hong+Kong" target="_blank" rel="noopener noreferrer">Карта ↗</a>
-                      <a href="https://www.trip.com/hotels/list?city=58&keyword=The%20Fleming" target="_blank" rel="noopener noreferrer">Trip.com ↗</a>
-                      <a href="https://www.booking.com/searchresults.html?ss=The+Fleming+Hong+Kong&checkin=2026-12-15&checkout=2026-12-19&group_adults=2" target="_blank" rel="noopener noreferrer">Booking ↗</a>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="subcard">
-                  <div class="stack-sm">
-                    <div class="row-between">
-                      <h4>The Hari Hong Kong</h4>
-                      <span class="badge">Бутик 5★</span>
-                    </div>
-                    <span class="mono muted">330 Lockhart Road</span>
-                    <p class="muted">Интерьеры Тары Бернерд: гостиная с библиотекой, мрамором и зелёной террасой. Посередине между тихим Starstreet и архивами Causeway Bay.</p>
-                  </div>
-                  <div class="links-footer">
-                    <div class="links-group">
-                      <a href="https://www.google.com/maps/search/?api=1&query=The+Hari+Hong+Kong" target="_blank" rel="noopener noreferrer">Карта ↗</a>
-                      <a href="https://www.trip.com/hotels/list?city=58&keyword=The%20Hari%20Hong%20Kong" target="_blank" rel="noopener noreferrer">Trip.com ↗</a>
-                      <a href="https://www.booking.com/searchresults.html?ss=The+Hari+Hong+Kong&checkin=2026-12-15&checkout=2026-12-19&group_adults=2" target="_blank" rel="noopener noreferrer">Booking ↗</a>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="subcard">
-                  <div class="stack-sm">
-                    <div class="row-between">
-                      <h4>Ying'nFlo, Wan Chai Gap</h4>
-                      <span class="badge">Оптимально 4★</span>
-                    </div>
-                    <span class="mono muted">3-5 Wan Chai Gap Road</span>
-                    <p class="muted">Свежий lifestyle-отель прямо у тихого исторического квартала Blue House и подъёма к зелёной тропе Bowen Road и Starstreet.</p>
-                  </div>
-                  <div class="links-footer">
-                    <div class="links-group">
-                      <a href="https://www.google.com/maps/search/?api=1&query=Ying'nFlo+Wan+Chai+Gap+Road+Hong+Kong" target="_blank" rel="noopener noreferrer">Карта ↗</a>
-                      <a href="https://www.booking.com/searchresults.html?ss=Ying%27nFlo+Wan+Chai+Hong+Kong&checkin=2026-12-15&checkout=2026-12-19&group_adults=2" target="_blank" rel="noopener noreferrer">Booking ↗</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            <!-- Zone 3 -->
-            <section class="card stack-md zone-card" data-zone="taihang">
-              <div class="row-between">
-                <div>
-                  <span class="eyebrow-muted">Зона №3 · Как токийский Daikanyama у парка</span>
-                  <h3>Tai Hang &amp; Victoria Park</h3>
-                </div>
-                <span class="badge">Пешком до японских архивов</span>
-              </div>
-
-              <div class="grid-2">
-                <div class="stack-sm">
-                  <strong>Что вокруг при выходе</strong>
-                  <p class="muted">
-                    Секретный малоэтажный анклав за огромным парком <strong>Victoria Park</strong> (<em>Wun Sha St, Ormsby St, School St</em>): без толп и больших автобусов, спешелти-кофейни в старых домах (<em>SonneCAD, Fineprint</em>), винтажные мастерские по соседству с бистро.
-                  </p>
-                </div>
-                <div class="stack-sm">
-                  <strong>Бонус для вашего шопинга</strong>
-                  <p class="muted">
-                    Переходите через тенистые аллеи парка Виктория (7 минут пешком) — и вы сразу попадаете на тихие улочки <em>Paterson St, Pak Sha Rd, Haven St</em>, где спрятаны главные японские архивы: <strong>INK Clothing, DELstore, Hide &amp; Seek, Luddite</strong>.
-                  </p>
-                </div>
-              </div>
-
-              <div class="grid-2">
-                <div class="subcard">
-                  <div class="stack-sm">
-                    <div class="row-between">
-                      <h4>Little Tai Hang</h4>
-                      <span class="badge badge-accent">Арт-бутик 4★</span>
-                    </div>
-                    <span class="mono muted">98 Tung Lo Wan Road</span>
-                    <p class="muted">Любимый эстетами дом из красного кирпича прямо напротив крон деревьев парка Виктория. Скандинавско-ретро дизайн, вид на залив и очень спокойный выход на улицу.</p>
-                  </div>
-                  <div class="links-footer">
-                    <div class="links-group">
-                      <a href="https://www.google.com/maps/search/?api=1&query=Little+Tai+Hang+98+Tung+Lo+Wan+Road+Hong+Kong" target="_blank" rel="noopener noreferrer">Карта ↗</a>
-                      <a href="https://www.trip.com/hotels/list?city=58&keyword=Little%20Tai%20Hang" target="_blank" rel="noopener noreferrer">Trip.com ↗</a>
-                      <a href="https://www.booking.com/searchresults.html?ss=Little+Tai+Hang+Hong+Kong&checkin=2026-12-15&checkout=2026-12-19&group_adults=2" target="_blank" rel="noopener noreferrer">Booking ↗</a>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="subcard">
-                  <div class="stack-sm">
-                    <div class="row-between">
-                      <h4>TUVE</h4>
-                      <span class="badge">Michelin Минимализм</span>
-                    </div>
-                    <span class="mono muted">16 Tsing Fung Street</span>
-                    <p class="muted">Скрытый вход без вывески, бетон, дерево, мрамор, Le Labo в ванной, 66 номеров. Тихая гастрономическая улочка в 2 минутах от парка Виктория и набережной.</p>
-                  </div>
-                  <div class="links-footer">
-                    <div class="links-group">
-                      <a href="https://www.google.com/maps/search/?api=1&query=TUVE+Hotel+16+Tsing+Fung+Street+Hong+Kong" target="_blank" rel="noopener noreferrer">Карта ↗</a>
-                      <a href="https://www.trip.com/hotels/list?city=58&keyword=TUVE%20Hong%20Kong" target="_blank" rel="noopener noreferrer">Trip.com ↗</a>
-                      <a href="https://www.booking.com/searchresults.html?ss=TUVE+Hong+Kong&checkin=2026-12-15&checkout=2026-12-19&group_adults=2" target="_blank" rel="noopener noreferrer">Booking ↗</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            <!-- Zone 4 -->
-            <section class="card stack-md zone-card" data-zone="central">
-              <div class="row-between">
-                <div>
-                  <span class="eyebrow-muted">Зона №4 · Каменные ступени, дворы Tai Kwun и Ботанический сад</span>
-                  <h3>Historic Pottinger &amp; Botanical Gardens Edge</h3>
-                </div>
-                <span class="badge">Архитектура + Сад</span>
-              </div>
-
-              <p class="muted">
-                Если хочется жить прямо в кинематографичном старом Гонконге с гранитными ступенями XIX века, в двух шагах от тихих внутренних дворов арт-кластера <strong>Tai Kwun</strong>, Ботанического сада и линии архивных шоурумов на Hollywood Road и PMQ (без шума баров Lan Kwai Fong).
-              </p>
-
-              <div class="grid-2">
-                <div class="subcard">
-                  <div class="stack-sm">
-                    <div class="row-between">
-                      <h4>The Pottinger Hong Kong</h4>
-                      <span class="badge badge-accent">Heritage 5★</span>
-                    </div>
-                    <span class="mono muted">74 Queen's Road Central / 21 Stanley St</span>
-                    <p class="muted">Камерный отель на 68 номеров, боковые двери которого выходят прямо на историческую каменную лестницу Pottinger Street.</p>
-                  </div>
-                  <div class="links-footer">
-                    <div class="links-group">
-                      <a href="https://www.google.com/maps/search/?api=1&query=The+Pottinger+Hong+Kong" target="_blank" rel="noopener noreferrer">Карта ↗</a>
-                      <a href="https://www.trip.com/hotels/list?city=58&keyword=The%20Pottinger%20Hong%20Kong" target="_blank" rel="noopener noreferrer">Trip.com ↗</a>
-                      <a href="https://www.booking.com/searchresults.html?ss=The+Pottinger+Hong+Kong&checkin=2026-12-15&checkout=2026-12-19&group_adults=2" target="_blank" rel="noopener noreferrer">Booking ↗</a>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="subcard">
-                  <div class="stack-sm">
-                    <div class="row-between">
-                      <h4>Ovolo Central</h4>
-                      <span class="badge">41 номер · Бутик</span>
-                    </div>
-                    <span class="mono muted">2 Arbuthnot Road</span>
-                    <p class="muted">Небольшой арт-отель прямо напротив ворот Tai Kwun на зелёном тихом подъёме к Ботаническому саду.</p>
-                  </div>
-                  <div class="links-footer">
-                    <div class="links-group">
-                      <a href="https://www.google.com/maps/search/?api=1&query=Ovolo+Central+2+Arbuthnot+Road+Hong+Kong" target="_blank" rel="noopener noreferrer">Карта ↗</a>
-                      <a href="https://www.booking.com/searchresults.html?ss=Ovolo+Central+Hong+Kong&checkin=2026-12-15&checkout=2026-12-19&group_adults=2" target="_blank" rel="noopener noreferrer">Booking ↗</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </section>
-          </div>
-        </div>
-
-        <!-- PANEL 3: SHOPS -->
+        <!-- ========================================================= -->
+        <!-- PANEL 4: NICHE ARCHIVES & VINTAGE SHOPS -->
+        <!-- ========================================================= -->
         <div role="tabpanel" id="panel-shops" aria-labelledby="tab-shops" hidden="until-found">
           <div class="panel-inner">
             <section class="card stack-md">
               <div class="stack-sm">
-                <h2>Нишевые архивы, японская мода, винтажные сумки и украшения</h2>
+                <h2>12 инсайдерских мест: архивы, японская мода, винтажные сумки и украшения</h2>
                 <p class="muted">
-                  Ни одного ТЦ и ни одного развала с масс-маркетом. Сюда ходят гонконгские стилисты, байеры и коллекционеры — магазины спрятаны на вторых этажах старых домов, в каменных переулках PoHo и за парком в тихих переулках Causeway Bay.
+                  Ни одного торгового центра и ни одного развала ширпотреба. Магазины сгруппированы по двум главным прогулочным кластерам (<strong>PoHo/Central</strong> и <strong>Causeway Bay у Victoria Park</strong>), с ориентиром чека: <span class="mono">$$</span> ($50–200), <span class="mono">$$$</span> ($200–700), <span class="mono">$$$$</span> ($700+ коллекционный люкс/архив).
                 </p>
               </div>
 
@@ -1176,18 +1943,17 @@
             </section>
 
             <div class="grid-2">
-              <!-- 1 -->
               <article class="card stack-md shop-card" data-cats="archive japanese jewelry">
                 <div class="stack-sm">
                   <div class="row-between">
                     <div>
-                      <span class="eyebrow">Causeway Bay / у Victoria Park</span>
+                      <span class="eyebrow">Кластер Tai Hang / Victoria Park</span>
                       <h3>INK Clothing (Women &amp; Men)</h3>
                     </div>
-                    <span class="badge badge-accent">Авангард + Ювелирка</span>
+                    <span class="badge badge-accent mono">$$$$ · Авангард</span>
                   </div>
                   <span class="mono muted">2B Hyde Park Mansion, 53 Paterson St &amp; 2-4 Kingston St</span>
-                  <p class="muted">Главный секретный авангард-бутик Гонконга вне ТЦ: <strong>Yohji Yamamoto, Comme des Garçons, Guidi, Uma Wang, Ziggy Chen, Paul Harnden, m.a+</strong>, редчайшие украшения из серебра и камня <strong>Werkstatt:München</strong> и <strong>Parts of Four</strong>, плюс оправы <strong>Rigards</strong>.</p>
+                  <p class="muted">Главный секретный авангард-бутик Гонконга вне ТЦ: <strong>Yohji Yamamoto, Comme des Garçons, Guidi, Uma Wang, Ziggy Chen, Paul Harnden, m.a+</strong>, редчайшие серебряные и каменные украшения <strong>Werkstatt:München</strong> и <strong>Parts of Four</strong>, плюс оправы <strong>Rigards</strong>.</p>
                 </div>
                 <div class="links-footer">
                   <span class="muted">12:00 – 21:00 ежедневно</span>
@@ -1198,18 +1964,17 @@
                 </div>
               </article>
 
-              <!-- 2 -->
               <article class="card stack-md shop-card" data-cats="japanese archive bags">
                 <div class="stack-sm">
                   <div class="row-between">
                     <div>
-                      <span class="eyebrow">Causeway Bay / у Victoria Park</span>
+                      <span class="eyebrow">Кластер Tai Hang / Victoria Park</span>
                       <h3>DELstore (&amp; Delstore Archival)</h3>
                     </div>
-                    <span class="badge">Японский селект</span>
+                    <span class="badge mono">$$$ · Японский селект</span>
                   </div>
                   <span class="mono muted">Shop F, G/F, 51 Paterson St (соседняя дверь с INK)</span>
-                  <p class="muted">Топ-селект японских дизайнерских марок, которые обычно везут из Токио: <strong>Auralee, Comoli, Graphpaper, Kaptain Sunshine, Engineered Garments, Nanamica</strong> и кожаные сумки/обувь ручной работы <strong>Hender Scheme</strong>. Есть раздел прошлых сезонов Archival.</p>
+                  <p class="muted">Топ-селект японских брендов, которые обычно возят только из Токио: <strong>Auralee, Comoli, Graphpaper, Kaptain Sunshine, Engineered Garments, Nanamica</strong> и кожаные сумки/обувь ручной работы <strong>Hender Scheme</strong>. Есть раздел прошлых сезонов Archival.</p>
                 </div>
                 <div class="links-footer">
                   <span class="muted">12:00 – 20:00 (Вс до 18:00)</span>
@@ -1219,18 +1984,17 @@
                 </div>
               </article>
 
-              <!-- 3 -->
               <article class="card stack-md shop-card" data-cats="japanese jewelry">
                 <div class="stack-sm">
                   <div class="row-between">
                     <div>
-                      <span class="eyebrow">Causeway Bay · тихая Pak Sha Rd</span>
+                      <span class="eyebrow">Кластер Tai Hang / Pak Sha Rd</span>
                       <h3>Hide &amp; Seek Store</h3>
                     </div>
-                    <span class="badge">Японский крафт</span>
+                    <span class="badge mono">$$$ · Японский крафт</span>
                   </div>
                   <span class="mono muted">1/F, 11 Pak Sha Road, Causeway Bay</span>
-                  <p class="muted">Уютный магазин на 2-м этаже старого дома, посвящённый японскому ремеслу и сложным силуэтам: <strong>Kapital, Porter Classic, OrSlow, Needles, Beams Boy</strong>, японский индиго-текстиль, сумки и нишевые серебряные/бисерные украшения.</p>
+                  <p class="muted">Магазин на 2-м этаже старого дома, посвящённый японскому ремеслу и сложным силуэтам: <strong>Kapital, Porter Classic, OrSlow, Needles, Beams Boy</strong>, японский индиго-текстиль, сумки и нишевые серебряные/бисерные украшения.</p>
                 </div>
                 <div class="links-footer">
                   <span class="muted">13:00 – 21:00 ежедневно</span>
@@ -1240,18 +2004,17 @@
                 </div>
               </article>
 
-              <!-- 4 -->
               <article class="card stack-md shop-card" data-cats="archive japanese bags jewelry">
                 <div class="stack-sm">
                   <div class="row-between">
                     <div>
-                      <span class="eyebrow">Causeway Bay / граница Tai Hang</span>
+                      <span class="eyebrow">Кластер Tai Hang · Haven St</span>
                       <h3>Luddite</h3>
                     </div>
-                    <span class="badge">Музейный архив</span>
+                    <span class="badge mono">$$–$$$ · Музейный архив</span>
                   </div>
                   <span class="mono muted">G/F, 15A Haven Street</span>
-                  <p class="muted">Не «секонд-хенд», а закрытый мир для коллекционеров текстиля: редкий винтажный деним, французский workwear начала XX века, японский ремейк в технике боро и сашико, состаренные кожаные сумки, ремни и винтажное серебро.</p>
+                  <p class="muted">Закрытый мир для коллекционеров текстиля: редкий винтажный деним, французский workwear начала XX века, японский ремейк в технике боро и сашико, состаренные кожаные сумки, ремни и винтажное серебро.</p>
                 </div>
                 <div class="links-footer">
                   <span class="muted">Тихий тупиковый переулок</span>
@@ -1261,18 +2024,17 @@
                 </div>
               </article>
 
-              <!-- 5 -->
               <article class="card stack-md shop-card" data-cats="archive bags">
                 <div class="stack-sm">
                   <div class="row-between">
                     <div>
-                      <span class="eyebrow">PoHo / Hollywood Road</span>
+                      <span class="eyebrow">Кластер PoHo / Hollywood Road</span>
                       <h3>HULA (Soho Boutique)</h3>
                     </div>
-                    <span class="badge badge-accent">Архивный люкс</span>
+                    <span class="badge badge-accent mono">$$$–$$$$ · Архив люкс</span>
                   </div>
                   <span class="mono muted">G/F, 56-58 Hollywood Road, Central</span>
-                  <p class="muted">Вещи сюда сдают только по приглашениям — фэшн-редакторы, стилисты и байеры Гонконга. Архивный <strong>Céline времён Фиби Файло, Maison Margiela, Sacai, Issey Miyake, Dries Van Noten, Marni</strong>, редкие сумки и обувь.</p>
+                  <p class="muted">Вещи сюда сдают по приглашениям фэшн-редакторы, стилисты и байеры Гонконга. Архивный <strong>Céline Фиби Файло, Maison Margiela, Sacai, Issey Miyake, Dries Van Noten, Marni</strong>, редкие сумки и обувь в идеальном состоянии.</p>
                 </div>
                 <div class="links-footer">
                   <span class="muted">100% аутентификация</span>
@@ -1283,60 +2045,57 @@
                 </div>
               </article>
 
-              <!-- 6 -->
               <article class="card stack-md shop-card" data-cats="bags jewelry">
                 <div class="stack-sm">
                   <div class="row-between">
                     <div>
-                      <span class="eyebrow">PoHo / Soho · 2-й этаж</span>
+                      <span class="eyebrow">Кластер PoHo / Soho · 2-й этаж</span>
                       <h3>BangBang70s</h3>
                     </div>
-                    <span class="badge">Сумки 60–80-х</span>
+                    <span class="badge mono">$$–$$$ · Сумки 60–80-х</span>
                   </div>
                   <span class="mono muted">1/F, 16A Aberdeen Street, Central</span>
-                  <p class="muted">Камерный винтаж-салон, куда нужно подняться по лестнице: фокус именно на редких европейских кожаных сумках 60–80-х (старый Céline, Loewe, Gucci, Cartier, Ferragamo), deadstock-оправах и выразительной бижутерии.</p>
+                  <p class="muted">Камерный винтаж-салон на втором этаже: фокус на редких европейских кожаных сумках 60–80-х (старый Céline, Loewe, Gucci, Cartier, Ferragamo), deadstock-оправах и выразительной винтажной бижутерии.</p>
                 </div>
                 <div class="links-footer">
-                  <span class="muted">Никакого масс-маркет полиэстера</span>
+                  <span class="muted">Никакого масс-маркета</span>
                   <div class="links-group">
                     <a href="https://www.google.com/maps/search/?api=1&query=BangBang70s+16A+Aberdeen+Street+Central+Hong+Kong" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>
                   </div>
                 </div>
               </article>
 
-              <!-- 7 -->
               <article class="card stack-md shop-card" data-cats="bags jewelry">
                 <div class="stack-sm">
                   <div class="row-between">
                     <div>
-                      <span class="eyebrow">PoHo · у храма Man Mo</span>
+                      <span class="eyebrow">Кластер PoHo · у храма Man Mo</span>
                       <h3>Vintage 1961</h3>
                     </div>
-                    <span class="badge">Шкатулка редкостей</span>
+                    <span class="badge mono">$$ · Шкатулка редкостей</span>
                   </div>
                   <span class="mono muted">G/F, 108 Hollywood Road, Sheung Wan</span>
-                  <p class="muted">Маленький бутик с резным деревянным фасадом в 30 метрах от храма Ман Мо: вечерние и дневные винтажные сумки, старинные броши, клипсы из Франции и Италии, жемчуг и шёлковые платки.</p>
+                  <p class="muted">Крошечный бутик с деревянным фасадом в 30 метрах от храма Ман Мо: вечерние и дневные винтажные сумки, французские и итальянские броши, клипсы, жемчуг и шёлковые платки.</p>
                 </div>
                 <div class="links-footer">
-                  <span class="muted">По дороге из отеля в PoHo</span>
+                  <span class="muted">Прямо на прогулочной линии PoHo</span>
                   <div class="links-group">
                     <a href="https://www.google.com/maps/search/?api=1&query=Vintage+1961+108+Hollywood+Road+Sheung+Wan+Hong+Kong" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>
                   </div>
                 </div>
               </article>
 
-              <!-- 8 -->
               <article class="card stack-md shop-card" data-cats="jewelry">
                 <div class="stack-sm">
                   <div class="row-between">
                     <div>
-                      <span class="eyebrow">PoHo / исторический двор PMQ</span>
+                      <span class="eyebrow">Кластер PoHo / исторический двор PMQ</span>
                       <h3>OBELLERY Jewellery Studio</h3>
                     </div>
-                    <span class="badge badge-accent">Авторская ювелирка</span>
+                    <span class="badge badge-accent mono">$$–$$$ · Арт-ювелирка</span>
                   </div>
                   <span class="mono muted">Unit H402-H403, Block B, PMQ, 35 Aberdeen St</span>
-                  <p class="muted">Галерея современного ювелирного искусства в бывших полицейских казармах 1951 года (арт-пространство с открытым двором, не ТЦ). Скульптурные кольца и серьги в единственном экземпляре от независимых ювелиров Гонконга и Японии.</p>
+                  <p class="muted">Галерея современного ювелирного искусства в бывших полицейских казармах 1951 года (арт-двор, не ТЦ). Скульптурные кольца и серьги ручной работы в одном экземпляре от ювелиров Гонконга и Японии.</p>
                 </div>
                 <div class="links-footer">
                   <span class="muted">11:00 – 19:00 ежедневно</span>
@@ -1347,18 +2106,17 @@
                 </div>
               </article>
 
-              <!-- 9 -->
               <article class="card stack-md shop-card" data-cats="jewelry archive bags">
                 <div class="stack-sm">
                   <div class="row-between">
                     <div>
-                      <span class="eyebrow">PoHo · Tung Street</span>
+                      <span class="eyebrow">Кластер PoHo · Tung Street</span>
                       <h3>Select 18</h3>
                     </div>
-                    <span class="badge">Очки и артефакты</span>
+                    <span class="badge mono">$$ · Очки и артефакты</span>
                   </div>
                   <span class="mono muted">G/F, 14 Tung Street, Sheung Wan</span>
-                  <p class="muted">Знаменитая кураторская лавка коллекционера Мидо в тихом переулке PoHo. В глубине — целая стена редких винтажных оправ и солнцезащитных очков (Cartier, Cazal, YSL, японский титан 80-х), старинные кольца и сумки.</p>
+                  <p class="muted">Кураторская лавка коллекционера Мидо в тихом переулке PoHo. В глубине — стена редких винтажных оправ и солнцезащитных очков (Cartier, Cazal, YSL, японский титан 80-х), старинные кольца и сумки.</p>
                 </div>
                 <div class="links-footer">
                   <span class="muted">Атмосфера машины времени</span>
@@ -1368,18 +2126,17 @@
                 </div>
               </article>
 
-              <!-- 10 -->
               <article class="card stack-md shop-card" data-cats="japanese">
                 <div class="stack-sm">
                   <div class="row-between">
                     <div>
-                      <span class="eyebrow">PoHo · пешеходная лестница</span>
+                      <span class="eyebrow">Кластер PoHo · пешеходная лестница</span>
                       <h3>okura</h3>
                     </div>
-                    <span class="badge">Токийский концепт</span>
+                    <span class="badge mono">$$–$$$ · Токийский концепт</span>
                   </div>
                   <span class="mono muted">G/F, 1 Shin Hing Street, Sheung Wan</span>
-                  <p class="muted">Стильный японский селект-шоп на тихой пешеходной улочке-лестнице Shin Hing Street: независимые токийские марки, сумки, головные уборы, нишевая парфюмерия и керамика.</p>
+                  <p class="muted">Японский селект-шоп на пешеходной улочке-лестнице Shin Hing Street: независимые токийские марки, сумки, головные уборы, нишевая парфюмерия и керамика.</p>
                 </div>
                 <div class="links-footer">
                   <span class="muted">Без машин, ступени и кофейни</span>
@@ -1389,18 +2146,17 @@
                 </div>
               </article>
 
-              <!-- 11 -->
               <article class="card stack-md shop-card" data-cats="japanese bags jewelry">
                 <div class="stack-sm">
                   <div class="row-between">
                     <div>
-                      <span class="eyebrow">Starstreet Precinct · Wan Chai</span>
+                      <span class="eyebrow">Кластер Starstreet Precinct · Wan Chai</span>
                       <h3>kapok (Sun Street Flagship)</h3>
                     </div>
-                    <span class="badge">Концепт-флагман</span>
+                    <span class="badge mono">$$–$$$ · Концепт-флагман</span>
                   </div>
                   <span class="mono muted">G/F, 8 Sun Street, Wan Chai</span>
-                  <p class="muted">Самый уважаемый независимый концепт-стор Гонконга в тихом тупике Sun Street: нишевые японские и французские марки, кожаные сумки, минималистичные украшения и редкие ароматы.</p>
+                  <p class="muted">Главный независимый концепт-стор Гонконга в тихом тупике Sun Street: нишевые японские и французские марки, необычные кожаные сумки, минималистичные украшения и редкие ароматы.</p>
                 </div>
                 <div class="links-footer">
                   <span class="muted">Рядом с Hong Kong Park</span>
@@ -1410,7 +2166,6 @@
                 </div>
               </article>
 
-              <!-- 12 -->
               <article class="card stack-md shop-card" data-cats="bags jewelry japanese">
                 <div class="stack-sm">
                   <div class="row-between">
@@ -1418,13 +2173,13 @@
                       <span class="eyebrow">Central / по записи (импорт из Японии)</span>
                       <h3>Autrefois HK &amp; Hana Vintage</h3>
                     </div>
-                    <span class="badge">Винтаж из Японии</span>
+                    <span class="badge mono">$$$$ · Винтаж из Японии</span>
                   </div>
                   <span class="mono muted">Central (по записи) / 470 Reclamation St, 15/F</span>
-                  <p class="muted">Специализируются на привезённых напрямую с японских аукционов винтажных сумках <strong>Chanel, Hermès, Dior, Fendi</strong> и винтажном японском жемчуге <strong>Tasaki &amp; Mikimoto</strong> (полная аутентификация Entrupy).</p>
+                  <p class="muted">Специализируются на привезённых напрямую с японских аукционов винтажных сумках <strong>Chanel, Hermès, Dior, Fendi</strong> и винтажном японском жемчуге <strong>Tasaki &amp; Mikimoto</strong> (сертификаты Entrupy).</p>
                 </div>
                 <div class="links-footer">
-                  <span class="muted">Удобно выбрать на сайте заранее</span>
+                  <span class="muted">Удобно присмотреть на сайте заранее</span>
                   <div class="links-group">
                     <a href="https://autrefoishk.com/" target="_blank" rel="noopener noreferrer">Autrefois ↗</a>
                     <a href="https://hk.hanavtgsys.com/" target="_blank" rel="noopener noreferrer">Hana ↗</a>
@@ -1435,79 +2190,71 @@
           </div>
         </div>
 
-        <!-- PANEL 4: ITINERARY -->
+        <!-- ========================================================= -->
+        <!-- PANEL 5 (MOVED TO END): OPTIONAL WALKING IDEAS -->
+        <!-- ========================================================= -->
         <div role="tabpanel" id="panel-itinerary" aria-labelledby="tab-itinerary" hidden="until-found">
           <div class="panel-inner">
             <section class="card stack-md">
               <div class="stack-sm">
-                <h2>Пять дней спокойных прогулок в разные стороны</h2>
-                <p class="muted">Без спешки, без туристических очередей и «выживания на дорогах»: комфортные тротуары, зелёные парки, кофейни и правильные переулки.</p>
+                <h2>Опциональные направления прогулок (без жёсткого плана)</h2>
+                <p class="muted">Просто как шпаргалка, если захочется подсмотреть связку районов — без расписания по часам.</p>
               </div>
 
               <div class="stack-md">
                 <div class="subcard">
                   <div class="row-between">
-                    <strong style="color:var(--accent)">День 1 · Вт, 15 декабря · Прилёт и первое знакомство с районом</strong>
-                    <span class="badge">Пешком вокруг отеля</span>
+                    <strong style="color:var(--accent)">Направление 1 · Переулки PoHo и Hollywood Road</strong>
+                    <span class="badge">Винтаж, оправы, кофе</span>
                   </div>
                   <p class="muted">
-                    Вылет из Бангкока после 09:00 → Airport Express в центр (24 мин) → заселение. Спокойная прогулка по <strong>Tai Ping Shan Street</strong> и <strong>Po Hing Fong</strong>: кофе из винтажного китайского фарфора в <a href="https://www.google.com/maps/search/?api=1&query=Halfway+Coffee+Upper+Lascar+Row+Hong+Kong" target="_blank" rel="noopener noreferrer">Halfway Coffee ↗</a> и уютный ужин без суеты (якитори <em>Yardbird</em> или дим-самы <em>Man Mo Dim Sum</em>).
+                    <em>Tai Ping Shan Street</em> → <a href="https://www.google.com/maps/search/?api=1&query=Halfway+Coffee+Upper+Lascar+Row+Hong+Kong" target="_blank" rel="noopener noreferrer">Halfway Coffee ↗</a> → храм <a href="https://www.google.com/maps/search/?api=1&query=Man+Mo+Temple+Hollywood+Road+Hong+Kong" target="_blank" rel="noopener noreferrer">Man Mo Temple ↗</a> → <strong>Vintage 1961</strong> → <strong>Select 18</strong> → <strong>okura</strong> → двор <strong>PMQ (OBELLERY)</strong> → <strong>BangBang70s</strong> → <strong>HULA</strong> → двор <strong>Tai Kwun</strong>.
                   </p>
                 </div>
 
                 <div class="subcard">
                   <div class="row-between">
-                    <strong style="color:var(--accent)">День 2 · Ср, 16 декабря · ПоХо → Hollywood Road → PMQ → Tai Kwun</strong>
-                    <span class="badge">Архивы, сумки и украшения</span>
+                    <strong style="color:var(--accent)">Направление 2 · Зелёная связка: Ботанический сад → Hong Kong Park → Starstreet</strong>
+                    <span class="badge">Парки и тишина</span>
                   </div>
                   <p class="muted">
-                    Выходим из дверей и идём по красивому уклону: тихий утренний храм <a href="https://www.google.com/maps/search/?api=1&query=Man+Mo+Temple+Hollywood+Road+Hong+Kong" target="_blank" rel="noopener noreferrer">Man Mo Temple ↗</a> → <strong>Vintage 1961</strong> → редкие оправы и кольца в <strong>Select 18</strong> на Tung St → японский концепт <strong>okura</strong> на ступенях Shin Hing St → двор <strong>PMQ</strong> (ювелирная галерея <strong>OBELLERY</strong>) → салон сумок <strong>BangBang70s</strong> → архив <strong>HULA</strong> → вечерний коктейль во внутреннем дворе <strong>Tai Kwun</strong>.
+                    <a href="https://www.google.com/maps/search/?api=1&query=Hong+Kong+Zoological+and+Botanical+Gardens" target="_blank" rel="noopener noreferrer">Ботанический сад ↗</a> → <strong>Hong Kong Park</strong> → спуск на <em>Sun, Moon, Star Street</em> (<strong>kapok</strong>, <strong>Monocle</strong>) → видовая лесная тропа <strong>Bowen Road Trail</strong>.
                   </p>
                 </div>
 
                 <div class="subcard">
                   <div class="row-between">
-                    <strong style="color:var(--accent)">День 3 · Чт, 17 декабря · Ботанический сад → Hong Kong Park → Starstreet Precinct</strong>
-                    <span class="badge">Зелёный день для души</span>
+                    <strong style="color:var(--accent)">Направление 3 · Японские архивы у Victoria Park и тихий Tai Hang</strong>
+                    <span class="badge">Авангард и «токийский» квартал</span>
                   </div>
                   <p class="muted">
-                    Идём в другую сторону — в зелень! Утренняя прогулка через <a href="https://www.google.com/maps/search/?api=1&query=Hong+Kong+Zoological+and+Botanical+Gardens" target="_blank" rel="noopener noreferrer">Ботанический сад ↗</a> и перетекающий в него <strong>Hong Kong Park</strong> (оранжерея, водопады, тропические деревья). Спуск в камерный квартал <strong>Starstreet Precinct</strong> (<em>Sun, Moon, Star St</em>): <strong>kapok</strong> и <strong>Monocle</strong>, кофе на тихой террасе и прогулка по видовой тропе <strong>Bowen Road Trail</strong> над городом.
+                    <strong>INK Clothing</strong> → <strong>DELstore</strong> → <strong>Hide &amp; Seek</strong> → <strong>Luddite</strong> на Haven St → прогулка через <strong>Victoria Park</strong> в малоэтажный <strong>Tai Hang</strong> на кофе в <em>SonneCAD</em> и ужин.
                   </p>
                 </div>
 
                 <div class="subcard">
                   <div class="row-between">
-                    <strong style="color:var(--accent)">День 4 · Пт, 18 декабря · Японские архивы у Victoria Park и «токийский» Tai Hang</strong>
-                    <span class="badge">Авангард и японский крафт</span>
+                    <strong style="color:var(--accent)">Направление 4 · Запад острова и закатная набережная</strong>
+                    <span class="badge">Море и локальные кофейни</span>
                   </div>
                   <p class="muted">
-                    10 минут на такси или на втором этаже винтажного трамвая Ding Ding до края парка Виктория. Обходим 4 главные инсайдерские точки: <strong>INK Clothing</strong> (авангард + ювелирка <em>Werkstatt:München</em>) → соседний <strong>DELstore</strong> (Comoli, Auralee, Hender Scheme) → <strong>Hide &amp; Seek</strong> (Kapital, индиго) → архив <strong>Luddite</strong> на тихой Haven St. Затем переход в малоэтажный <strong>Tai Hang</strong> на кофе в <em>SonneCAD</em> и ужин.
-                  </p>
-                </div>
-
-                <div class="subcard">
-                  <div class="row-between">
-                    <strong style="color:var(--accent)">День 5 · Сб, 19 декабря · Медленный завтрак, check-out и вылет</strong>
-                    <span class="badge">Комфортный финал</span>
-                  </div>
-                  <p class="muted">
-                    Утренняя прогулка по любимым кофейням и последняя докупка подарков/книг рядом с отелем. Выезд в <strong>11:30–12:00</strong>, 24 минуты на Airport Express со станции Hong Kong (или такси/Uber ~35 мин) — и спокойный вылет в Бангкок дневным рейсом 15:00–17:00 (или вечерним в 21:00 на Emirates, оставив чемоданы в отеле).
+                    Из PoHo пешком на запад по <em>Second / Third Street</em> (Sai Ying Pun) с выходом к воде на <em>Sun Yat Sen Memorial Park</em> и набережную пролива Виктория на закате.
                   </p>
                 </div>
               </div>
 
               <div class="grid-3">
                 <div class="callout stack-sm">
-                  <strong>📱 Карта Octopus в iPhone</strong>
-                  <p class="muted">Добавляется в Apple Wallet за 1 минуту через приложение Octopus for Tourists — работает в метро, трамваях, кофейнях и 7-Eleven.</p>
+                  <strong>📱 Octopus в Apple Wallet</strong>
+                  <p class="muted">Добавляется за 1 минуту в приложении Octopus for Tourists — работает в метро, трамваях, кофейнях и 7-Eleven.</p>
                 </div>
                 <div class="callout stack-sm">
-                  <strong>🚕 Такси и Uber</strong>
-                  <p class="muted">Uber в Гонконге работает идеально и официально — удобно доехать от PoHo до Causeway Bay (~10–12 мин, ~$7–9) без пересадок.</p>
+                  <strong>🚕 Uber и красные такси</strong>
+                  <p class="muted">Uber работает официально и безупречно — поездка от PoHo до Causeway Bay занимает 10–12 мин (~$7–9).</p>
                 </div>
                 <div class="callout stack-sm">
                   <strong>🧥 Погода 15–19 декабря</strong>
-                  <p class="muted">Лучший сезон года: +16…+21°C, низкая влажность, солнце. Возьмите лёгкие тренчи, жакеты или кашемир — гулять максимально комфортно.</p>
+                  <p class="muted">Идеальный сезон: +16…+21°C, сухо, солнце. Лёгкие тренчи, жакеты или кашемир — лучший гардероб.</p>
                 </div>
               </div>
             </section>
@@ -1518,7 +2265,7 @@
     </main>
 
     <footer>
-      Гонконг · 15–19 декабря 2026 · Подборка билетов, тихих прогулочных районов и нишевых архивов
+      Гонконг · 15–19 декабря 2026 · Билеты, локации и отели с ценами, калькулятор бюджета и нишевые архивы
     </footer>
   </div>
 
@@ -1534,7 +2281,7 @@
         root.setAttribute('data-theme', isDark ? 'light' : 'dark');
       });
 
-      // Accessible Tabs with hidden="until-found" + beforematch sync
+      // Accessible Tabs (Modern Web Guidance: focusgroup + hidden="until-found" + beforematch)
       const tablist = document.getElementById('main-tablist');
       const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
       const panelsContainer = document.getElementById('panels-container');
@@ -1618,18 +2365,47 @@
         }
       }
 
-      // Zone filters
+      // Combined Zone + Budget Tier filters in Hotels tab
+      let activeZone = 'all';
+      let activeTier = 'all';
       const zoneButtons = Array.from(document.querySelectorAll('.zone-filter-btn'));
+      const tierButtons = Array.from(document.querySelectorAll('.tier-filter-btn'));
       const zoneCards = Array.from(document.querySelectorAll('.zone-card'));
+
+      function applyHotelFilters() {
+        zoneCards.forEach((zoneCard) => {
+          const zoneMatch = activeZone === 'all' || zoneCard.dataset.zone === activeZone;
+          const hotels = Array.from(zoneCard.querySelectorAll('.hotel-item'));
+          let visibleHotels = 0;
+
+          hotels.forEach((hotel) => {
+            const tiers = (hotel.dataset.tier || '').split(' ');
+            const tierMatch = activeTier === 'all' || tiers.includes(activeTier);
+            const showHotel = zoneMatch && tierMatch;
+            hotel.hidden = !showHotel;
+            hotel.classList.toggle('is-hidden', !showHotel);
+            if (showHotel) visibleHotels += 1;
+          });
+
+          const showZone = zoneMatch && visibleHotels > 0;
+          zoneCard.hidden = !showZone;
+          zoneCard.classList.toggle('is-hidden', !showZone);
+        });
+      }
+
       zoneButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
-          const selected = btn.dataset.zone;
+          activeZone = btn.dataset.zone;
           zoneButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-          zoneCards.forEach((card) => {
-            const visible = selected === 'all' || card.dataset.zone === selected;
-            card.hidden = !visible;
-            card.classList.toggle('is-hidden', !visible);
-          });
+          applyHotelFilters();
+        });
+      });
+
+      tierButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeTier = btn.dataset.tier;
+          tierButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          applyHotelFilters();
         });
       });
 
@@ -1653,24 +2429,137 @@
         });
       });
 
-      // Copy summary
+      // Finance Calculator
+      const THB_RATE = 34.5;
+      const flightSel = document.getElementById('calc-flight');
+      const hotelSel = document.getElementById('calc-hotel');
+      const dailySel = document.getElementById('calc-daily');
+      const shopRange = document.getElementById('calc-shop');
+      const shopVal = document.getElementById('calc-shop-val');
+
+      const fmtUsd = (n) => '$' + Math.round(n).toLocaleString('ru-RU');
+      const fmtThb = (n) => '฿' + Math.round(n * THB_RATE).toLocaleString('ru-RU');
+
+      function updateFinance() {
+        const flightOpt = flightSel.options[flightSel.selectedIndex];
+        const hotelOpt = hotelSel.options[hotelSel.selectedIndex];
+        const dailyOpt = dailySel.options[dailySel.selectedIndex];
+
+        const flightCost = Number(flightOpt.dataset.cost || 0);
+        const hotelNight = Number(hotelOpt.dataset.night || 0);
+        const hotelCost = hotelNight * 4;
+        const dailyCost = Number(dailyOpt.dataset.cost || 0);
+        const shopCost = Number(shopRange.value || 0);
+        const total = flightCost + hotelCost + dailyCost + shopCost;
+
+        shopVal.textContent = fmtUsd(shopCost);
+        document.getElementById('sum-total-usd').textContent = fmtUsd(total);
+        document.getElementById('sum-total-thb').textContent =
+          `≈ ${fmtThb(total)} бат · ~${fmtUsd(total / 2)} с человека`;
+        document.getElementById('sum-zone-badge').textContent = hotelOpt.dataset.zone || '';
+
+        document.getElementById('line-flight').textContent = fmtUsd(flightCost);
+        document.getElementById('line-hotel-label').textContent = `🏨 Отель (4 ночи × $${hotelNight})`;
+        document.getElementById('line-hotel').textContent = fmtUsd(hotelCost);
+        document.getElementById('line-daily').textContent = fmtUsd(dailyCost);
+
+        const shopRow = document.getElementById('line-shop-row');
+        const legShop = document.getElementById('leg-shop');
+        if (shopCost > 0) {
+          shopRow.classList.remove('is-hidden');
+          legShop.classList.remove('is-hidden');
+          document.getElementById('line-shop').textContent = fmtUsd(shopCost);
+        } else {
+          shopRow.classList.add('is-hidden');
+          legShop.classList.add('is-hidden');
+        }
+
+        const pF = Math.round((flightCost / total) * 100);
+        const pH = Math.round((hotelCost / total) * 100);
+        const pS = Math.round((shopCost / total) * 100);
+        const pD = Math.max(0, 100 - pF - pH - pS);
+
+        document.getElementById('bar-flight').style.width = `${pF}%`;
+        document.getElementById('bar-hotel').style.width = `${pH}%`;
+        document.getElementById('bar-daily').style.width = `${pD}%`;
+        document.getElementById('bar-shop').style.width = `${pS}%`;
+
+        document.getElementById('pct-flight').textContent = `${pF}%`;
+        document.getElementById('pct-hotel').textContent = `${pH}%`;
+        document.getElementById('pct-daily').textContent = `${pD}%`;
+        document.getElementById('pct-shop').textContent = `${pS}%`;
+
+        // Highlight matching row in table
+        document.querySelectorAll('#compare-table tbody tr').forEach((tr) => {
+          tr.classList.toggle('is-selected-row', tr.dataset.hotelId === hotelSel.value);
+        });
+      }
+
+      [flightSel, hotelSel, dailySel, shopRange].forEach((el) => {
+        el.addEventListener('input', updateFinance);
+        el.addEventListener('change', updateFinance);
+      });
+
+      // Presets
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          flightSel.value = btn.dataset.flight;
+          hotelSel.value = btn.dataset.hotel;
+          dailySel.value = btn.dataset.daily;
+          updateFinance();
+        });
+      });
+
+      // Click table row to select hotel in calculator
+      document.querySelectorAll('#compare-table tbody tr').forEach((tr) => {
+        tr.addEventListener('click', () => {
+          hotelSel.value = tr.dataset.hotelId;
+          updateFinance();
+        });
+      });
+
+      // Click "Подставить в калькулятор" from hotel cards -> switches to Finance tab
+      const financeTab = document.getElementById('tab-finance');
+      document.querySelectorAll('.select-for-calc').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          hotelSel.value = btn.dataset.hotelId;
+          updateFinance();
+          selectTab(financeTab, false);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      updateFinance();
+
+      // Copy shareable summary for Telegram / WhatsApp
       const copyBtn = document.getElementById('copy-share-btn');
       const copyLabel = document.getElementById('copy-share-label');
-      const shareText = `Гонконг на двоих · 15–19 декабря 2026 (4 ночи)
-Интерактивный гид с картами и ссылками: https://vdhshzg-source.github.io/hong-kong-trip-guide/
+      const shareText = `Гонконг на двоих · 15–19 декабря 2026 (4 ночи / 5 дней)
+Интерактивный гид с ценами, отелями и калькулятором бюджета:
+https://vdhshzg-source.github.io/hong-kong-trip-guide/
 
-✈️ БИЛЕТЫ (туда после 09:00, обратно удобно под check-out):
-• Trip.com (обычно дешевле всего): https://www.trip.com/flights/bangkok-to-hong-kong/tickets-bkk-hkg?dcity=bkk&acity=hkg&ddate=2026-12-15&rdate=2026-12-19&flighttype=rt&class=y&lowpricesource=searchform&quantity=2
-• Google Flights: https://www.google.com/travel/flights?q=Flights%20to%20HKG%20from%20BKK%20on%202026-12-15%20through%202026-12-19%20for%202%20adults%20nonstop
+✈️ БИЛЕТЫ (туда после 09:00, обратно под check-out):
+• HK Express (BKK): ~$280–390 за двоих
+• Emirates A380 (BKK, с багажом 30 кг и ужином!): ~$420–520 за двоих
+• Поиск на Trip.com: https://www.trip.com/flights/bangkok-to-hong-kong/tickets-bkk-hkg?dcity=bkk&acity=hkg&ddate=2026-12-15&rdate=2026-12-19&flighttype=rt&class=y&lowpricesource=searchform&quantity=2
 
-🌿 ТОП-ЗОНЫ И БУТИК-ОТЕЛИ:
-1) PoHo / Upper Sheung Wan: The Jervois · 99 Bonham · the Figo
-2) Starstreet & Hong Kong Park: The Fleming · The Hari · Ying'nFlo
-3) Tai Hang & Victoria Park: Little Tai Hang · TUVE
-4) Historic Pottinger & Tai Kwun: The Pottinger · Ovolo Central
+🌿 ТОП-ЗОНЫ И ОТЕЛИ (цены за 4 ночи с налогами +13%):
+1) PoHo / Sheung Wan (топ-1 для прогулок, кофеен и винтажных сумок):
+   • 99 Bonham (40+ м², дизайн) — ~$820–1 140
+   • the Figo (уют 4★ + патио) — ~$860–1 060
+   • The Jervois (5★ люкс-сьюты) — ~$1 920–2 340
+2) Tai Hang у Victoria Park (тихо как в Токио, 7 мин пешком до японских архивов):
+   • Little Tai Hang (~30 м²) — ~$920–1 080
+   • TUVE (Michelin минимализм) — ~$960–1 120
+3) Starstreet & Wan Chai (парк Hong Kong Park + тропа Bowen Road):
+   • Ying'nFlo — ~$780–940 · The Fleming — ~$1 360–1 660 · The Hari — ~$1 720–2 040
+4) Historic Pottinger / Hollywood Rd (выход прямо на Tai Kwun и HULA):
+   • The Pottinger — ~$1 100–1 400 · Hotel Madera Hollywood (сьют 54 м!) — ~$1 120–1 440
 
-👜 АРХИВЫ, ЯПОНЦЫ И ВИНТАЖ (все на картах внутри гида):
-INK Clothing · DELstore · Hide & Seek · Luddite · HULA · BangBang70s · Vintage 1961 · OBELLERY · Select 18 · okura · kapok · Autrefois HK`;
+💰 ИТОГО НА ДВОИХ (билеты + 4 ночи + еда/такси):
+• Разумный эстет: ~$2 030 (~$1 015 / чел.)
+• Золотая середина (Emirates + сьют 54 м²): ~$2 450 (~$1 225 / чел.)
+• Максимальный люкс: ~$3 400–3 650`;
 
       copyBtn.addEventListener('click', async () => {
         try {
