@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
+  <name>Поездка · Гонконг (15–19 дек 2026)</name>
+  <description>Hotel Madera Hollywood, 20 отобранных магазинов/кофеен, прогулочные дорожки и вулканическая природа.</description>
+  <Folder><name>🏨 Отель и транспорт</name>
+    <Placemark><name>Hotel Madera Hollywood (Ваш отель)</name><description>53-55 Hollywood Road, Central · Тел: +852 3913 2888 · Таксисту: 中環荷李活道53-55號 木的地酒店</description><Point><coordinates>114.1526,22.2823,0</coordinates></Point></Placemark>
+    <Placemark><name>Hong Kong Station (Airport Express)</name><description>Поезд из/в аэропорт HKG (24 мин). Отсюда 5 мин на такси до отеля.</description><Point><coordinates>114.1582,22.285,0</coordinates></Point></Placemark>
+  </Folder>
+  <Folder><name>🟠 Вокруг отеля: Винтаж, сумки, украшения (PoHo &amp; Hollywood Rd)</name>
+    <Placemark><name>1. HULA (Soho Boutique)</name><description>56-58 Hollywood Rd · Прямо напротив отеля! Архивный люкс (Céline, Margiela, Issey Miyake). 11:00–20:00</description><Point><coordinates>114.1524,22.2825,0</coordinates></Point></Placemark>
+    <Placemark><name>5. BangBang70s</name><description>1/F, 16A Aberdeen St · 3 мин от отеля. Винтажные кожаные сумки 60–80-х. 12:30–19:30</description><Point><coordinates>114.1514,22.2827,0</coordinates></Point></Placemark>
+    <Placemark><name>6. PMQ &amp; OBELLERY Jewellery Studio</name><description>35 Aberdeen St (Block B, H402-H403) · 3 мин от отеля. Арт-двор и авторская ювелирка. 13:00–19:30</description><Point><coordinates>114.1516,22.2833,0</coordinates></Point></Placemark>
+    <Placemark><name>7. Gough Street (улочка дизайна)</name><description>4 мин от отеля. Нишевые бутики, керамика, парфюмерия и кофейни.</description><Point><coordinates>114.1525,22.2842,0</coordinates></Point></Placemark>
+    <Placemark><name>8. Vintage 1961 (у храма Man Mo)</name><description>108 Hollywood Rd · 6 мин от отеля. Редкие вечерние сумки и винтажная бижутерия. 12:00–19:00</description><Point><coordinates>114.1502,22.2841,0</coordinates></Point></Placemark>
+    <Placemark><name>9. Select 18 (очки и артефакты)</name><description>14 Tung St, Sheung Wan · 8 мин от отеля. Стена винтажных оправ (Cartier, японский титан). 12:00–19:00</description><Point><coordinates>114.1489,22.2847,0</coordinates></Point></Placemark>
+  </Folder>
+  <Folder><name>☕ Вокруг отеля: Кофейни, пекарни, Tai Kwun и парки</name>
+    <Placemark><name>2. Tai Kwun (арт-двор)</name><description>10 Hollywood Rd · 2 мин от отеля. Исторический двор, выставки, бары, рождественская подсветка. 08:00–23:00</description><Point><coordinates>114.154,22.2813,0</coordinates></Point></Placemark>
+    <Placemark><name>3. Vission Bakery</name><description>LG/F, 7 Staunton St · 2 мин от отеля у эскалатора. Лучшие круассаны и матча-даниши. 07:30–21:00</description><Point><coordinates>114.1531,22.2817,0</coordinates></Point></Placemark>
+    <Placemark><name>4. Fineprint &amp; бары на Peel St</name><description>38 Peel St · 2 мин от отеля. Утренний спешелти-кофе и вечерние камерные бары.</description><Point><coordinates>114.1522,22.2818,0</coordinates></Point></Placemark>
+    <Placemark><name>10. Halfway Coffee (Upper Lascar Row)</name><description>12 Upper Lascar Row · 8 мин от отеля. Кофе в винтажном фарфоре на антикварной улочке. 08:00–18:00</description><Point><coordinates>114.1493,22.2845,0</coordinates></Point></Placemark>
+    <Placemark><name>11. PoHo: Tai Ping Shan St &amp; Gwee Coffee</name><description>Tai Ping Shan St / Blake Garden · 9 мин от отеля. Самые тихие «японские» переулки старого Гонконга.</description><Point><coordinates>114.1476,22.2844,0</coordinates></Point></Placemark>
+    <Placemark><name>12. Ботанический сад (HKZBG)</name><description>Albany Rd · 7 мин вверх пешком. Старейший парк → далее Hong Kong Park и Bowen Road.</description><Point><coordinates>114.1564,22.2778,0</coordinates></Point></Placemark>
+  </Folder>
+  <Folder><name>🟣 Вылазка 1: Японские архивы (Starstreet + Causeway Bay + Tai Hang)</name>
+    <Placemark><name>A. kapok (Sun Street Flagship)</name><description>8 Sun St, Wan Chai · Тихий тупик Starstreet, нишевые японские и французские марки. 11:00–20:00</description><Point><coordinates>114.1682,22.2768,0</coordinates></Point></Placemark>
+    <Placemark><name>B. INK Clothing (Авангард)</name><description>53 Paterson St, Causeway Bay · Yohji Yamamoto, Comme des Garçons, Guidi, Uma Wang. 12:00–21:00</description><Point><coordinates>114.1862,22.2813,0</coordinates></Point></Placemark>
+    <Placemark><name>C. DELstore (&amp; Archival)</name><description>51 Paterson St · Соседняя дверь с INK. Auralee, Comoli, Visvim, Graphpaper. 12:00–20:30</description><Point><coordinates>114.186,22.2812,0</coordinates></Point></Placemark>
+    <Placemark><name>D. OKURA (Fashion Walk)</name><description>1-3 Cleveland St, Causeway Bay · Токийский концепт-стор (индиго, сумки, подарки). 11:00–21:00</description><Point><coordinates>114.1866,22.2817,0</coordinates></Point></Placemark>
+    <Placemark><name>E. Hide &amp; Seek Store</name><description>1/F, 11 Pak Sha Rd · 2-й этаж. Kapital, Porter Classic, OrSlow, Needles. 13:00–20:30</description><Point><coordinates>114.1846,22.2784,0</coordinates></Point></Placemark>
+    <Placemark><name>F. Luddite (музейный архив)</name><description>15A Haven St · Архивный японский боро/сашико, винтажный деним, французский workwear. 13:00–20:00</description><Point><coordinates>114.1869,22.2775,0</coordinates></Point></Placemark>
+    <Placemark><name>Tai Hang (тихий квартал на кофе)</name><description>Спокойная малоэтажная «японская» деревенька сразу за Victoria Park.</description><Point><coordinates>114.1922,22.2792,0</coordinates></Point></Placemark>
+  </Folder>
+  <Folder><name>🎌 Вылазка 2: Аниме и фигурки (Коулун, после 14:00)</name>
+    <Placemark><name>In's Point (現時點)</name><description>530-538 Nathan Rd, Yau Ma Tei (Exit A2) · 2 этажа редких аниме-фигурок и гачапонов. 14:00–21:30</description><Point><coordinates>114.1707,22.3137,0</coordinates></Point></Placemark>
+    <Placemark><name>Sino Centre (信和中心)</name><description>582-592 Nathan Rd, Mong Kok · 5 мин от In's Point. 4 этажа манги, артбуков, винила и фигурок. 14:00–22:00</description><Point><coordinates>114.1703,22.3161,0</coordinates></Point></Placemark>
+  </Folder>
+  <Folder><name>🌋 Природа «под Чеджу» и парки</name>
+    <Placemark><name>High Island Reservoir East Dam</name><description>ЮНЕСКО Геопарк · Шестигранные вулканические базальтовые колонны и Po Pin Chau. ~60 мин такси.</description><Point><coordinates>114.3746,22.3614,0</coordinates></Point></Placemark>
+    <Placemark><name>Cape D'Aguilar (Мыс д’Агилар)</name><description>Чёрные утёсы, Thunder Cave, Crab Cave, маяк 1875 г. Красное такси довозит прямо до шлагбаума (鶴咀電台閘口)!</description><Point><coordinates>114.2597,22.2089,0</coordinates></Point></Placemark>
+    <Placemark><name>Victoria Peak · Lugard Road Lookout</name><description>15 мин такси наверх (~HK$100), затем ровная лесная петля Lugard Road с панорамой на закат.</description><Point><coordinates>114.1455,22.2759,0</coordinates></Point></Placemark>
+    <Placemark><name>Hong Kong Park &amp; Bowen Road Trail</name><description>Пешком от отеля через Ботанический сад → водопады HK Park → плоская тропа Bowen Road.</description><Point><coordinates>114.1617,22.2775,0</coordinates></Point></Placemark>
+  </Folder>
+  <Folder><name>🥾 Прогулочные дорожки</name>
+    <Placemark><name>Маршрут 1: Винтажная петля PoHo (от отеля на запад)</name><Style><LineStyle><color>#ff0c41c2</color><width>4</width></LineStyle></Style><LineString><tessellate>1</tessellate><coordinates>114.1526,22.2823,0 114.1524,22.2825,0 114.1514,22.2827,0 114.1516,22.2833,0 114.1525,22.2842,0 114.1502,22.2841,0 114.1489,22.2847,0 114.1493,22.2845,0 114.1476,22.2844,0</coordinates></LineString></Placemark>
+    <Placemark><name>Маршрут 2: Tai Kwun → Ботанический сад → HK Park</name><Style><LineStyle><color>#ff3d8015</color><width>4</width></LineStyle></Style><LineString><tessellate>1</tessellate><coordinates>114.1526,22.2823,0 114.1531,22.2817,0 114.154,22.2813,0 114.1564,22.2778,0 114.1617,22.2775,0</coordinates></LineString></Placemark>
+    <Placemark><name>Маршрут 3: Японские архивы (Causeway Bay → Tai Hang)</name><Style><LineStyle><color>#ffb83a3f</color><width>4</width></LineStyle></Style><LineString><tessellate>1</tessellate><coordinates>114.1862,22.2813,0 114.186,22.2812,0 114.1866,22.2817,0 114.1846,22.2784,0 114.1869,22.2775,0 114.1922,22.2792,0</coordinates></LineString></Placemark>
+  </Folder>
+</Document></kml>
