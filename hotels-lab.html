@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Гонконг 15–19 дек · Личный подбор зон и отелей</title>
+  <title>Гонконг 15–19 дек · Личный подбор зон, отелей и карта</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <style>
     :root {
       color-scheme: light dark;
@@ -35,7 +36,6 @@
       --radius-sm: 8px;
       --radius-pill: 999px;
       --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     [data-theme="dark"] {
@@ -65,11 +65,7 @@
       --shadow-lg: 0 18px 46px rgba(0, 0, 0, 0.6);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: var(--font-sans);
@@ -80,869 +76,608 @@
       padding-bottom: 108px;
     }
 
-    a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-    a:hover {
-      text-decoration: underline;
-    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
 
     .container {
-      max-width: 1260px;
+      max-width: 1280px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
-    /* Header */
+    /* Header & Tabs */
     .topbar {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 40;
-      backdrop-filter: blur(10px);
+      z-index: 500;
     }
     .topbar-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 12px 0;
+      gap: 14px;
+      padding: 11px 0;
       flex-wrap: wrap;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; }
     .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--accent);
-      flex-shrink: 0;
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--accent); flex-shrink: 0;
     }
-    .brand h1 {
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-    .brand-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .btn {
+    .brand h1 { font-size: 15.5px; font-weight: 700; letter-spacing: -0.01em; }
+    .brand-sub { font-size: 12px; color: var(--text-muted); }
+
+    .main-tabs {
       display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      background: var(--surface-alt);
       border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 3px;
+      gap: 3px;
+    }
+    .main-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .main-tab:hover { color: var(--text); }
+    .main-tab[aria-selected="true"] {
       background: var(--surface);
       color: var(--text);
-      padding: 7px 12px;
-      border-radius: var(--radius-sm);
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      padding: 7px 12px; border-radius: var(--radius-sm);
+      font-size: 13px; font-weight: 500; cursor: pointer;
       transition: background 0.15s, border-color 0.15s, color 0.15s;
       font-family: inherit;
     }
-    .btn:hover {
-      background: var(--surface-alt);
-      border-color: var(--border-strong);
-      text-decoration: none;
-    }
-    .btn-primary {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-    }
-    .btn-primary:hover {
-      opacity: 0.92;
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-    }
-    .btn-sm {
-      padding: 5px 9px;
-      font-size: 12px;
-    }
+    .btn:hover { background: var(--surface-alt); border-color: var(--border-strong); text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    .btn-primary:hover { opacity: 0.92; background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    .btn-sm { padding: 5px 9px; font-size: 12px; }
 
-    /* Hero / Brief Strip */
-    .hero {
-      padding: 24px 0 18px;
-    }
-    .hero-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-    .hero h2 {
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-    }
-    .hero p {
-      font-size: 14px;
-      color: var(--text-muted);
-      max-width: 780px;
-      margin-top: 6px;
-    }
+    /* Hero */
+    .hero { padding: 22px 0 16px; }
+    .hero h2 { font-size: 23px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+    .hero p { font-size: 14px; color: var(--text-muted); max-width: 820px; margin-top: 6px; }
     .kpi-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-      gap: 10px;
-      margin-top: 14px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 10px; margin-top: 14px;
     }
     .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 11px 14px;
-      box-shadow: var(--shadow-sm);
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 11px 14px; box-shadow: var(--shadow-sm);
     }
-    .kpi-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-subtle);
-      font-weight: 600;
-    }
-    .kpi-value {
-      font-size: 15px;
-      font-weight: 700;
-      margin-top: 3px;
-    }
-    .kpi-note {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
+    .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-subtle); font-weight: 600; }
+    .kpi-value { font-size: 15px; font-weight: 700; margin-top: 3px; }
+    .kpi-note { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
 
-    /* Section Headers */
-    .section {
-      margin-top: 24px;
-    }
+    /* Sections */
+    .section { margin-top: 22px; }
     .section-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
+      display: flex; align-items: baseline; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 12px;
     }
-    .section-title {
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .section-title { font-size: 18px; font-weight: 700; letter-spacing: -0.015em; display: flex; align-items: center; gap: 8px; }
     .step-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 24px; height: 24px; border-radius: 50%;
+      background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 700;
     }
-    .section-hint {
-      font-size: 13px;
-      color: var(--text-muted);
+    .section-hint { font-size: 13px; color: var(--text-muted); }
+
+    /* Zones Grid */
+    .zones-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 980px) { .zones-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .zones-grid { grid-template-columns: 1fr; } }
+
+    .zone-card {
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: var(--radius); padding: 14px 15px; cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      display: flex; flex-direction: column; gap: 9px; text-align: left;
+      box-shadow: var(--shadow-sm); position: relative;
+    }
+    .zone-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); }
+    .zone-card.selected { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .zone-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .zone-name { font-size: 15px; font-weight: 700; line-height: 1.25; color: var(--text); display: flex; align-items: center; gap: 7px; }
+    .zone-swatch { width: 11px; height: 11px; border-radius: 3px; flex-shrink: 0; display: inline-block; }
+    .zone-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    .tag {
+      display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px;
+      border-radius: var(--radius-pill); font-size: 11px; font-weight: 600;
+      white-space: nowrap; border: 1px solid transparent;
+    }
+    .tag-green { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+    .tag-amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+    .tag-terracotta { background: var(--terracotta-soft); color: var(--terracotta); border-color: var(--terracotta-border); }
+    .tag-violet { background: var(--violet-soft); color: var(--violet); border-color: var(--violet-border); }
+    .tag-neutral { background: var(--surface-alt); color: var(--text-muted); border-color: var(--border); }
+
+    .zone-desc { font-size: 12.5px; color: var(--text-muted); line-height: 1.45; }
+    .zone-bars {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px; padding-top: 4px; border-top: 1px solid var(--border);
+    }
+    .zbar { display: flex; flex-direction: column; gap: 3px; }
+    .zbar-label { font-size: 10px; color: var(--text-subtle); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .zbar-track { height: 5px; background: var(--surface-alt); border-radius: 3px; overflow: hidden; }
+    .zbar-fill { height: 100%; border-radius: 3px; }
+    .zone-meta { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-muted); padding-top: 4px; }
+    .zone-price { font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+    .zone-walk { font-size: 11.5px; color: var(--text-muted); background: var(--surface-alt); padding: 6px 9px; border-radius: 6px; line-height: 1.4; }
+    .zone-walk strong { color: var(--text); }
+
+    /* Filters */
+    .filter-panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px 16px;
+      box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 12px;
+    }
+    .filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+    .filter-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .filter-label { font-size: 12px; font-weight: 600; color: var(--text-subtle); margin-right: 2px; }
+    .pill {
+      border: 1px solid var(--border); background: var(--surface-alt); color: var(--text-muted);
+      padding: 5px 11px; border-radius: var(--radius-pill);
+      font-size: 12.5px; font-weight: 500; cursor: pointer; transition: all 0.14s; font-family: inherit;
+    }
+    .pill:hover { border-color: var(--border-strong); color: var(--text); }
+    .pill.active { background: var(--accent); border-color: var(--accent); color: #ffffff; font-weight: 600; }
+    .filter-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; padding-top: 10px; border-top: 1px solid var(--border);
+    }
+    .results-count { font-size: 13px; color: var(--text-muted); }
+    .results-count strong { color: var(--text); }
+    .controls-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    select.sort-select {
+      border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
+      padding: 6px 10px; border-radius: var(--radius-sm); font-size: 12.5px; font-family: inherit; cursor: pointer;
+    }
+    .segmented {
+      display: inline-flex; border: 1px solid var(--border); border-radius: var(--radius-sm);
+      overflow: hidden; background: var(--surface-alt);
+    }
+    .segmented button {
+      border: none; background: transparent; color: var(--text-muted);
+      padding: 6px 11px; font-size: 12.5px; font-weight: 500; cursor: pointer; font-family: inherit;
+    }
+    .segmented button.active { background: var(--surface); color: var(--text); font-weight: 600; box-shadow: var(--shadow-sm); }
+
+    /* Matrix Table */
+    .table-wrap {
+      margin-top: 14px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow-x: auto; box-shadow: var(--shadow-sm);
+    }
+    table.matrix { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 980px; }
+    table.matrix thead th {
+      text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em;
+      color: var(--text-subtle); background: var(--surface-alt);
+      padding: 10px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; font-weight: 600;
+    }
+    table.matrix tbody tr { border-bottom: 1px solid var(--border); transition: background 0.12s; }
+    table.matrix tbody tr:last-child { border-bottom: none; }
+    table.matrix tbody tr:hover { background: var(--surface-alt); }
+    table.matrix tbody tr.row-compared { background: var(--accent-soft); }
+    table.matrix td { padding: 12px; vertical-align: top; }
+    .hotel-title { font-weight: 700; font-size: 14px; color: var(--text); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .hotel-addr { font-size: 11.5px; color: var(--text-muted); margin-top: 3px; }
+    .price-main { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .price-sub { font-size: 11.5px; color: var(--text-muted); white-space: nowrap; margin-top: 2px; }
+    .rating-main { font-weight: 700; font-size: 13.5px; color: var(--text); white-space: nowrap; }
+    .rating-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+    .pro-con { font-size: 12px; line-height: 1.4; display: flex; flex-direction: column; gap: 4px; max-width: 280px; }
+    .pro-line { color: var(--text); }
+    .con-line { color: var(--text-muted); }
+    .links-col { display: flex; flex-direction: column; gap: 5px; min-width: 116px; }
+    .cmp-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 5px 9px; border-radius: 6px; font-size: 12px; font-weight: 600;
+      border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+      cursor: pointer; font-family: inherit; white-space: nowrap;
+    }
+    .cmp-btn.active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .ext-links { display: flex; gap: 5px; flex-wrap: wrap; }
+    .ext-link {
+      font-size: 11.5px; padding: 3px 7px; border-radius: 5px;
+      border: 1px solid var(--border); background: var(--surface-alt);
+      color: var(--text); font-weight: 500; white-space: nowrap;
+    }
+    .ext-link:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+    /* Cards View */
+    .cards-grid { margin-top: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 780px) { .cards-grid { grid-template-columns: 1fr; } }
+    .hcard {
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius);
+      padding: 15px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow-sm);
+    }
+    .hcard.row-compared { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .hcard-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .hcard-metrics {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+      background: var(--surface-alt); padding: 9px 11px; border-radius: 8px; font-size: 12px;
+    }
+    .hcard-metrics span { display: block; font-size: 10.5px; color: var(--text-subtle); }
+    .hcard-metrics strong { font-size: 13px; color: var(--text); }
+    .hcard-foot {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      flex-wrap: wrap; padding-top: 8px; border-top: 1px solid var(--border);
     }
 
-    /* Zone Grid */
-    .zones-grid {
+    .empty-box {
+      padding: 36px 20px; text-align: center; color: var(--text-muted);
+      background: var(--surface); border: 1px dashed var(--border-strong);
+      border-radius: var(--radius); margin-top: 14px;
+    }
+
+    /* Audit */
+    details.audit-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 13px 16px; margin-top: 12px; box-shadow: var(--shadow-sm);
+    }
+    details.audit-box summary {
+      cursor: pointer; font-weight: 600; font-size: 14px; list-style: none;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    details.audit-box summary::-webkit-details-marker { display: none; }
+    details.audit-box summary::after { content: "Показать ▾"; font-size: 12px; color: var(--text-subtle); font-weight: 500; }
+    details.audit-box[open] summary::after { content: "Свернуть ▴"; }
+    .audit-grid {
+      margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px;
+    }
+    .audit-item { background: var(--surface-alt); border-radius: 8px; padding: 9px 11px; font-size: 12.5px; }
+    .audit-item strong { display: block; margin-bottom: 2px; }
+    .audit-item span { color: var(--text-muted); }
+
+    /* ================= MAP TAB ================= */
+    .map-layout {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
+      grid-template-columns: 330px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+      margin-top: 16px;
     }
-    @media (max-width: 980px) {
-      .zones-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-    @media (max-width: 640px) {
-      .zones-grid {
+    @media (max-width: 960px) {
+      .map-layout {
         grid-template-columns: 1fr;
       }
+      .map-stage-wrap {
+        order: -1;
+      }
     }
-    .zone-card {
+    .map-sidebar {
       background: var(--surface);
-      border: 1.5px solid var(--border);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px 15px;
-      cursor: pointer;
-      transition: border-color 0.15s, box-shadow 0.15s, transform 0.12s, background 0.15s;
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      gap: 9px;
-      text-align: left;
-      position: relative;
-      box-shadow: var(--shadow-sm);
+      max-height: 670px;
+      overflow: hidden;
     }
-    .zone-card:hover {
-      border-color: var(--border-strong);
-      box-shadow: var(--shadow-md);
-    }
-    .zone-card.selected {
-      border-color: var(--accent);
-      background: var(--surface);
-      box-shadow: 0 0 0 3px var(--accent-soft);
-    }
-    .zone-card-top {
+    .map-sb-head {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
+      flex-direction: column;
       gap: 8px;
     }
-    .zone-name {
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 1.25;
-      color: var(--text);
-    }
-    .zone-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-    .tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 2px 8px;
-      border-radius: var(--radius-pill);
-      font-size: 11px;
-      font-weight: 600;
-      white-space: nowrap;
-      border: 1px solid transparent;
-    }
-    .tag-green {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-color: var(--accent-border);
-    }
-    .tag-amber {
-      background: var(--amber-soft);
-      color: var(--amber);
-      border-color: var(--amber-border);
-    }
-    .tag-terracotta {
-      background: var(--terracotta-soft);
-      color: var(--terracotta);
-      border-color: var(--terracotta-border);
-    }
-    .tag-violet {
-      background: var(--violet-soft);
-      color: var(--violet);
-      border-color: var(--violet-border);
-    }
-    .tag-neutral {
-      background: var(--surface-alt);
-      color: var(--text-muted);
-      border-color: var(--border);
-    }
-
-    .zone-desc {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      line-height: 1.45;
-    }
-    .zone-bars {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+    .map-sb-actions {
+      display: flex;
+      flex-wrap: wrap;
       gap: 6px;
-      padding-top: 4px;
-      border-top: 1px solid var(--border);
     }
-    .zbar {
+    .map-route-toggle {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+      padding-top: 2px;
+    }
+    .map-sb-list {
+      overflow-y: auto;
+      padding: 10px 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .mzone-group {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .mzone-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 10px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+    }
+    .mzone-check-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 700;
+      flex: 1;
+      min-width: 0;
+    }
+    .mzone-check-label span.mzone-title {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .mzone-focus {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 11px;
+      cursor: pointer;
+      font-family: inherit;
+      flex-shrink: 0;
+    }
+    .mzone-focus:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .mzone-hotels {
+      padding: 6px 8px;
       display: flex;
       flex-direction: column;
       gap: 3px;
     }
-    .zbar-label {
-      font-size: 10px;
-      color: var(--text-subtle);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .zbar-track {
-      height: 5px;
-      background: var(--surface-alt);
-      border-radius: 3px;
-      overflow: hidden;
-    }
-    .zbar-fill {
-      height: 100%;
-      background: var(--accent);
-      border-radius: 3px;
-    }
-    .zone-meta {
+    .mhotel-row {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      color: var(--text-muted);
-      padding-top: 4px;
-    }
-    .zone-price {
-      font-weight: 700;
-      color: var(--text);
-      font-variant-numeric: tabular-nums;
-    }
-    .zone-walk {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      background: var(--surface-alt);
-      padding: 6px 9px;
-      border-radius: 6px;
-      line-height: 1.4;
-    }
-    .zone-walk strong {
-      color: var(--text);
-    }
-
-    /* Filter Bar */
-    .filter-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .filter-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px 16px;
-    }
-    .filter-group {
-      display: flex;
-      align-items: center;
       gap: 6px;
-      flex-wrap: wrap;
-    }
-    .filter-label {
+      padding: 4px 5px;
+      border-radius: 6px;
       font-size: 12px;
-      font-weight: 600;
-      color: var(--text-subtle);
-      margin-right: 2px;
-    }
-    .pill {
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text-muted);
-      padding: 5px 11px;
-      border-radius: var(--radius-pill);
-      font-size: 12.5px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.14s;
-      font-family: inherit;
-    }
-    .pill:hover {
-      border-color: var(--border-strong);
-      color: var(--text);
-    }
-    .pill.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-      font-weight: 600;
-    }
-    .filter-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-    }
-    .results-count {
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-    .results-count strong {
-      color: var(--text);
-    }
-    .controls-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    select.sort-select {
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
-      padding: 6px 10px;
-      border-radius: var(--radius-sm);
-      font-size: 12.5px;
-      font-family: inherit;
-      cursor: pointer;
-    }
-    .segmented {
-      display: inline-flex;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      overflow: hidden;
-      background: var(--surface-alt);
-    }
-    .segmented button {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      padding: 6px 11px;
-      font-size: 12.5px;
-      font-weight: 500;
-      cursor: pointer;
-      font-family: inherit;
-    }
-    .segmented button.active {
-      background: var(--surface);
-      color: var(--text);
-      font-weight: 600;
-      box-shadow: var(--shadow-sm);
-    }
-
-    /* Matrix Table */
-    .table-wrap {
-      margin-top: 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow-x: auto;
-      box-shadow: var(--shadow-sm);
-    }
-    table.matrix {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-      min-width: 980px;
-    }
-    table.matrix thead th {
-      text-align: left;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-subtle);
-      background: var(--surface-alt);
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-      font-weight: 600;
-    }
-    table.matrix tbody tr {
-      border-bottom: 1px solid var(--border);
       transition: background 0.12s;
     }
-    table.matrix tbody tr:last-child {
-      border-bottom: none;
-    }
-    table.matrix tbody tr:hover {
+    .mhotel-row:hover {
       background: var(--surface-alt);
     }
-    table.matrix tbody tr.row-compared {
-      background: var(--accent-soft);
-    }
-    table.matrix td {
-      padding: 12px;
-      vertical-align: top;
-    }
-    .hotel-title {
-      font-weight: 700;
-      font-size: 14px;
-      color: var(--text);
+    .mhotel-row label {
       display: flex;
       align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
+      gap: 7px;
+      cursor: pointer;
+      flex: 1;
+      min-width: 0;
     }
-    .hotel-addr {
-      font-size: 11.5px;
+    .mhotel-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 500;
+    }
+    .mhotel-price {
+      font-size: 11px;
       color: var(--text-muted);
-      margin-top: 3px;
-    }
-    .price-main {
-      font-size: 15px;
-      font-weight: 700;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
+      cursor: pointer;
     }
-    .price-sub {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      white-space: nowrap;
-      margin-top: 2px;
+    .mhotel-price:hover {
+      color: var(--accent);
+      text-decoration: underline;
     }
-    .rating-main {
-      font-weight: 700;
-      font-size: 13.5px;
-      color: var(--text);
-      white-space: nowrap;
-    }
-    .rating-sub {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-    .pro-con {
-      font-size: 12px;
-      line-height: 1.4;
+
+    .map-stage-wrap {
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      max-width: 280px;
+      gap: 10px;
     }
-    .pro-line {
-      color: var(--text);
+    .map-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 13px;
+      font-size: 12.5px;
     }
-    .con-line {
+    .map-legend-inline {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
       color: var(--text-muted);
     }
-    .links-col {
-      display: flex;
-      flex-direction: column;
+    .legend-dot {
+      display: inline-flex;
+      align-items: center;
       gap: 5px;
-      min-width: 116px;
     }
-    .cmp-btn {
+    .legend-poly {
+      width: 14px; height: 10px; border-radius: 3px;
+      background: rgba(14, 116, 144, 0.25); border: 1.5px solid #0e7490; display: inline-block;
+    }
+    .legend-line {
+      width: 18px; height: 0; border-top: 2.5px dashed var(--text-muted); display: inline-block;
+    }
+    .legend-pin {
+      width: 10px; height: 10px; border-radius: 50%; background: var(--accent); border: 2px solid #fff;
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.3); display: inline-block;
+    }
+
+    #hkMap {
+      width: 100%;
+      height: 590px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      background: var(--surface-alt);
+      z-index: 1;
+    }
+    @media (max-width: 640px) {
+      #hkMap { height: 430px; }
+    }
+
+    /* Custom Leaflet Pin Labels & Popups */
+    .hk-pin {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      padding: 5px 9px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-      font-family: inherit;
-      white-space: nowrap;
-    }
-    .cmp-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
+      padding: 2px 6px;
+      border-radius: 999px;
       color: #ffffff;
-    }
-    .ext-links {
-      display: flex;
-      gap: 5px;
-      flex-wrap: wrap;
-    }
-    .ext-link {
-      font-size: 11.5px;
-      padding: 3px 7px;
-      border-radius: 5px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
-      font-weight: 500;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: var(--font-sans);
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 7px rgba(0,0,0,0.35);
       white-space: nowrap;
+      transform: translate(-50%, -50%);
+      transition: transform 0.12s;
     }
-    .ext-link:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      text-decoration: none;
+    .hk-pin:hover {
+      transform: translate(-50%, -50%) scale(1.12);
+      z-index: 1000 !important;
     }
-
-    /* Cards View */
-    .cards-grid {
-      margin-top: 14px;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+    .hk-pin.pin-compared {
+      border-color: #fde047;
+      box-shadow: 0 0 0 2px #1c1a17, 0 3px 10px rgba(0,0,0,0.45);
     }
-    @media (max-width: 780px) {
-      .cards-grid {
-        grid-template-columns: 1fr;
-      }
+    .zone-label-icon {
+      background: rgba(255, 255, 255, 0.9);
+      color: #1c1a17;
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.18);
+      border: 1.5px solid currentColor;
+      pointer-events: none;
     }
-    .hcard {
+    .leaflet-popup-content-wrapper {
+      border-radius: 10px;
       background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 15px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      box-shadow: var(--shadow-sm);
+      color: var(--text);
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
     }
-    .hcard.row-compared {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-soft);
-    }
-    .hcard-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-    .hcard-metrics {
+    .leaflet-popup-tip { background: var(--surface); }
+    .leaflet-popup-content { margin: 11px 13px; font-family: var(--font-sans); font-size: 12.5px; line-height: 1.45; }
+    .pop-title { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+    .pop-meta { font-size: 11.5px; color: var(--text-muted); margin-bottom: 6px; }
+    .pop-price { font-weight: 700; font-size: 13.5px; margin-bottom: 5px; }
+    .pop-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+
+    /* Zone Boundaries & Routes Breakdown Grid */
+    .routes-grid {
+      margin-top: 16px;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-      background: var(--surface-alt);
-      padding: 9px 11px;
-      border-radius: 8px;
-      font-size: 12px;
+      gap: 12px;
     }
-    .hcard-metrics span {
-      display: block;
-      font-size: 10.5px;
-      color: var(--text-subtle);
-    }
-    .hcard-metrics strong {
-      font-size: 13px;
-      color: var(--text);
-    }
-    .hcard-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
-    }
-
-    /* Empty state */
-    .empty-box {
-      padding: 36px 20px;
-      text-align: center;
-      color: var(--text-muted);
-      background: var(--surface);
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius);
-      margin-top: 14px;
-    }
-
-    /* Audit Details */
-    details.audit-box {
+    @media (max-width: 980px) { .routes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .routes-grid { grid-template-columns: 1fr; } }
+    .route-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 13px 16px;
-      margin-top: 12px;
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 13px 14px;
       box-shadow: var(--shadow-sm);
-    }
-    details.audit-box summary {
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 14px;
-      list-style: none;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      transition: box-shadow 0.15s;
     }
-    details.audit-box summary::-webkit-details-marker {
-      display: none;
-    }
-    details.audit-box summary::after {
-      content: "Показать ▾";
-      font-size: 12px;
-      color: var(--text-subtle);
-      font-weight: 500;
-    }
-    details.audit-box[open] summary::after {
-      content: "Свернуть ▴";
-    }
-    .audit-grid {
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 10px;
-    }
-    .audit-item {
-      background: var(--surface-alt);
-      border-radius: 8px;
-      padding: 9px 11px;
-      font-size: 12.5px;
-    }
-    .audit-item strong {
-      display: block;
-      margin-bottom: 2px;
-    }
-    .audit-item span {
-      color: var(--text-muted);
-    }
+    .route-card:hover { box-shadow: var(--shadow-md); }
+    .route-card h4 { font-size: 14px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .route-card p { font-size: 12px; color: var(--text-muted); line-height: 1.45; }
+    .route-card p strong { color: var(--text); }
 
     /* Sticky Compare Bar */
     .compare-dock {
-      position: fixed;
-      left: 50%;
-      bottom: 16px;
-      transform: translateX(-50%);
+      position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%);
       width: min(920px, calc(100% - 24px));
-      background: var(--text);
-      color: var(--bg);
-      border-radius: 14px;
-      padding: 11px 15px;
-      box-shadow: var(--shadow-lg);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      z-index: 60;
-      transition: transform 0.2s ease, opacity 0.2s ease;
+      background: var(--text); color: var(--bg);
+      border-radius: 14px; padding: 11px 15px; box-shadow: var(--shadow-lg);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      z-index: 600; transition: transform 0.2s ease, opacity 0.2s ease;
     }
-    .compare-dock.hidden {
-      opacity: 0;
-      pointer-events: none;
-      transform: translate(-50%, 24px);
-    }
-    .dock-chips {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      font-size: 12.5px;
-    }
+    .compare-dock.hidden { opacity: 0; pointer-events: none; transform: translate(-50%, 24px); }
+    .dock-chips { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12.5px; }
     .dock-chip {
-      background: rgba(255, 255, 255, 0.14);
-      color: inherit;
-      padding: 4px 9px;
-      border-radius: var(--radius-pill);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 500;
+      background: rgba(255, 255, 255, 0.14); color: inherit;
+      padding: 4px 9px; border-radius: var(--radius-pill);
+      display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500;
     }
-    [data-theme="dark"] .dock-chip {
-      background: rgba(28, 26, 23, 0.18);
-    }
-    .dock-chip button {
-      border: none;
-      background: none;
-      color: inherit;
-      cursor: pointer;
-      font-size: 13px;
-      line-height: 1;
-      opacity: 0.8;
-    }
-    .dock-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
+    [data-theme="dark"] .dock-chip { background: rgba(28, 26, 23, 0.18); }
+    .dock-chip button { border: none; background: none; color: inherit; cursor: pointer; font-size: 13px; line-height: 1; opacity: 0.8; }
+    .dock-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
-    /* Native Dialog for Side-by-Side Compare */
+    /* Dialog */
     dialog.cmp-dialog {
-      width: min(1080px, calc(100vw - 24px));
-      max-height: 88vh;
-      margin: auto;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      background: var(--surface);
-      color: var(--text);
-      padding: 0;
-      box-shadow: var(--shadow-lg);
-      overflow: hidden;
+      width: min(1080px, calc(100vw - 24px)); max-height: 88vh; margin: auto;
+      border: 1px solid var(--border); border-radius: 16px;
+      background: var(--surface); color: var(--text); padding: 0;
+      box-shadow: var(--shadow-lg); overflow: hidden;
     }
-    dialog.cmp-dialog::backdrop {
-      background: rgba(15, 14, 12, 0.58);
-      backdrop-filter: blur(4px);
-    }
+    dialog.cmp-dialog::backdrop { background: rgba(15, 14, 12, 0.58); backdrop-filter: blur(4px); }
     .dlg-head {
-      padding: 15px 20px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+      padding: 15px 20px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
       background: var(--surface-alt);
     }
-    .dlg-head h3 {
-      font-size: 17px;
-      font-weight: 700;
-    }
-    .dlg-body {
-      padding: 16px 20px 20px;
-      overflow: auto;
-      max-height: calc(88vh - 64px);
-    }
-    table.cmp-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-      min-width: 640px;
-    }
-    table.cmp-table th,
-    table.cmp-table td {
-      border-bottom: 1px solid var(--border);
-      padding: 10px 12px;
-      text-align: left;
-      vertical-align: top;
-    }
+    .dlg-head h3 { font-size: 17px; font-weight: 700; }
+    .dlg-body { padding: 16px 20px 20px; overflow: auto; max-height: calc(88vh - 64px); }
+    table.cmp-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 640px; }
+    table.cmp-table th, table.cmp-table td { border-bottom: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
     table.cmp-table th {
-      width: 170px;
-      font-size: 11.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-subtle);
-      background: var(--surface-alt);
-      font-weight: 600;
+      width: 170px; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em;
+      color: var(--text-subtle); background: var(--surface-alt); font-weight: 600;
     }
-    .delta-pill {
-      display: inline-block;
-      margin-top: 3px;
-      padding: 2px 7px;
-      border-radius: var(--radius-pill);
-      font-size: 11px;
-      font-weight: 700;
-    }
-    .delta-base {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-    .delta-plus {
-      background: var(--amber-soft);
-      color: var(--amber);
-    }
+    .delta-pill { display: inline-block; margin-top: 3px; padding: 2px 7px; border-radius: var(--radius-pill); font-size: 11px; font-weight: 700; }
+    .delta-base { background: var(--accent-soft); color: var(--accent); }
+    .delta-plus { background: var(--amber-soft); color: var(--amber); }
 
     .footer-note {
-      margin-top: 30px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      font-size: 12px;
-      color: var(--text-subtle);
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--border);
+      font-size: 12px; color: var(--text-subtle);
+      display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
-    .hidden {
-      display: none !important;
-    }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
@@ -955,168 +690,234 @@
           <div class="brand-sub">Личный инструмент отбора · 15–19 декабря 2026 (4 ночи, 2 взрослых)</div>
         </div>
       </div>
+
+      <div class="main-tabs" role="tablist" aria-label="Разделы инструмента">
+        <button type="button" class="main-tab" role="tab" id="tabBtnSelector" aria-selected="true" aria-controls="panelSelector">
+          Подбор и матрица (22)
+        </button>
+        <button type="button" class="main-tab" role="tab" id="tabBtnMap" aria-selected="false" aria-controls="panelMap">
+          🗺 Карта зон и маршрутов
+        </button>
+      </div>
+
       <div class="topbar-actions">
         <a class="btn btn-sm" href="./index.html" title="Открыть отдельный гид для парня">Гид поездки ↗</a>
-        <button class="btn btn-sm" id="btnResetAll" type="button">Сбросить фильтры</button>
         <button class="btn btn-sm" id="btnTheme" type="button" aria-label="Переключить тему">◐ Тема</button>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <section class="hero">
-      <div class="hero-head">
-        <div>
-          <h2>Сначала выбираем прогулочную зону, затем — честный баланс цены и отеля</h2>
-          <p>
-            Все 6 зон перепроверены с нуля под прогулки на 15–20 тысяч шагов (эстетичные улочки без толп + природа рядом).
-            Отели отфильтрованы только по жёстким фактам: реально открыты в декабре 2026, проверенный адрес и зона, чистые отзывы без красных флагов.
-            Цены — ориентир за <strong>4 ночи на двоих с налогами HK (+13%)</strong>.
-          </p>
+    <!-- ==================== TAB 1: SELECTOR & MATRIX ==================== -->
+    <div id="panelSelector" role="tabpanel" aria-labelledby="tabBtnSelector">
+      <section class="hero">
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:12px; flex-wrap:wrap;">
+          <div>
+            <h2>Сначала выбираем прогулочную зону, затем — честный баланс цены и отеля</h2>
+            <p>
+              Все 6 зон перепроверены с нуля под прогулки на 15–20 тысяч шагов (эстетичные улочки без толп + природа рядом).
+              Отели отфильтрованы только по жёстким фактам: реально открыты в декабре 2026, проверенный адрес и зона, чистые отзывы без красных флагов.
+              Цены — ориентир за <strong>4 ночи на двоих с налогами HK (+13%)</strong>.
+            </p>
+          </div>
+          <button class="btn btn-sm" id="btnResetAll" type="button">Сбросить фильтры</button>
         </div>
-      </div>
-      <div class="kpi-strip">
-        <div class="kpi-card">
-          <div class="kpi-label">Приоритет №1 · Зона</div>
-          <div class="kpi-value">6 проверенных зон</div>
-          <div class="kpi-note">3 перепроверены + 3 найдены заново (ещё 5 отсеяны)</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Приоритет №2 · Дверь</div>
-          <div class="kpi-value">Гибкий компромисс</div>
-          <div class="kpi-note">Оживлённая улица допустима, если цена и точка лучше</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Приоритет №3 · Сон</div>
-          <div class="kpi-value">22 чистых отеля</div>
-          <div class="kpi-note">Компактные ок, не «клетки» и не хостелы; 17 отсеяны</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Приоритет №4 · Бюджет</div>
-          <div class="kpi-value">$620 → $1 200 (+3 «Вау»)</div>
-          <div class="kpi-note">Весь честный спектр от минимума до потолка за 4 ночи</div>
-        </div>
-      </div>
-    </section>
 
-    <!-- STEP 1: ZONES -->
-    <section class="section" aria-labelledby="zones-heading">
-      <div class="section-head">
-        <h2 class="section-title" id="zones-heading">
-          <span class="step-badge">1</span>
-          Выберите одну или несколько прогулочных зон
-        </h2>
-        <div class="section-hint">Кликните по карточкам зон, чтобы отфильтровать отели ниже · повторный клик снимает выбор</div>
-      </div>
-      <div class="zones-grid" id="zonesGrid"></div>
-    </section>
-
-    <!-- STEP 2: SIMPLE FILTERS + MATRIX / CARDS -->
-    <section class="section" aria-labelledby="hotels-heading">
-      <div class="section-head">
-        <h2 class="section-title" id="hotels-heading">
-          <span class="step-badge">2</span>
-          Селекция отелей и соотношение параметров
-        </h2>
-        <div class="section-hint">По каждому отелю сразу видно, по какому критерию он попал в список и чем вы жертвуете</div>
-      </div>
-
-      <div class="filter-panel">
-        <div class="filter-row">
-          <div class="filter-group" role="group" aria-label="Фильтр по бюджету за 4 ночи">
-            <span class="filter-label">Бюджет (4н):</span>
-            <button class="pill active" data-filter="budget" data-value="all" type="button">Все</button>
-            <button class="pill" data-filter="budget" data-value="min" type="button">Минимум до $750</button>
-            <button class="pill" data-filter="budget" data-value="opt" type="button">$750–$1 000</button>
-            <button class="pill" data-filter="budget" data-value="under1200" type="button">До цели $1 200</button>
-            <button class="pill" data-filter="budget" data-value="wow" type="button">Только «Вау» $1 200+</button>
+        <div class="kpi-strip">
+          <div class="kpi-card">
+            <div class="kpi-label">Приоритет №1 · Зона</div>
+            <div class="kpi-value">6 проверенных зон</div>
+            <div class="kpi-note">3 перепроверены + 3 найдены заново (ещё 5 отсеяны)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Приоритет №2 · Дверь</div>
+            <div class="kpi-value">Гибкий компромисс</div>
+            <div class="kpi-note">Оживлённая улица допустима, если цена и точка лучше</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Приоритет №3 · Сон</div>
+            <div class="kpi-value">22 чистых отеля</div>
+            <div class="kpi-note">Компактные ок, не «клетки» и не хостелы; 17 отсеяны</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Приоритет №4 · Бюджет</div>
+            <div class="kpi-value">$620 → $1 200 (+3 «Вау»)</div>
+            <div class="kpi-note">Весь честный спектр от минимума до потолка за 4 ночи</div>
           </div>
         </div>
+      </section>
 
-        <div class="filter-row">
-          <div class="filter-group" role="group" aria-label="Фильтр по выходу из отеля">
-            <span class="filter-label">Выход из двери:</span>
-            <button class="pill active" data-filter="doorstep" data-value="all" type="button">Любой</button>
-            <button class="pill" data-filter="doorstep" data-value="quiet" type="button">Сразу тихо и красиво</button>
-            <button class="pill" data-filter="doorstep" data-value="lively" type="button">Оживлённая улица (выгоднее цена)</button>
-          </div>
+      <section class="section" aria-labelledby="zones-heading">
+        <div class="section-head">
+          <h2 class="section-title" id="zones-heading">
+            <span class="step-badge">1</span>
+            Выберите одну или несколько прогулочных зон
+          </h2>
+          <div class="section-hint">Кликните по карточкам зон, чтобы отфильтровать отели ниже · цвет совпадает с картой</div>
+        </div>
+        <div class="zones-grid" id="zonesGrid"></div>
+      </section>
 
-          <div class="filter-group" role="group" aria-label="Дополнительные критерии">
-            <span class="filter-label">Дополнительно:</span>
-            <button class="pill" data-toggle="topRating" type="button">Топ-сон (8.8+ / 4.4★)</button>
-            <button class="pill" data-toggle="spacious" type="button">Просторные (25+ м²)</button>
-            <button class="pill" data-toggle="hideWow" type="button">Скрыть > $1 200</button>
-          </div>
+      <section class="section" aria-labelledby="hotels-heading">
+        <div class="section-head">
+          <h2 class="section-title" id="hotels-heading">
+            <span class="step-badge">2</span>
+            Селекция отелей и соотношение параметров
+          </h2>
+          <div class="section-hint">По каждому отелю сразу видно, по какому критерию он попал в список и чем вы жертвуете</div>
         </div>
 
-        <div class="filter-footer">
-          <div class="results-count" id="resultsCount">Показано: <strong>0</strong> отелей</div>
-          <div class="controls-right">
-            <select class="sort-select" id="sortSelect" aria-label="Сортировка отелей">
-              <option value="priceAsc">Сначала дешевле (от минимума)</option>
-              <option value="balanceDesc">По балансу под ваш запрос</option>
-              <option value="ratingDesc">По рейтингу сна и чистоты</option>
-              <option value="sqmDesc">По площади номера (м²)</option>
-            </select>
-            <div class="segmented" role="group" aria-label="Переключатель вида">
-              <button type="button" id="viewMatrix" class="active">Матрица</button>
-              <button type="button" id="viewCards">Карточки</button>
+        <div class="filter-panel">
+          <div class="filter-row">
+            <div class="filter-group" role="group" aria-label="Фильтр по бюджету за 4 ночи">
+              <span class="filter-label">Бюджет (4н):</span>
+              <button class="pill active" data-filter="budget" data-value="all" type="button">Все</button>
+              <button class="pill" data-filter="budget" data-value="min" type="button">Минимум до $750</button>
+              <button class="pill" data-filter="budget" data-value="opt" type="button">$750–$1 000</button>
+              <button class="pill" data-filter="budget" data-value="under1200" type="button">До цели $1 200</button>
+              <button class="pill" data-filter="budget" data-value="wow" type="button">Только «Вау» $1 200+</button>
+            </div>
+          </div>
+
+          <div class="filter-row">
+            <div class="filter-group" role="group" aria-label="Фильтр по выходу из отеля">
+              <span class="filter-label">Выход из двери:</span>
+              <button class="pill active" data-filter="doorstep" data-value="all" type="button">Любой</button>
+              <button class="pill" data-filter="doorstep" data-value="quiet" type="button">Сразу тихо и красиво</button>
+              <button class="pill" data-filter="doorstep" data-value="lively" type="button">Оживлённая улица (выгоднее цена)</button>
+            </div>
+
+            <div class="filter-group" role="group" aria-label="Дополнительные критерии">
+              <span class="filter-label">Дополнительно:</span>
+              <button class="pill" data-toggle="topRating" type="button">Топ-сон (8.8+ / 4.4★)</button>
+              <button class="pill" data-toggle="spacious" type="button">Просторные (25+ м²)</button>
+              <button class="pill" data-toggle="hideWow" type="button">Скрыть > $1 200</button>
+            </div>
+          </div>
+
+          <div class="filter-footer">
+            <div class="results-count" id="resultsCount">Показано: <strong>0</strong> отелей</div>
+            <div class="controls-right">
+              <select class="sort-select" id="sortSelect" aria-label="Сортировка отелей">
+                <option value="priceAsc">Сначала дешевле (от минимума)</option>
+                <option value="balanceDesc">По балансу под ваш запрос</option>
+                <option value="ratingDesc">По рейтингу сна и чистоты</option>
+                <option value="sqmDesc">По площади номера (м²)</option>
+              </select>
+              <div class="segmented" role="group" aria-label="Переключатель вида">
+                <button type="button" id="viewMatrix" class="active">Матрица</button>
+                <button type="button" id="viewCards">Карточки</button>
+              </div>
             </div>
           </div>
         </div>
+
+        <div id="matrixContainer" class="table-wrap">
+          <table class="matrix">
+            <thead>
+              <tr>
+                <th>Отель и точный адрес</th>
+                <th>Зона</th>
+                <th>4 ночи (+13%)</th>
+                <th>Сон / м²</th>
+                <th>Выход из двери</th>
+                <th>Почему выбран · Плюс и компромисс</th>
+                <th>Действия</th>
+              </tr>
+            </thead>
+            <tbody id="matrixBody"></tbody>
+          </table>
+        </div>
+
+        <div id="cardsContainer" class="cards-grid hidden"></div>
+        <div id="emptyState" class="empty-box hidden">
+          По выбранной комбинации фильтров отелей нет. Попробуйте снять один из фильтров или нажать «Сбросить фильтры».
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="audit-heading">
+        <div class="section-head">
+          <h2 class="section-title" id="audit-heading">
+            <span class="step-badge">3</span>
+            Прозрачный аудит: кого проверили и отсеяли
+          </h2>
+          <div class="section-hint">Чтобы было видно, почему в списке нет популярных туристических районов и части отелей</div>
+        </div>
+
+        <details class="audit-box">
+          <summary>Отсеянные зоны Гонконга (5 районов — почему не вошли в подборку)</summary>
+          <div class="audit-grid" id="rejectedZonesGrid"></div>
+        </details>
+
+        <details class="audit-box">
+          <summary>Отсеянные отели (17 проверенных вариантов — закрыты, шумный ремонт 2026, плохие отзывы или переплата)</summary>
+          <div class="audit-grid" id="rejectedHotelsGrid"></div>
+        </details>
+      </section>
+    </div>
+
+    <!-- ==================== TAB 2: INTERACTIVE ZONES & HOTELS MAP ==================== -->
+    <div id="panelMap" role="tabpanel" aria-labelledby="tabBtnMap" class="hidden">
+      <section class="hero" style="padding-bottom: 6px;">
+        <h2>Карта границ зон, отелей и прогулочных маршрутов</h2>
+        <p>
+          Цветные полупрозрачные области показывают реальные границы каждой из 6 зон на острове Гонконг, а пунктирные линии —
+          <strong>пешие коридоры на 15–20 тысяч шагов</strong> (набережные, парки, тихие улочки, тропа Bowen Rd).
+          Включайте и отключайте флажками любые зоны и отдельные отели — можно смотреть всё сразу или по одному.
+        </p>
+      </section>
+
+      <div class="map-layout">
+        <aside class="map-sidebar" aria-label="Управление слоями карты">
+          <div class="map-sb-head">
+            <div style="font-size:13px; font-weight:700;">Флажки зон и отелей</div>
+            <div class="map-sb-actions">
+              <button type="button" class="btn btn-sm" id="mapAllOn">Всё включить</button>
+              <button type="button" class="btn btn-sm" id="mapAllOff">Снять всё</button>
+              <button type="button" class="btn btn-sm" id="mapZonesOnly">Только зоны</button>
+              <button type="button" class="btn btn-sm" id="mapFitAll">Весь остров</button>
+            </div>
+            <label class="map-route-toggle">
+              <input type="checkbox" id="chkRoutes" checked />
+              <span>Показывать прогулочные маршруты (пунктир)</span>
+            </label>
+          </div>
+          <div class="map-sb-list" id="mapSidebarList"></div>
+        </aside>
+
+        <div class="map-stage-wrap">
+          <div class="map-toolbar">
+            <div class="map-legend-inline">
+              <span class="legend-dot"><span class="legend-poly"></span> Границы зоны</span>
+              <span class="legend-dot"><span class="legend-line"></span> Прогулочный маршрут</span>
+              <span class="legend-dot"><span class="legend-pin"></span> Отель (цена за 4н)</span>
+            </div>
+            <div id="mapStatusText" style="font-size:12px; color:var(--text-muted); font-weight:600;"></div>
+          </div>
+
+          <div id="hkMap" aria-label="Карта Гонконга с зонами и отелями"></div>
+        </div>
       </div>
 
-      <div id="matrixContainer" class="table-wrap">
-        <table class="matrix">
-          <thead>
-            <tr>
-              <th>Отель и точный адрес</th>
-              <th>Зона</th>
-              <th>4 ночи (+13%)</th>
-              <th>Сон / м²</th>
-              <th>Выход из двери</th>
-              <th>Почему выбран · Плюс и компромисс</th>
-              <th>Действия</th>
-            </tr>
-          </thead>
-          <tbody id="matrixBody"></tbody>
-        </table>
-      </div>
-
-      <div id="cardsContainer" class="cards-grid hidden"></div>
-      <div id="emptyState" class="empty-box hidden">
-        По выбранной комбинации фильтров отелей нет. Попробуйте снять один из фильтров или нажать «Сбросить фильтры».
-      </div>
-    </section>
-
-    <!-- STEP 4: TRANSPARENT AUDIT -->
-    <section class="section" aria-labelledby="audit-heading">
-      <div class="section-head">
-        <h2 class="section-title" id="audit-heading">
-          <span class="step-badge">3</span>
-          Прозрачный аудит: кого проверили и отсеяли
-        </h2>
-        <div class="section-hint">Чтобы было видно, почему в списке нет популярных туристических районов и части отелей</div>
-      </div>
-
-      <details class="audit-box">
-        <summary>Отсеянные зоны Гонконга (5 районов — почему не вошли в подборку)</summary>
-        <div class="audit-grid" id="rejectedZonesGrid"></div>
-      </details>
-
-      <details class="audit-box">
-        <summary>Отсеянные отели (17 проверенных вариантов — закрыты, шумный ремонт 2026, плохие отзывы или переплата)</summary>
-        <div class="audit-grid" id="rejectedHotelsGrid"></div>
-      </details>
-    </section>
+      <section class="section" aria-labelledby="boundaries-heading">
+        <div class="section-head">
+          <h2 class="section-title" id="boundaries-heading">
+            <span class="step-badge">🗺</span>
+            Как проведены границы зон и какие прогулки из них складываются
+          </h2>
+          <div class="section-hint">Кликните по любой карточке ниже, чтобы приблизить именно эту зону на карте</div>
+        </div>
+        <div class="routes-grid" id="routesGuideGrid"></div>
+      </section>
+    </div>
 
     <footer class="footer-note">
       <div>Все цены указаны ориентировочно для дат 15–19 дек 2026 (4 ночи, 2 взрослых) с учётом обязательных +13% Гонконга (10% сервис + 3% HAT). Курс ориентира: $1 ≈ ฿34.5.</div>
-      <div>Проверка статуса, адресов и отзывов выполнена в декабре 2026. Перед оплатой проверяйте точную категорию номера по ссылкам Booking / Trip.</div>
+      <div>Проверка статуса, адресов, координат и отзывов выполнена в декабре 2026.</div>
     </footer>
   </main>
 
-  <!-- Sticky Compare Dock -->
+  <!-- Sticky Compare Dock (synced across both tabs) -->
   <div class="compare-dock hidden" id="compareDock" role="region" aria-label="Панель сравнения отелей">
     <div class="dock-chips" id="dockChips"></div>
     <div class="dock-actions">
@@ -1137,603 +938,470 @@
     <div class="dlg-body" id="compareBody"></div>
   </dialog>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
     const THB_RATE = 34.5;
 
     const ZONES = [
       {
-        id: 'poho',
-        name: 'PoHo & Верхний Sheung Wan',
-        status: 'Перепроверена',
-        statusTone: 'neutral',
-        subtitle: 'Антикварные улочки · винтаж и архивы пешком',
-        desc: 'Самая высокая концентрация красивых переулков (Tai Ping Shan, Gough St, Square St), кофеен и винтажа/архивной моды в шаговой доступности. Вверх — Ботанический сад, на запад — Sai Ying Pun.',
-        walkHighlights: 'HULA, Select 18, Vintage 1961, BangBang70s, okura, Halfway Coffee · 8–12 мин до Ботанического сада и набережной',
-        priceRange: '$640–$960',
-        scores: { cozy: 5, quiet: 4, nature: 3.5, steps: 5, shops: 5 }
-      },
-      {
         id: 'syp',
         name: 'Sai Ying Pun & Kennedy Town',
+        shortName: 'Sai Ying Pun · Море и лес',
+        color: '#0E7490',
         status: 'Новая зона',
         statusTone: 'green',
         subtitle: 'Набережная у моря · лесной парк · инди-кофейни',
         desc: 'Тихий западный Гонконг почти без туристических толп. Кофейные улочки High St / Second–Third St / Art Lane + широкие ровные набережные (Sun Yat Sen Park → Belcher Bay) + пеший подъём в лес Lung Fu Shan.',
         walkHighlights: 'Набережные у воды, лесные тропы Lung Fu Shan, High St, Art Lane · 10–15 мин пешком на восток прямо в PoHo',
+        boundaryLogic: 'От прибрежной полосы Sun Yat Sen Memorial Park и Belcher Bay Promenade на севере до кофейных улиц High St / Bonham Rd и кромки лесопарка Lung Fu Shan на юге (от Eastern St до Kennedy Town).',
+        routeSummary: 'Утром кофе на High St / Second St → спуск на ровную набережную Belcher Bay / Sun Yat Sen → закат у воды или петля вверх в лес Lung Fu Shan (15–20k шагов) + пеший переход на восток в PoHo.',
         priceRange: '$620–$970',
-        scores: { cozy: 4.5, quiet: 5, nature: 5, steps: 5, shops: 3.5 }
+        scores: { cozy: 4.5, quiet: 5, nature: 5, steps: 5, shops: 3.5 },
+        labelPos: [22.2845, 114.1365],
+        polygon: [
+          [22.2868, 114.1282],
+          [22.2896, 114.1365],
+          [22.2908, 114.1448],
+          [22.2852, 114.1450],
+          [22.2824, 114.1415],
+          [22.2798, 114.1335],
+          [22.2825, 114.1275]
+        ],
+        route: [
+          [22.2862, 114.1292], // Belcher Bay Promenade
+          [22.2886, 114.1365], // Waterfront near 181
+          [22.2902, 114.1440], // Sun Yat Sen Memorial Park
+          [22.2873, 114.1437], // Eastern St / WE Hotel
+          [22.2854, 114.1418], // Second St / Art Lane
+          [22.2842, 114.1400], // High St cafes
+          [22.2836, 114.1356], // HKU / Pok Fu Lam
+          [22.2804, 114.1342]  // Lung Fu Shan forest entrance
+        ]
       },
       {
-        id: 'taihang',
-        name: 'Tai Hang, Tin Hau & Victoria Park',
+        id: 'poho',
+        name: 'PoHo & Верхний Sheung Wan',
+        shortName: 'PoHo & Sheung Wan',
+        color: '#C2410C',
         status: 'Перепроверена',
         statusTone: 'neutral',
-        subtitle: 'Эффект японской Дайканямы · ровный парк у двери',
-        desc: 'Самое «японское» ощущение спокойного малоэтажного квартала в Гонконге: тихие улочки, кофейни, пекарни, огромный ровный Victoria Park и набережная East Coast Park. 7–10 мин пешком через парк до архивных магазинов.',
-        walkHighlights: 'Улочки Tai Hang, Victoria Park, East Coast Park · 7–10 мин пешком до INK, DELstore, Hide & Seek, Luddite',
-        priceRange: '$850–$1 030',
-        scores: { cozy: 5, quiet: 5, nature: 4.5, steps: 4.5, shops: 4 }
-      },
-      {
-        id: 'starstreet',
-        name: 'Starstreet, Kennedy Rd & HK Park',
-        status: 'Перепроверена',
-        statusTone: 'neutral',
-        subtitle: 'Камерные улочки + HK Park + тропа Bowen Rd',
-        desc: 'Золотой географический центр острова между PoHo и Causeway Bay. Внутри квартала — тихие Sun/Moon/Star St (kapok, Monocle), рядом Hong Kong Park с водопадом и ровная панорамная лесная тропа Bowen Road.',
-        walkHighlights: 'Starstreet Precinct, Hong Kong Park, Bowen Road Trail, Blue House · пешком и в Central/PoHo, и в Causeway Bay',
-        priceRange: '$830–$1 500',
-        scores: { cozy: 4.5, quiet: 4, nature: 5, steps: 5, shops: 4.5 }
-      },
-      {
-        id: 'happyvalley',
-        name: 'Happy Valley & Wan Chai East',
-        status: 'Новая зона',
-        statusTone: 'green',
-        subtitle: 'Чистый зелёный квартал с трамваями · ноль толп',
-        desc: 'Ультра-спокойный ухоженный жилой анклав вокруг зелёной чаши ипподрома с историческими трамваями, широкими тротуарами и локальными пекарнями. Туристического шума нет вообще; 10–12 мин пешком до архивов Causeway Bay и троп на холмах.',
-        walkHighlights: 'Зелень Happy Valley, трамвай, пекарни и бистро, выход к Bowen Rd / Wong Nai Chung · 10–12 мин до Causeway Bay',
-        priceRange: '~$805',
-        scores: { cozy: 4, quiet: 5, nature: 4.5, steps: 4, shops: 3.5 }
+        subtitle: 'Антикварные улочки · винтаж и архивы пешком',
+        desc: 'Самая высокая концентрация красивых переулков (Tai Ping Shan, Gough St, Square St), кофеен и винтажа/архивной моды в шаговой доступности. Вверх — Ботанический сад, на запад — Sai Ying Pun.',
+        walkHighlights: 'HULA, Select 18, Vintage 1961, BangBang70s, okura, Halfway Coffee · 8–12 мин до Ботанического сада и набережной',
+        boundaryLogic: 'Компактный прямоугольник от трамвайной линии Des Voeux Rd West / Bonham Strand на севере (где стоят выгодные отели) вверх через Queen’s Rd к винтажным Tai Ping Shan St, Hollywood Rd, Gough St и Wellington St.',
+        routeSummary: 'Петля по всем винтажам и кофейням: Blake Garden → Tai Ping Shan St → Square St → Hollywood Rd (HULA, Select 18) → Gough St → PMQ → Wellington St, а дальше вверх в Ботанический сад или на запад в Sai Ying Pun.',
+        priceRange: '$640–$960',
+        scores: { cozy: 5, quiet: 4, nature: 3.5, steps: 5, shops: 5 },
+        labelPos: [22.2858, 114.1498],
+        polygon: [
+          [22.2886, 114.1454],
+          [22.2876, 114.1526],
+          [22.2834, 114.1546],
+          [22.2825, 114.1506],
+          [22.2834, 114.1460]
+        ],
+        route: [
+          [22.2846, 114.1466], // Blake Garden
+          [22.2844, 114.1484], // Tai Ping Shan St (PoHo)
+          [22.2841, 114.1502], // Square St / Man Mo
+          [22.2833, 114.1516], // PMQ / Aberdeen St
+          [22.2842, 114.1525], // Gough St
+          [22.2836, 114.1536]  // Wellington St / Escalator
+        ]
       },
       {
         id: 'midlevels',
         name: 'Mid-Levels: Ботанический сад & Hollywood Rd',
+        shortName: 'Mid-Levels · Парки',
+        color: '#15803D',
         status: 'Новая зона',
         statusTone: 'green',
         subtitle: 'Жизнь в деревьях на склоне · спуски в Tai Kwun и PoHo',
         desc: 'Самое зелёное убежище над городом: тенистые улицы прямо у Zoological & Botanical Gardens и Hong Kong Park. Утром выходите из тишины в зелени и спускаетесь пешком (или по эскалатору) в Tai Kwun, Hollywood Rd и PoHo.',
         walkHighlights: 'Botanical Gardens, HK Park, Tai Kwun, Hollywood Rd, HULA · тишина парка + быстрый спуск к магазинам',
+        boundaryLogic: 'Зелёный склон от верхнего края Hollywood Rd и Tai Kwun через Zoological & Botanical Gardens до тихих жилых улиц Robinson Road и MacDonnell Road.',
+        routeSummary: 'Утренняя прогулка по Ботаническому саду и Hong Kong Park → спуск к историческому двору Tai Kwun и на Hollywood Rd → переход в PoHo (вечером обратно удобно по эскалатору Mid-Levels или 5 мин на такси).',
         priceRange: '$810–$1 280',
-        scores: { cozy: 4, quiet: 5, nature: 5, steps: 4.5, shops: 4 }
+        scores: { cozy: 4, quiet: 5, nature: 5, steps: 4.5, shops: 4 },
+        labelPos: [22.2782, 114.1558],
+        polygon: [
+          [22.2830, 114.1512],
+          [22.2820, 114.1550],
+          [22.2784, 114.1604],
+          [22.2748, 114.1592],
+          [22.2756, 114.1535],
+          [22.2788, 114.1506]
+        ],
+        route: [
+          [22.2761, 114.1578], // Two MacDonnell Rd
+          [22.2778, 114.1564], // Botanical Gardens
+          [22.2793, 114.1523], // Robinson Rd / Escalator
+          [22.2823, 114.1526], // Madera Hollywood
+          [22.2813, 114.1540]  // Tai Kwun
+        ]
+      },
+      {
+        id: 'starstreet',
+        name: 'Starstreet, Kennedy Rd & HK Park',
+        shortName: 'Starstreet & Bowen Rd',
+        color: '#4338CA',
+        status: 'Перепроверена',
+        statusTone: 'neutral',
+        subtitle: 'Камерные улочки + HK Park + тропа Bowen Rd',
+        desc: 'Золотой географический центр острова между PoHo и Causeway Bay. Внутри квартала — тихие Sun/Moon/Star St (kapok, Monocle), рядом Hong Kong Park с водопадом и ровная панорамная лесная тропа Bowen Road.',
+        walkHighlights: 'Starstreet Precinct, Hong Kong Park, Bowen Road Trail, Blue House · пешком и в Central/PoHo, и в Causeway Bay',
+        boundaryLogic: 'От Hong Kong Park на западе через камерные улочки Starstreet Precinct и линию Hennessy/Jaffe Rd до зелёной Kennedy Road и начала панорамной тропы Bowen Road на юге.',
+        routeSummary: 'Из отеля в Hong Kong Park (пруды, оранжерея) → кофейни и магазины Sun/Moon/Star St → Blue House → подъём к Hopewell и выход на плоскую зелёную Bowen Road Trail с видами на небоскрёбы (до 15–20k шагов).',
+        priceRange: '$830–$1 500',
+        scores: { cozy: 4.5, quiet: 4, nature: 5, steps: 5, shops: 4.5 },
+        labelPos: [22.2758, 114.1695],
+        polygon: [
+          [22.2792, 114.1608],
+          [22.2800, 114.1774],
+          [22.2736, 114.1762],
+          [22.2710, 114.1722],
+          [22.2724, 114.1636]
+        ],
+        route: [
+          [22.2775, 114.1617], // Hong Kong Park
+          [22.2768, 114.1682], // Starstreet Precinct
+          [22.2752, 114.1715], // Lee Tung / Hopewell
+          [22.2744, 114.1736], // Blue House / Wan Chai Gap
+          [22.2738, 114.1717], // Kennedy Rd / Hopewell Hotel
+          [22.2715, 114.1705], // Bowen Road Trail west
+          [22.2714, 114.1760]  // Bowen Road Trail east
+        ]
+      },
+      {
+        id: 'happyvalley',
+        name: 'Happy Valley & Wan Chai East',
+        shortName: 'Happy Valley',
+        color: '#B45309',
+        status: 'Новая зона',
+        statusTone: 'green',
+        subtitle: 'Чистый зелёный квартал с трамваями · ноль толп',
+        desc: 'Ультра-спокойный ухоженный жилой анклав вокруг зелёной чаши ипподрома с историческими трамваями, широкими тротуарами и локальными пекарнями. Туристического шума нет вообще; 10–12 мин пешком до архивов Causeway Bay и троп на холмах.',
+        walkHighlights: 'Зелень Happy Valley, трамвай, пекарни и бистро, выход к Bowen Rd / Wong Nai Chung · 10–12 мин до Causeway Bay',
+        boundaryLogic: 'Зелёная долина вокруг Happy Valley Racecourse от Queen’s Road East на севере до уютных пекарен и кафе вдоль Sing Woo Road и Wong Nai Chung Road на юге.',
+        routeSummary: 'Ровная спокойная петля вокруг зелёной чаши ипподрома → завтрак в локальной пекарне на Sing Woo Rd → прогулка на север к японским архивам Causeway Bay (10–12 мин) или на запад к Bowen Road.',
+        priceRange: '~$805',
+        scores: { cozy: 4, quiet: 5, nature: 4.5, steps: 4, shops: 3.5 },
+        labelPos: [22.2715, 114.1825],
+        polygon: [
+          [22.2762, 114.1782],
+          [22.2766, 114.1852],
+          [22.2684, 114.1865],
+          [22.2688, 114.1792]
+        ],
+        route: [
+          [22.2749, 114.1795], // Emperor Hotel
+          [22.2735, 114.1806], // Wong Nai Chung Rd west
+          [22.2696, 114.1835], // Sing Woo Rd cafes
+          [22.2728, 114.1846], // Racecourse east path
+          [22.2760, 114.1835]  // Walk toward Causeway Bay archives
+        ]
+      },
+      {
+        id: 'taihang',
+        name: 'Tai Hang, Tin Hau & Victoria Park',
+        shortName: 'Tai Hang & Victoria Park',
+        color: '#9333EA',
+        status: 'Перепроверена',
+        statusTone: 'neutral',
+        subtitle: 'Эффект японской Дайканямы · ровный парк у двери',
+        desc: 'Самое «японское» ощущение спокойного малоэтажного квартала в Гонконге: тихие улочки, кофейни, пекарни, огромный ровный Victoria Park и набережная East Coast Park. 7–10 мин пешком через парк до архивных магазинов.',
+        walkHighlights: 'Улочки Tai Hang, Victoria Park, East Coast Park · 7–10 мин пешком до INK, DELstore, Hide & Seek, Luddite',
+        boundaryLogic: 'От набережной East Coast Park на севере через весь зелёный прямоугольник Victoria Park и гастро-улочки Tin Hau до малоэтажной «деревеньки» Tai Hang на юге.',
+        routeSummary: 'Утренний кофе в переулках Tai Hang → ровная прогулка через зелёный Victoria Park → выход к воде на East Coast Park → пеший заход на запад (7–10 мин) в японские архивные бутики Causeway Bay (INK, DELstore, Luddite).',
+        priceRange: '$850–$1 030',
+        scores: { cozy: 5, quiet: 5, nature: 4.5, steps: 4.5, shops: 4 },
+        labelPos: [22.2825, 114.1900],
+        polygon: [
+          [22.2888, 114.1905],
+          [22.2866, 114.1948],
+          [22.2775, 114.1940],
+          [22.2798, 114.1856],
+          [22.2852, 114.1860]
+        ],
+        route: [
+          [22.2784, 114.1924], // Tai Hang inner lanes
+          [22.2799, 114.1912], // Little Tai Hang
+          [22.2819, 114.1881], // Victoria Park center
+          [22.2842, 114.1924], // TUVE / Tin Hau food lane
+          [22.2855, 114.1927], // Eco Tree CWB
+          [22.2882, 114.1918]  // East Coast Park waterfront
+        ]
       }
     ];
 
     const HOTELS = [
-      // ZONE 2: SAI YING PUN & KENNEDY TOWN
+      // SYP
       {
-        id: 'we-hotel',
-        name: 'WE HOTEL',
-        zoneId: 'syp',
-        address: '11 Eastern Street, Sai Ying Pun',
-        priceNightMin: 130,
-        priceNightMax: 185,
-        price4n: 620,
-        priceRange4n: '$520–$740',
-        sqmMin: 16,
-        sqmMax: 20,
-        sqmLabel: '16–20 м²',
-        ratingNum: 8.9,
-        ratingText: '4.5★ Google (198) · 8.5–8.9 Booking (чистота 9.0)',
-        doorstep: 'lively',
-        doorstepText: 'Живая локальная улочка, 2 мин до Art Lane и 5 мин до набережной',
-        criterionTag: 'Минимум цены в городе',
-        criterionTone: 'green',
-        balanceScore: 91,
+        id: 'we-hotel', name: 'WE HOTEL', zoneId: 'syp',
+        address: '11 Eastern Street, Sai Ying Pun', lat: 22.2872, lng: 114.1437,
+        priceNightMin: 130, priceNightMax: 185, price4n: 620, priceRange4n: '$520–$740',
+        sqmMin: 16, sqmMax: 20, sqmLabel: '16–20 м²',
+        ratingNum: 8.9, ratingText: '4.5★ Google (198) · 8.5–8.9 Booking (чистота 9.0)',
+        doorstep: 'lively', doorstepText: 'Живая локальная улочка, 2 мин до Art Lane и 5 мин до набережной',
+        criterionTag: 'Минимум цены в городе', criterionTone: 'green', balanceScore: 91,
         gain: 'Самая низкая цена среди реально чистых бутиков (48 номеров), отличный рейтинг чистоты (9.0) и 5 мин до моря + 12 мин до PoHo.',
         tradeoff: 'Компактные номера (~16–20 м²) и простая начинка без лобби-шика; до винтажа PoHo ~12 мин пешком.'
       },
       {
-        id: 'eco-tree-sw',
-        name: 'Eco Tree Hotel Sheung Wan',
-        zoneId: 'syp',
-        address: '156-160 Des Voeux Road West, Sai Ying Pun',
-        priceNightMin: 195,
-        priceNightMax: 230,
-        price4n: 850,
-        priceRange4n: '$780–$920',
-        sqmMin: 20,
-        sqmMax: 26,
-        sqmLabel: '20–26 м²',
-        ratingNum: 8.5,
-        ratingText: '4.2★ Google (928) · 8.5–8.6 Booking (чистота 8.6)',
-        doorstep: 'lively',
-        doorstepText: 'Трамвайная улица, 3 мин до кофейных Second/Third St и набережной',
-        criterionTag: 'Стык SYP и PoHo',
-        criterionTone: 'neutral',
-        balanceScore: 84,
+        id: 'eco-tree-sw', name: 'Eco Tree Hotel Sheung Wan', zoneId: 'syp',
+        address: '156-160 Des Voeux Road West, Sai Ying Pun', lat: 22.2881, lng: 114.1441,
+        priceNightMin: 195, priceNightMax: 230, price4n: 850, priceRange4n: '$780–$920',
+        sqmMin: 20, sqmMax: 26, sqmLabel: '20–26 м²',
+        ratingNum: 8.5, ratingText: '4.2★ Google (928) · 8.5–8.6 Booking (чистота 8.6)',
+        doorstep: 'lively', doorstepText: 'Трамвайная улица, 3 мин до кофейных Second/Third St и набережной',
+        criterionTag: 'Стык SYP и PoHo', criterionTone: 'neutral', balanceScore: 84,
         gain: 'Удачная точка ровно между морем/кофейнями Sai Ying Pun и винтажными улочками PoHo, просторнее базовых 18 м².',
         tradeoff: 'Вход с оживлённой трамвайной Des Voeux Rd West (тихие улочки начинаются за углом через 3 мин).'
       },
       {
-        id: 'oasis-aurum-181',
-        name: 'Oasis Aurum 181 Hotel (ex One-Eight-One)',
-        zoneId: 'syp',
-        address: '181 Connaught Road West, Sai Ying Pun',
-        priceNightMin: 220,
-        priceNightMax: 265,
-        price4n: 970,
-        priceRange4n: '$880–$1 060',
-        sqmMin: 30,
-        sqmMax: 35,
-        sqmLabel: '30–35 м²',
-        ratingNum: 8.9,
-        ratingText: '4.3★ Google (321) · Agoda Value 9.0 / Facilities 8.9',
-        doorstep: 'lively',
-        doorstepText: 'Прибрежная магистраль, 3 мин до HKU MTR и 5 мин до променада у моря',
-        criterionTag: 'Простор + вид на залив',
-        criterionTone: 'green',
-        balanceScore: 87,
+        id: 'oasis-aurum-181', name: 'Oasis Aurum 181 Hotel (ex One-Eight-One)', zoneId: 'syp',
+        address: '181 Connaught Road West, Sai Ying Pun', lat: 22.2883, lng: 114.1369,
+        priceNightMin: 220, priceNightMax: 265, price4n: 970, priceRange4n: '$880–$1 060',
+        sqmMin: 30, sqmMax: 35, sqmLabel: '30–35 м²',
+        ratingNum: 8.9, ratingText: '4.3★ Google (321) · Agoda Value 9.0 / Facilities 8.9',
+        doorstep: 'lively', doorstepText: 'Прибрежная магистраль, 3 мин до HKU MTR и 5 мин до променада у моря',
+        criterionTag: 'Простор + вид на залив', criterionTone: 'green', balanceScore: 87,
         gain: 'Свежие просторные апарт-номера 30–35 м² с видами на гавань, идеальный старт на Belcher Bay Promenade и в лес Lung Fu Shan.',
         tradeoff: 'Стоит у магистрали Connaught Rd West (выход не камерный), до винтажа PoHo ~18–20 мин пешком или 5 мин на трамвае.'
       },
 
-      // ZONE 1: POHO & UPPER SHEUNG WAN
+      // POHO
       {
-        id: 'y-hotel-hk',
-        name: 'Y Hotel Hong Kong',
-        zoneId: 'poho',
-        address: '89 Des Voeux Road West, Sheung Wan',
-        priceNightMin: 145,
-        priceNightMax: 185,
-        price4n: 640,
-        priceRange4n: '$580–$740',
-        sqmMin: 18,
-        sqmMax: 20,
-        sqmLabel: '18–20 м²',
-        ratingNum: 9.0,
-        ratingText: '4.4★ Google · 9.0/10 Booking (комфорт 9.2, чистота 9.0)',
-        doorstep: 'lively',
-        doorstepText: 'Трамвайная улица, 5 мин пешком вверх до улочек PoHo',
-        criterionTag: 'Минимум цены у PoHo',
-        criterionTone: 'green',
-        balanceScore: 90,
+        id: 'y-hotel-hk', name: 'Y Hotel Hong Kong', zoneId: 'poho',
+        address: '89 Des Voeux Road West, Sheung Wan', lat: 22.2877, lng: 114.1462,
+        priceNightMin: 145, priceNightMax: 185, price4n: 640, priceRange4n: '$580–$740',
+        sqmMin: 18, sqmMax: 20, sqmLabel: '18–20 м²',
+        ratingNum: 9.0, ratingText: '4.4★ Google · 9.0/10 Booking (комфорт 9.2, чистота 9.0)',
+        doorstep: 'lively', doorstepText: 'Трамвайная улица, 5 мин пешком вверх до улочек PoHo',
+        criterionTag: 'Минимум цены у PoHo', criterionTone: 'green', balanceScore: 90,
         gain: 'Лучший честный минимум рядом с PoHo + высокий рейтинг сна 9.0/10 на Booking (~900 отзывов).',
         tradeoff: 'Оживлённая трамвайная улица у двери (старые лавки сушёных морепродуктов), компактные 18–20 м².'
       },
       {
-        id: 'butterfly-wellington',
-        name: 'Butterfly on Wellington',
-        zoneId: 'poho',
-        address: '122 Wellington Street, Central / PoHo edge',
-        priceNightMin: 155,
-        priceNightMax: 210,
-        price4n: 730,
-        priceRange4n: '$620–$840',
-        sqmMin: 20,
-        sqmMax: 23,
-        sqmLabel: '20–23 м²',
-        ratingNum: 9.0,
-        ratingText: '4.4★ Google (571) · 9.0/10 Hotels.com (1 017 отзывов)',
-        doorstep: 'lively',
-        doorstepText: 'Живая Wellington St, но 2 мин до Gough St (PoHo) и эскалатора',
-        criterionTag: 'Баланс цена / эпицентр',
-        criterionTone: 'green',
-        balanceScore: 92,
+        id: 'butterfly-wellington', name: 'Butterfly on Wellington', zoneId: 'poho',
+        address: '122 Wellington Street, Central / PoHo edge', lat: 22.2836, lng: 114.1536,
+        priceNightMin: 155, priceNightMax: 210, price4n: 730, priceRange4n: '$620–$840',
+        sqmMin: 20, sqmMax: 23, sqmLabel: '20–23 м²',
+        ratingNum: 9.0, ratingText: '4.4★ Google (571) · 9.0/10 Hotels.com (1 017 отзывов)',
+        doorstep: 'lively', doorstepText: 'Живая Wellington St, но 2 мин до Gough St (PoHo) и эскалатора',
+        criterionTag: 'Баланс цена / эпицентр', criterionTone: 'green', balanceScore: 92,
         gain: 'Редкое сочетание цены до $800, 9.0/10 по 1000+ отзывам и 2 минут пешком до Gough St, Hollywood Rd, Tai Kwun и эскалатора в Ботанический сад.',
         tradeoff: 'Днём сама Wellington St оживлённая и городская; тихие переулки начинаются сразу за углом на 1–2 квартала выше.'
       },
       {
-        id: 'iclub-sheung-wan',
-        name: 'iclub Sheung Wan Hotel',
-        zoneId: 'poho',
-        address: '138 Bonham Strand, Sheung Wan',
-        priceNightMin: 165,
-        priceNightMax: 205,
-        price4n: 740,
-        priceRange4n: '$660–$820',
-        sqmMin: 18,
-        sqmMax: 22,
-        sqmLabel: '18–22 м²',
-        ratingNum: 8.6,
-        ratingText: '8.6/10 Trip.com (1 834 отзыва) · стабильная чистота',
-        doorstep: 'lively',
-        doorstepText: 'Деловая Bonham Strand, 4 мин вверх до тихих переулков PoHo',
-        criterionTag: 'Надёжный базовый оптимум',
-        criterionTone: 'neutral',
-        balanceScore: 83,
+        id: 'iclub-sheung-wan', name: 'iclub Sheung Wan Hotel', zoneId: 'poho',
+        address: '138 Bonham Strand, Sheung Wan', lat: 22.2864, lng: 114.1492,
+        priceNightMin: 165, priceNightMax: 205, price4n: 740, priceRange4n: '$660–$820',
+        sqmMin: 18, sqmMax: 22, sqmLabel: '18–22 м²',
+        ratingNum: 8.6, ratingText: '8.6/10 Trip.com (1 834 отзыва) · стабильная чистота',
+        doorstep: 'lively', doorstepText: 'Деловая Bonham Strand, 4 мин вверх до тихих переулков PoHo',
+        criterionTag: 'Надёжный базовый оптимум', criterionTone: 'neutral', balanceScore: 83,
         gain: 'Понятный чистый современный отель до $800, в 4 минутах пешком от PoHo и 3 минутах от метро Sheung Wan.',
         tradeoff: 'Функциональный бизнес-формат без камерной души; выход на деловую улицу, 248 номеров.'
       },
       {
-        id: '99-bonham',
-        name: '99 Bonham',
-        zoneId: 'poho',
-        address: '99 Bonham Strand, Sheung Wan',
-        priceNightMin: 185,
-        priceNightMax: 255,
-        price4n: 880,
-        priceRange4n: '$740–$1 020',
-        sqmMin: 40,
-        sqmMax: 45,
-        sqmLabel: '40–45 м² (люкс!)',
-        ratingNum: 9.0,
-        ratingText: '4.2★ Google (484) · 8.9–9.0 Booking/Hotels (локация 9.4)',
-        doorstep: 'lively',
-        doorstepText: 'Спокойная деловая улица, 4 мин пешком до PoHo и Tai Ping Shan',
-        criterionTag: 'Максимум площади (40+ м²)',
-        criterionTone: 'green',
-        balanceScore: 93,
+        id: '99-bonham', name: '99 Bonham', zoneId: 'poho',
+        address: '99 Bonham Strand, Sheung Wan', lat: 22.2859, lng: 114.1508,
+        priceNightMin: 185, priceNightMax: 255, price4n: 880, priceRange4n: '$740–$1 020',
+        sqmMin: 40, sqmMax: 45, sqmLabel: '40–45 м² (люкс!)',
+        ratingNum: 9.0, ratingText: '4.2★ Google (484) · 8.9–9.0 Booking/Hotels (локация 9.4)',
+        doorstep: 'lively', doorstepText: 'Спокойная деловая улица, 4 мин пешком до PoHo и Tai Ping Shan',
+        criterionTag: 'Максимум площади (40+ м²)', criterionTone: 'green', balanceScore: 93,
         gain: 'Полноценные люксы 40–45 м² (вдвое больше стандарта Гонконга!) по цене обычного номера; в декабре 2026 ловится от $181/ночь.',
         tradeoff: 'Вход на спокойной офисной улице Bonham Strand (вечером тихо, но до «открыточных» улочек PoHo нужно пройти 4 мин вверх).'
       },
       {
-        id: 'dash-living-queens',
-        name: "Dash Living on Queen's",
-        zoneId: 'poho',
-        address: "286 Queen's Road Central, Sheung Wan",
-        priceNightMin: 205,
-        priceNightMax: 255,
-        price4n: 920,
-        priceRange4n: '$820–$1 020',
-        sqmMin: 20,
-        sqmMax: 25,
-        sqmLabel: '20–25 м²',
-        ratingNum: 9.1,
-        ratingText: '4.6★ Google · свежая реновация 2024',
-        doorstep: 'lively',
-        doorstepText: "Оживлённая Queen's Rd Central, но буквально 2 мин вверх до PoHo",
-        criterionTag: 'Свежий ремонт 2024',
-        criterionTone: 'neutral',
-        balanceScore: 88,
+        id: 'dash-living-queens', name: "Dash Living on Queen's", zoneId: 'poho',
+        address: "286 Queen's Road Central, Sheung Wan", lat: 22.2852, lng: 114.1497,
+        priceNightMin: 205, priceNightMax: 255, price4n: 920, priceRange4n: '$820–$1 020',
+        sqmMin: 20, sqmMax: 25, sqmLabel: '20–25 м²',
+        ratingNum: 9.1, ratingText: '4.6★ Google · свежая реновация 2024',
+        doorstep: 'lively', doorstepText: "Оживлённая Queen's Rd Central, но буквально 2 мин вверх до PoHo",
+        criterionTag: 'Свежий ремонт 2024', criterionTone: 'neutral', balanceScore: 88,
         gain: 'Очень свежие чистые номера после обновления 2024 года и 2 минуты пешком прямо в сердце PoHo и к винтажным магазинам.',
         tradeoff: 'Вход выходит на шумную магистральную улицу; за те же деньги 99 Bonham даёт вдвое больше квадратных метров.'
       },
       {
-        id: 'the-figo',
-        name: 'the Figo',
-        zoneId: 'poho',
-        address: "4/F, 77-91 Queen's Road West, Sheung Wan",
-        priceNightMin: 215,
-        priceNightMax: 265,
-        price4n: 960,
-        priceRange4n: '$860–$1 060',
-        sqmMin: 18,
-        sqmMax: 28,
-        sqmLabel: '18–28 м² + патио',
-        ratingNum: 8.8,
-        ratingText: '4.4★ Google · 8.8/10 Trip.com',
-        doorstep: 'lively',
-        doorstepText: 'Вход в офисное здание у трамвая, 3 мин до Blake Garden и PoHo',
-        criterionTag: 'Уютная терраса у PoHo',
-        criterionTone: 'neutral',
-        balanceScore: 85,
+        id: 'the-figo', name: 'the Figo', zoneId: 'poho',
+        address: "4/F, 77-91 Queen's Road West, Sheung Wan", lat: 22.2862, lng: 114.1476,
+        priceNightMin: 215, priceNightMax: 265, price4n: 960, priceRange4n: '$860–$1 060',
+        sqmMin: 18, sqmMax: 28, sqmLabel: '18–28 м² + патио',
+        ratingNum: 8.8, ratingText: '4.4★ Google · 8.8/10 Trip.com',
+        doorstep: 'lively', doorstepText: 'Вход в офисное здание у трамвая, 3 мин до Blake Garden и PoHo',
+        criterionTag: 'Уютная терраса у PoHo', criterionTone: 'neutral', balanceScore: 85,
         gain: 'Камерный тёплый дизайн, открытая терраса-патио на 4 этаже и 3 минуты пешком до Blake Garden и PoHo.',
         tradeoff: 'Ресепшн на 4 этаже делового здания на оживлённой улице; дороже Y Hotel и Butterfly на $230–$320.'
       },
 
-      // ZONE 3: TAI HANG, TIN HAU & VICTORIA PARK
+      // MID-LEVELS
       {
-        id: 'eco-tree-cwb',
-        name: 'Eco Tree Hotel Causeway Bay',
-        zoneId: 'taihang',
-        address: '15 Mercury Street, Tin Hau',
-        priceNightMin: 190,
-        priceNightMax: 235,
-        price4n: 850,
-        priceRange4n: '$760–$940',
-        sqmMin: 18,
-        sqmMax: 24,
-        sqmLabel: '18–24 м²',
-        ratingNum: 8.3,
-        ratingText: '4.1★ Google (417 отзывов) · чисто и спокойно',
-        doorstep: 'quiet',
-        doorstepText: 'Спокойная боковая улочка Tin Hau, 3 мин до Victoria Park и моря',
-        criterionTag: 'Доступный вход в Tai Hang',
-        criterionTone: 'neutral',
-        balanceScore: 84,
-        gain: 'Самый бюджетный чистый вариант в тихой зоне Tin Hau / Tai Hang с ровным выходом в парк и на набережную.',
-        tradeoff: 'Интерьер проще, чем у TUVE и Little Tai Hang; до самого ядра Tai Hang ~6–7 мин пешком.'
-      },
-      {
-        id: 'little-tai-hang',
-        name: 'Little Tai Hang',
-        zoneId: 'taihang',
-        address: '98 Tung Lo Wan Road, Tai Hang',
-        priceNightMin: 230,
-        priceNightMax: 270,
-        price4n: 1000,
-        priceRange4n: '$920–$1 080',
-        sqmMin: 28,
-        sqmMax: 36,
-        sqmLabel: '28–36 м²',
-        ratingNum: 9.0,
-        ratingText: '9.0/10 (1 010 отзывов) · эталон тишины и уюта',
-        doorstep: 'quiet',
-        doorstepText: 'Сразу тихая эстетика Tai Hang прямо напротив Victoria Park',
-        criterionTag: '№1 «японский» уют до $1 200',
-        criterionTone: 'green',
-        balanceScore: 96,
-        gain: 'Максимальное попадание в «тихо, красиво прямо от двери, просторный номер 28–36 м², парк через дорогу, 9.0/10» в рамках бюджета.',
-        tradeoff: 'До винтажа PoHo нужно проехать ~15–20 мин на метро/такси (но до японских архивов Causeway Bay 7–10 мин пешком через парк).'
-      },
-      {
-        id: 'tuve',
-        name: 'TUVE',
-        zoneId: 'taihang',
-        address: '16 Tsing Fung Street, Tin Hau',
-        priceNightMin: 240,
-        priceNightMax: 275,
-        price4n: 1030,
-        priceRange4n: '$960–$1 100',
-        sqmMin: 18,
-        sqmMax: 25,
-        sqmLabel: '18–25 м²',
-        ratingNum: 8.8,
-        ratingText: '4.4★ Google (421) · 66 номеров · Michelin Guide',
-        doorstep: 'quiet',
-        doorstepText: 'Камерная тихая гастро-улочка, 2 мин до Victoria Park',
-        criterionTag: 'Камерный минимализм',
-        criterionTone: 'neutral',
-        balanceScore: 89,
-        gain: 'Культовый тихий бутик (66 номеров) в японском минимализме на спокойной улочке в 2 минутах от парка.',
-        tradeoff: 'Номера заметно компактнее и темнее, чем в Little Tai Hang (18–25 м² против 28–36 м²), при чуть более высокой цене.'
-      },
-
-      // ZONE 4: STARSTREET, KENNEDY RD & HK PARK
-      {
-        id: 'burlington',
-        name: 'Burlington Hotel',
-        zoneId: 'starstreet',
-        address: '55 Hennessy Road, Wan Chai',
-        priceNightMin: 185,
-        priceNightMax: 230,
-        price4n: 830,
-        priceRange4n: '$740–$920',
-        sqmMin: 18,
-        sqmMax: 22,
-        sqmLabel: '18–22 м²',
-        ratingNum: 8.6,
-        ratingText: '4.2★ Google (933) · Booking локация 9.3, чистота 8.6',
-        doorstep: 'lively',
-        doorstepText: 'Оживлённая Hennessy Rd, 3 мин до тихой Starstreet и 5 мин до HK Park',
-        criterionTag: 'Лучшая цена у Starstreet',
-        criterionTone: 'green',
-        balanceScore: 87,
-        gain: 'Центр острова, 3 мин до Starstreet и 5 мин до HK Park / Bowen Rd при цене на $100–$330 ниже соседей.',
-        tradeoff: 'Вход на шумной трамвайной Hennessy Rd — классический пример разумного компромисса ради цены и точки.'
-      },
-      {
-        id: 'yingnflo-gap',
-        name: "Ying'nFlo, Wan Chai Gap Road",
-        zoneId: 'starstreet',
-        address: '3-5 Wan Chai Gap Road, Wan Chai',
-        priceNightMin: 195,
-        priceNightMax: 235,
-        price4n: 860,
-        priceRange4n: '$780–$940',
-        sqmMin: 22,
-        sqmMax: 28,
-        sqmLabel: '22–28 м²',
-        ratingNum: 8.4,
-        ratingText: '8.4/10 · чистые свежие студии от Langham',
-        doorstep: 'quiet',
-        doorstepText: 'Тихая историческая улочка у Blue House и начала подъёма на Bowen Rd',
-        criterionTag: 'Тихая улочка + тропа Bowen Rd',
-        criterionTone: 'green',
-        balanceScore: 90,
-        gain: 'Сразу уютная нетуристическая улочка у исторического Blue House, 22–28 м² и прямой старт в зелёную тропу Bowen Rd.',
-        tradeoff: 'Чуть проще сервис (формат умных апарт-студий), ~6–7 мин пешком до метро.'
-      },
-      {
-        id: 'yingnflo-wesley',
-        name: "Ying'nFlo, Wesley Admiralty",
-        zoneId: 'starstreet',
-        address: '22 Hennessy Road, Admiralty / Wan Chai',
-        priceNightMin: 215,
-        priceNightMax: 250,
-        price4n: 930,
-        priceRange4n: '$860–$1 000',
-        sqmMin: 22,
-        sqmMax: 26,
-        sqmLabel: '22–26 м²',
-        ratingNum: 8.6,
-        ratingText: '4.3★ Google (284) · свежий чистый отель',
-        doorstep: 'lively',
-        doorstepText: 'Hennessy Rd, но 2 мин до Starstreet и 4 мин до Hong Kong Park',
-        criterionTag: '2 мин до Starstreet и HK Park',
-        criterionTone: 'neutral',
-        balanceScore: 86,
-        gain: 'Свежие светлые номера 22–26 м² прямо на стыке Starstreet и Hong Kong Park — удобно ходить пешком в обе стороны острова.',
-        tradeoff: 'Оживлённый проспект у входа; дороже Burlington на ~$100, но новее и чуть просторнее.'
-      },
-      {
-        id: 'hopewell-hotel',
-        name: 'Hopewell Hotel',
-        zoneId: 'starstreet',
-        address: '15 Kennedy Road, Wan Chai',
-        priceNightMin: 260,
-        priceNightMax: 320,
-        price4n: 1160,
-        priceRange4n: '$1 040–$1 280',
-        sqmMin: 32,
-        sqmMax: 38,
-        sqmLabel: '32–38 м² (новый 2024!)',
-        ratingNum: 9.1,
-        ratingText: '4.5★ Google (1 190) · 9.1/10 Booking',
-        doorstep: 'quiet',
-        doorstepText: 'Сразу зелёная тихая Kennedy Rd над Starstreet, 2 мин до Bowen Rd',
-        criterionTag: 'Топ-находка у потолка $1 200',
-        criterionTone: 'amber',
-        balanceScore: 95,
-        gain: 'Совершенно новый отель (открыт в конце 2024) прямо на зелёной Kennedy Rd с просторными номерами 32–38 м², 9.1/10 и выходом на Bowen Rd + Starstreet.',
-        tradeoff: 'Крупный отель (не камерный бутик) и цена на самой границе потолка $1 200 (на будни 15–19 дек реально поймать до $1 200).'
-      },
-      {
-        id: 'aki-mgallery',
-        name: 'AKI Hotel Hong Kong - MGallery',
-        zoneId: 'starstreet',
-        address: '239 Jaffe Road, Wan Chai',
-        priceNightMin: 310,
-        priceNightMax: 370,
-        price4n: 1360,
-        priceRange4n: '$1 240–$1 480',
-        sqmMin: 18,
-        sqmMax: 26,
-        sqmLabel: '18–26 м² (есть татами!)',
-        ratingNum: 9.4,
-        ratingText: '4.8★ Google (1 757 отзывов!) · 9.1 Booking',
-        doorstep: 'quiet',
-        doorstepText: 'Спокойная Jaffe Rd, японский минимализм, 8 мин до Starstreet',
-        criterionTag: '«Вау» · Японский дзен 4.8★',
-        criterionTone: 'violet',
-        balanceScore: 91,
-        gain: 'Абсолютный лидер по отзывам сна и чистоты (4.8★ на 1 757 отзывов!), номера в японском стиле (включая татами) и идеальная тишина.',
-        tradeoff: 'Выше целевого потолка на ~$160–$280; базовые номера компактные (18–22 м²).'
-      },
-      {
-        id: 'the-fleming',
-        name: 'The Fleming',
-        zoneId: 'starstreet',
-        address: '41 Fleming Road, Wan Chai',
-        priceNightMin: 340,
-        priceNightMax: 412,
-        price4n: 1500,
-        priceRange4n: '$1 360–$1 650',
-        sqmMin: 22,
-        sqmMax: 36,
-        sqmLabel: '22–36 м²',
-        ratingNum: 9.4,
-        ratingText: '4.5★ Google · 9.4/10 (1 001 отзыв) · Michelin',
-        doorstep: 'lively',
-        doorstepText: 'Живая Fleming Rd, 6 мин до Starstreet и 10 мин до HK Park',
-        criterionTag: '«Вау» · Культовый бутик 9.4',
-        criterionTone: 'violet',
-        balanceScore: 86,
-        gain: '66 номеров, эстетика паромов Star Ferry, рейтинг 9.4/10 и ощущение особенного киношного Гонконга.',
-        tradeoff: 'Существенно выше потолка ($1 500 за 4н), при этом выход на обычную живую улицу Wan Chai — переплата именно за дизайн.'
-      },
-
-      // ZONE 5: HAPPY VALLEY & WAN CHAI EAST
-      {
-        id: 'emperor-hotel',
-        name: 'The Emperor Hotel',
-        zoneId: 'happyvalley',
-        address: "373 Queen's Road East, Wan Chai / Happy Valley",
-        priceNightMin: 170,
-        priceNightMax: 233,
-        price4n: 805,
-        priceRange4n: '$680–$930',
-        sqmMin: 24,
-        sqmMax: 28,
-        sqmLabel: '24–28 м²',
-        ratingNum: 8.6,
-        ratingText: '4.0★ Google (1 273) · Booking чистота 8.6 / комфорт 8.6 · Trip 8.8',
-        doorstep: 'quiet',
-        doorstepText: 'Сразу у зелёного въезда в Happy Valley и трамвая · прямой автобус A11 из аэропорта',
-        criterionTag: 'Чистый оптимум в Happy Valley',
-        criterionTone: 'green',
-        balanceScore: 86,
-        gain: 'Просторные 24–28 м² до $850, ноль туристических толп, 2 мин до трамвая и зелёного Happy Valley, 10–12 мин пешком до архивов Causeway Bay.',
-        tradeoff: 'Спокойный классический отель (299 номеров, не бутик); до PoHo ~20 мин на трамвае/такси.'
-      },
-
-      // ZONE 6: MID-LEVELS GREEN SLOPE (BOTANICAL GARDENS & HOLLYWOOD RD)
-      {
-        id: 'bishop-lei',
-        name: 'Bishop Lei International House',
-        zoneId: 'midlevels',
-        address: '4 Robinson Road, Mid-Levels',
-        priceNightMin: 183,
-        priceNightMax: 220,
-        price4n: 810,
-        priceRange4n: '$730–$880',
-        sqmMin: 18,
-        sqmMax: 22,
-        sqmLabel: '18–22 м² (брать от Superior!)',
-        ratingNum: 8.2,
-        ratingText: '4.0★ Google (1 114 отзывов) · тихий зелёный склон',
-        doorstep: 'quiet',
-        doorstepText: 'Сразу зелёная Robinson Rd у эскалатора и Ботанического сада',
-        criterionTag: 'Бюджетный вход в Mid-Levels',
-        criterionTone: 'amber',
-        balanceScore: 82,
+        id: 'bishop-lei', name: 'Bishop Lei International House', zoneId: 'midlevels',
+        address: '4 Robinson Road, Mid-Levels', lat: 22.2793, lng: 114.1523,
+        priceNightMin: 183, priceNightMax: 220, price4n: 810, priceRange4n: '$730–$880',
+        sqmMin: 18, sqmMax: 22, sqmLabel: '18–22 м² (брать от Superior!)',
+        ratingNum: 8.2, ratingText: '4.0★ Google (1 114 отзывов) · тихий зелёный склон',
+        doorstep: 'quiet', doorstepText: 'Сразу зелёная Robinson Rd у эскалатора и Ботанического сада',
+        criterionTag: 'Бюджетный вход в Mid-Levels', criterionTone: 'amber', balanceScore: 82,
         gain: 'Редкая цена ~$810 за жизнь на зелёном склоне у Ботанического сада и эскалатора в PoHo + бесплатный шаттл до Airport Express.',
         tradeoff: 'ВАЖНО: базовый номер 12 м² — тесный, бронировать только от категории Superior (18–22 м²); обратная дорога пешком идёт в горку.'
       },
       {
-        id: 'two-macdonnell',
-        name: 'Two MacDonnell Road',
-        zoneId: 'midlevels',
-        address: '2 MacDonnell Road, Mid-Levels',
-        priceNightMin: 244,
-        priceNightMax: 285,
-        price4n: 1060,
-        priceRange4n: '$975–$1 140',
-        sqmMin: 35,
-        sqmMax: 45,
-        sqmLabel: '35–45 м² (апарт-люкс)',
-        ratingNum: 9.2,
-        ratingText: 'Booking: чистота 9.2, комфорт 9.2, персонал 9.4 · 4.0★ Google (662)',
-        doorstep: 'quiet',
-        doorstepText: 'Утопающая в деревьях улица прямо у Ботанического сада и HK Park',
-        criterionTag: 'Тишина в зелени + 35–45 м²',
-        criterionTone: 'green',
-        balanceScore: 93,
+        id: 'two-macdonnell', name: 'Two MacDonnell Road', zoneId: 'midlevels',
+        address: '2 MacDonnell Road, Mid-Levels', lat: 22.2761, lng: 114.1578,
+        priceNightMin: 244, priceNightMax: 285, price4n: 1060, priceRange4n: '$975–$1 140',
+        sqmMin: 35, sqmMax: 45, sqmLabel: '35–45 м² (апарт-люкс)',
+        ratingNum: 9.2, ratingText: 'Booking: чистота 9.2, комфорт 9.2, персонал 9.4 · 4.0★ Google (662)',
+        doorstep: 'quiet', doorstepText: 'Утопающая в деревьях улица прямо у Ботанического сада и HK Park',
+        criterionTag: 'Тишина в зелени + 35–45 м²', criterionTone: 'green', balanceScore: 93,
         gain: 'Огромные чистые апарт-люксы (чистота и комфорт 9.2 на Booking!), буквально в парковой зелени над городом, в рамках $1 200.',
         tradeoff: 'До метро ~12 мин вниз (обратно лучше такси HK$30–40 или шаттл), вокруг только жилая зелень и парки, без вечерних кафе под дверью.'
       },
       {
-        id: 'madera-hollywood',
-        name: 'Hotel Madera Hollywood',
-        zoneId: 'midlevels',
-        address: '53-55 Hollywood Road, Central / Mid-Levels edge',
-        priceNightMin: 280,
-        priceNightMax: 360,
-        price4n: 1280,
-        priceRange4n: '$1 120–$1 440',
-        sqmMin: 54,
-        sqmMax: 70,
-        sqmLabel: '54–70 м² (люксы!)',
-        ratingNum: 9.6,
-        ratingText: 'Booking: локация 9.7, чистота 9.5, комфорт 9.6',
-        doorstep: 'quiet',
-        doorstepText: 'Прямо на Hollywood Rd напротив HULA · 2 мин до Tai Kwun · 5 мин до Ботанического сада',
-        criterionTag: '«Вау» · Люкс 54+ м² и 9.6',
-        criterionTone: 'violet',
-        balanceScore: 95,
+        id: 'madera-hollywood', name: 'Hotel Madera Hollywood', zoneId: 'midlevels',
+        address: '53-55 Hollywood Road, Central / Mid-Levels edge', lat: 22.2823, lng: 114.1526,
+        priceNightMin: 280, priceNightMax: 360, price4n: 1280, priceRange4n: '$1 120–$1 440',
+        sqmMin: 54, sqmMax: 70, sqmLabel: '54–70 м² (люксы!)',
+        ratingNum: 9.6, ratingText: 'Booking: локация 9.7, чистота 9.5, комфорт 9.6',
+        doorstep: 'quiet', doorstepText: 'Прямо на Hollywood Rd напротив HULA · 2 мин до Tai Kwun · 5 мин до Ботанического сада',
+        criterionTag: '«Вау» · Люкс 54+ м² и 9.6', criterionTone: 'violet', balanceScore: 95,
         gain: 'Невероятная площадь 54–70 м², оценки 9.5–9.7 и идеальная точка на стыке винтажа Hollywood Rd/PoHo и зелени Ботанического сада.',
         tradeoff: 'Чуть выше потолка $1 200 (но на ранних тарифах иногда опускается до ~$1 120–$1 180 — стоит проверить по ссылке).'
+      },
+
+      // STARSTREET
+      {
+        id: 'burlington', name: 'Burlington Hotel', zoneId: 'starstreet',
+        address: '55 Hennessy Road, Wan Chai', lat: 22.2777, lng: 114.1704,
+        priceNightMin: 185, priceNightMax: 230, price4n: 830, priceRange4n: '$740–$920',
+        sqmMin: 18, sqmMax: 22, sqmLabel: '18–22 м²',
+        ratingNum: 8.6, ratingText: '4.2★ Google (933) · Booking локация 9.3, чистота 8.6',
+        doorstep: 'lively', doorstepText: 'Оживлённая Hennessy Rd, 3 мин до тихой Starstreet и 5 мин до HK Park',
+        criterionTag: 'Лучшая цена у Starstreet', criterionTone: 'green', balanceScore: 87,
+        gain: 'Центр острова, 3 мин до Starstreet и 5 мин до HK Park / Bowen Rd при цене на $100–$330 ниже соседей.',
+        tradeoff: 'Вход на шумной трамвайной Hennessy Rd — классический пример разумного компромисса ради цены и точки.'
+      },
+      {
+        id: 'yingnflo-gap', name: "Ying'nFlo, Wan Chai Gap Road", zoneId: 'starstreet',
+        address: '3-5 Wan Chai Gap Road, Wan Chai', lat: 22.2744, lng: 114.1736,
+        priceNightMin: 195, priceNightMax: 235, price4n: 860, priceRange4n: '$780–$940',
+        sqmMin: 22, sqmMax: 28, sqmLabel: '22–28 м²',
+        ratingNum: 8.4, ratingText: '8.4/10 · чистые свежие студии от Langham',
+        doorstep: 'quiet', doorstepText: 'Тихая историческая улочка у Blue House и начала подъёма на Bowen Rd',
+        criterionTag: 'Тихая улочка + тропа Bowen Rd', criterionTone: 'green', balanceScore: 90,
+        gain: 'Сразу уютная нетуристическая улочка у исторического Blue House, 22–28 м² и прямой старт в зелёную тропу Bowen Rd.',
+        tradeoff: 'Чуть проще сервис (формат умных апарт-студий), ~6–7 мин пешком до метро.'
+      },
+      {
+        id: 'yingnflo-wesley', name: "Ying'nFlo, Wesley Admiralty", zoneId: 'starstreet',
+        address: '22 Hennessy Road, Admiralty / Wan Chai', lat: 22.2777, lng: 114.1684,
+        priceNightMin: 215, priceNightMax: 250, price4n: 930, priceRange4n: '$860–$1 000',
+        sqmMin: 22, sqmMax: 26, sqmLabel: '22–26 м²',
+        ratingNum: 8.6, ratingText: '4.3★ Google (284) · свежий чистый отель',
+        doorstep: 'lively', doorstepText: 'Hennessy Rd, но 2 мин до Starstreet и 4 мин до Hong Kong Park',
+        criterionTag: '2 мин до Starstreet и HK Park', criterionTone: 'neutral', balanceScore: 86,
+        gain: 'Свежие светлые номера 22–26 м² прямо на стыке Starstreet и Hong Kong Park — удобно ходить пешком в обе стороны острова.',
+        tradeoff: 'Оживлённый проспект у входа; дороже Burlington на ~$100, но новее и чуть просторнее.'
+      },
+      {
+        id: 'hopewell-hotel', name: 'Hopewell Hotel', zoneId: 'starstreet',
+        address: '15 Kennedy Road, Wan Chai', lat: 22.2738, lng: 114.1717,
+        priceNightMin: 260, priceNightMax: 320, price4n: 1160, priceRange4n: '$1 040–$1 280',
+        sqmMin: 32, sqmMax: 38, sqmLabel: '32–38 м² (новый 2024!)',
+        ratingNum: 9.1, ratingText: '4.5★ Google (1 190) · 9.1/10 Booking',
+        doorstep: 'quiet', doorstepText: 'Сразу зелёная тихая Kennedy Rd над Starstreet, 2 мин до Bowen Rd',
+        criterionTag: 'Топ-находка у потолка $1 200', criterionTone: 'amber', balanceScore: 95,
+        gain: 'Совершенно новый отель (открыт в конце 2024) прямо на зелёной Kennedy Rd с просторными номерами 32–38 м², 9.1/10 и выходом на Bowen Rd + Starstreet.',
+        tradeoff: 'Крупный отель (не камерный бутик) и цена на самой границе потолка $1 200 (на будни 15–19 дек реально поймать до $1 200).'
+      },
+      {
+        id: 'aki-mgallery', name: 'AKI Hotel Hong Kong - MGallery', zoneId: 'starstreet',
+        address: '239 Jaffe Road, Wan Chai', lat: 22.2791, lng: 114.1763,
+        priceNightMin: 310, priceNightMax: 370, price4n: 1360, priceRange4n: '$1 240–$1 480',
+        sqmMin: 18, sqmMax: 26, sqmLabel: '18–26 м² (есть татами!)',
+        ratingNum: 9.4, ratingText: '4.8★ Google (1 757 отзывов!) · 9.1 Booking',
+        doorstep: 'quiet', doorstepText: 'Спокойная Jaffe Rd, японский минимализм, 8 мин до Starstreet',
+        criterionTag: '«Вау» · Японский дзен 4.8★', criterionTone: 'violet', balanceScore: 91,
+        gain: 'Абсолютный лидер по отзывам сна и чистоты (4.8★ на 1 757 отзывов!), номера в японском стиле (включая татами) и идеальная тишина.',
+        tradeoff: 'Выше целевого потолка на ~$160–$280; базовые номера компактные (18–22 м²).'
+      },
+      {
+        id: 'the-fleming', name: 'The Fleming', zoneId: 'starstreet',
+        address: '41 Fleming Road, Wan Chai', lat: 22.2784, lng: 114.1743,
+        priceNightMin: 340, priceNightMax: 412, price4n: 1500, priceRange4n: '$1 360–$1 650',
+        sqmMin: 22, sqmMax: 36, sqmLabel: '22–36 м²',
+        ratingNum: 9.4, ratingText: '4.5★ Google · 9.4/10 (1 001 отзыв) · Michelin',
+        doorstep: 'lively', doorstepText: 'Живая Fleming Rd, 6 мин до Starstreet и 10 мин до HK Park',
+        criterionTag: '«Вау» · Культовый бутик 9.4', criterionTone: 'violet', balanceScore: 86,
+        gain: '66 номеров, эстетика паромов Star Ferry, рейтинг 9.4/10 и ощущение особенного киношного Гонконга.',
+        tradeoff: 'Существенно выше потолка ($1 500 за 4н), при этом выход на обычную живую улицу Wan Chai — переплата именно за дизайн.'
+      },
+
+      // HAPPY VALLEY
+      {
+        id: 'emperor-hotel', name: 'The Emperor Hotel', zoneId: 'happyvalley',
+        address: "373 Queen's Road East, Wan Chai / Happy Valley", lat: 22.2749, lng: 114.1795,
+        priceNightMin: 170, priceNightMax: 233, price4n: 805, priceRange4n: '$680–$930',
+        sqmMin: 24, sqmMax: 28, sqmLabel: '24–28 м²',
+        ratingNum: 8.6, ratingText: '4.0★ Google (1 273) · Booking чистота 8.6 / комфорт 8.6 · Trip 8.8',
+        doorstep: 'quiet', doorstepText: 'Сразу у зелёного въезда в Happy Valley и трамвая · прямой автобус A11 из аэропорта',
+        criterionTag: 'Чистый оптимум в Happy Valley', criterionTone: 'green', balanceScore: 86,
+        gain: 'Просторные 24–28 м² до $850, ноль туристических толп, 2 мин до трамвая и зелёного Happy Valley, 10–12 мин пешком до архивов Causeway Bay.',
+        tradeoff: 'Спокойный классический отель (299 номеров, не бутик); до PoHo ~20 мин на трамвае/такси.'
+      },
+
+      // TAI HANG
+      {
+        id: 'eco-tree-cwb', name: 'Eco Tree Hotel Causeway Bay', zoneId: 'taihang',
+        address: '15 Mercury Street, Tin Hau', lat: 22.2855, lng: 114.1927,
+        priceNightMin: 190, priceNightMax: 235, price4n: 850, priceRange4n: '$760–$940',
+        sqmMin: 18, sqmMax: 24, sqmLabel: '18–24 м²',
+        ratingNum: 8.3, ratingText: '4.1★ Google (417 отзывов) · чисто и спокойно',
+        doorstep: 'quiet', doorstepText: 'Спокойная боковая улочка Tin Hau, 3 мин до Victoria Park и моря',
+        criterionTag: 'Доступный вход в Tai Hang', criterionTone: 'neutral', balanceScore: 84,
+        gain: 'Самый бюджетный чистый вариант в тихой зоне Tin Hau / Tai Hang с ровным выходом в парк и на набережную.',
+        tradeoff: 'Интерьер проще, чем у TUVE и Little Tai Hang; до самого ядра Tai Hang ~6–7 мин пешком.'
+      },
+      {
+        id: 'little-tai-hang', name: 'Little Tai Hang', zoneId: 'taihang',
+        address: '98 Tung Lo Wan Road, Tai Hang', lat: 22.2799, lng: 114.1912,
+        priceNightMin: 230, priceNightMax: 270, price4n: 1000, priceRange4n: '$920–$1 080',
+        sqmMin: 28, sqmMax: 36, sqmLabel: '28–36 м²',
+        ratingNum: 9.0, ratingText: '9.0/10 (1 010 отзывов) · эталон тишины и уюта',
+        doorstep: 'quiet', doorstepText: 'Сразу тихая эстетика Tai Hang прямо напротив Victoria Park',
+        criterionTag: '№1 «японский» уют до $1 200', criterionTone: 'green', balanceScore: 96,
+        gain: 'Максимальное попадание в «тихо, красиво прямо от двери, просторный номер 28–36 м², парк через дорогу, 9.0/10» в рамках бюджета.',
+        tradeoff: 'До винтажа PoHo нужно проехать ~15–20 мин на метро/такси (но до японских архивов Causeway Bay 7–10 мин пешком через парк).'
+      },
+      {
+        id: 'tuve', name: 'TUVE', zoneId: 'taihang',
+        address: '16 Tsing Fung Street, Tin Hau', lat: 22.2842, lng: 114.1924,
+        priceNightMin: 240, priceNightMax: 275, price4n: 1030, priceRange4n: '$960–$1 100',
+        sqmMin: 18, sqmMax: 25, sqmLabel: '18–25 м²',
+        ratingNum: 8.8, ratingText: '4.4★ Google (421) · 66 номеров · Michelin Guide',
+        doorstep: 'quiet', doorstepText: 'Камерная тихая гастро-улочка, 2 мин до Victoria Park',
+        criterionTag: 'Камерный минимализм', criterionTone: 'neutral', balanceScore: 89,
+        gain: 'Культовый тихий бутик (66 номеров) в японском минимализме на спокойной улочке в 2 минутах от парка.',
+        tradeoff: 'Номера заметно компактнее и темнее, чем в Little Tai Hang (18–25 м² против 28–36 м²), при чуть более высокой цене.'
       }
     ];
 
     const REJECTED_ZONES = [
-      {
-        name: 'Tsim Sha Tsui / Nathan Road (Коулун)',
-        reason: 'Максимальная туристическая плотность, постоянные толпы, шум трассы и огромные торговые центры — прямо противоречит запросу.'
-      },
-      {
-        name: 'Mong Kok / Yau Ma Tei (Коулун)',
-        reason: 'Перегруженные узкие тротуары и неоновый хаос. Интересно съездить на 2 часа, но не выходить туда гулять каждое утро.'
-      },
-      {
-        name: 'Центр Causeway Bay (Sogo / Times Square)',
-        reason: 'Сплошные торговые центры и плотные людские пробки; при этом в 8 мин пешком рядом есть тихий Tai Hang и Happy Valley.'
-      },
-      {
-        name: 'Sham Shui Po',
-        reason: 'Несмотря на отличные кофейни на Tai Nan St, вокруг плотная хаотичная старая застройка и шумные тротуары — лучше заехать днём.'
-      },
-      {
-        name: 'Quarry Bay / Taikoo (EAST Hong Kong)',
-        reason: 'Чисто и аккуратно, но атмосфера корпоративного жилого кластера вокруг большого ТЦ Cityplaza; мало камерных улочек и далеко от винтажа.'
-      }
+      { name: 'Tsim Sha Tsui / Nathan Road (Коулун)', reason: 'Максимальная туристическая плотность, постоянные толпы, шум трассы и огромные торговые центры — прямо противоречит запросу.' },
+      { name: 'Mong Kok / Yau Ma Tei (Коулун)', reason: 'Перегруженные узкие тротуары и неоновый хаос. Интересно съездить на 2 часа, но не выходить туда гулять каждое утро.' },
+      { name: 'Центр Causeway Bay (Sogo / Times Square)', reason: 'Сплошные торговые центры и плотные людские пробки; при этом в 8 мин пешком рядом есть тихий Tai Hang и Happy Valley.' },
+      { name: 'Sham Shui Po', reason: 'Несмотря на отличные кофейни на Tai Nan St, вокруг плотная хаотичная старая застройка и шумные тротуары — лучше заехать днём.' },
+      { name: 'Quarry Bay / Taikoo (EAST Hong Kong)', reason: 'Чисто и аккуратно, но атмосфера корпоративного жилого кластера вокруг большого ТЦ Cityplaza; мало камерных улочек и далеко от винтажа.' }
     ];
 
     const REJECTED_HOTELS = [
       { name: 'Ovolo Central / ibis Sheung Wan / Butterfly on Victoria', reason: 'Закрыты (permanently closed по актуальной проверке Google Places).' },
-      { name: 'JEN Hong Kong by Shangri-La (508 Queen\'s Rd West)', reason: 'Свежие отзывы ноября 2026 жалуются на шумные ремонтные работы днём + крупная сетевая башня на 283 номера.' },
-      { name: 'Dorsett Wanchai (387 Queen\'s Rd East)', reason: 'Google 3.9★ + свежие негативные отзывы про ужасную звукоизоляцию, слабую уборку и длинные очереди.' },
+      { name: "JEN Hong Kong by Shangri-La (508 Queen's Rd West)", reason: 'Свежие отзывы ноября 2026 жалуются на шумные ремонтные работы днём + крупная сетевая башня на 283 номера.' },
+      { name: "Dorsett Wanchai (387 Queen's Rd East)", reason: 'Google 3.9★ + свежие негативные отзывы про ужасную звукоизоляцию, слабую уборку и длинные очереди.' },
       { name: 'Hotel Purple Hong Kong (19 Wing Hing St, Tin Hau)', reason: 'Рейтинг Booking 7.7/10 — ниже нашего порога по комфорту и качеству.' },
       { name: 'Hotel One Eighteen (Tin Hau)', reason: 'Свежие жалобы гостей на шум уборки в 9 утра и заход службы дезинсекции в номер.' },
       { name: 'Mini Central (38 Ice House St)', reason: '3.1★ Google, площадь 7.5–11 м² — буквальная «клетка».' },
@@ -1745,6 +1413,7 @@
 
     // App State
     const state = {
+      activeTab: 'selector',
       selectedZones: new Set(),
       budget: 'all',
       doorstep: 'all',
@@ -1753,7 +1422,11 @@
       hideWow: false,
       sort: 'priceAsc',
       view: window.innerWidth < 820 ? 'cards' : 'matrix',
-      compareIds: []
+      compareIds: [],
+      // Map independent toggles
+      mapZones: new Set(ZONES.map(z => z.id)),
+      mapHotels: new Set(HOTELS.map(h => h.id)),
+      mapShowRoutes: true
     };
 
     const $ = (sel) => document.querySelector(sel);
@@ -1765,9 +1438,7 @@
       const thb = Math.round((usd * THB_RATE) / 100) * 100;
       return '฿' + thb.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
     }
-    function getZone(zoneId) {
-      return ZONES.find(z => z.id === zoneId);
-    }
+    function getZone(zoneId) { return ZONES.find(z => z.id === zoneId); }
     function bookingUrl(hotel) {
       const q = encodeURIComponent(hotel.name + ' Hong Kong');
       return `https://www.booking.com/searchresults.html?ss=${q}&checkin=2026-12-15&checkout=2026-12-19&group_adults=2&no_rooms=1`;
@@ -1781,6 +1452,7 @@
       return `https://www.google.com/maps/search/?api=1&query=${q}`;
     }
 
+    // ==================== TAB 1 RENDERING ====================
     function renderZones() {
       const grid = $('#zonesGrid');
       grid.innerHTML = ZONES.map(z => {
@@ -1795,7 +1467,7 @@
         ].map(([label, val]) => `
           <div class="zbar" title="${label}: ${val}/5">
             <span class="zbar-label">${label}</span>
-            <div class="zbar-track"><div class="zbar-fill" style="width:${(val / 5) * 100}%"></div></div>
+            <div class="zbar-track"><div class="zbar-fill" style="width:${(val / 5) * 100}%; background:${z.color};"></div></div>
           </div>
         `).join('');
 
@@ -1803,7 +1475,10 @@
           <button type="button" class="zone-card ${selected ? 'selected' : ''}" data-zone="${z.id}" aria-pressed="${selected}">
             <div class="zone-card-top">
               <div>
-                <div class="zone-name">${z.name}</div>
+                <div class="zone-name">
+                  <span class="zone-swatch" style="background:${z.color};"></span>
+                  <span>${z.name}</span>
+                </div>
                 <div class="zone-sub">${z.subtitle}</div>
               </div>
               <span class="tag tag-${z.statusTone}">${selected ? '✓ Выбрана' : z.status}</span>
@@ -1856,22 +1531,20 @@
 
     function toggleCompare(id) {
       const idx = state.compareIds.indexOf(id);
-      if (idx >= 0) {
-        state.compareIds.splice(idx, 1);
-      } else {
-        if (state.compareIds.length >= 4) {
-          state.compareIds.shift();
-        }
+      if (idx >= 0) state.compareIds.splice(idx, 1);
+      else {
+        if (state.compareIds.length >= 4) state.compareIds.shift();
         state.compareIds.push(id);
       }
       renderHotels();
       renderCompareDock();
+      refreshMapPinsStyle();
     }
 
     function renderHotels() {
       const list = getFilteredHotels();
       const zoneInfo = state.selectedZones.size > 0
-        ? ` · зоны: ${Array.from(state.selectedZones).map(id => getZone(id).name.split(':')[0]).join(', ')}`
+        ? ` · зоны: ${Array.from(state.selectedZones).map(id => getZone(id).shortName).join(', ')}`
         : ' · все 6 зон';
       $('#resultsCount').innerHTML = `Показано: <strong>${list.length}</strong> из ${HOTELS.length} отелей${zoneInfo}`;
 
@@ -1887,15 +1560,9 @@
       }
 
       empty.classList.add('hidden');
-      if (state.view === 'matrix') {
-        matrixWrap.classList.remove('hidden');
-        cardsWrap.classList.add('hidden');
-      } else {
-        matrixWrap.classList.add('hidden');
-        cardsWrap.classList.remove('hidden');
-      }
+      matrixWrap.classList.toggle('hidden', state.view !== 'matrix');
+      cardsWrap.classList.toggle('hidden', state.view !== 'cards');
 
-      // Render Matrix rows
       $('#matrixBody').innerHTML = list.map(h => {
         const z = getZone(h.zoneId);
         const isCmp = state.compareIds.includes(h.id);
@@ -1910,7 +1577,9 @@
               <div class="hotel-addr">📍 <a href="${mapsUrl(h)}" target="_blank" rel="noopener">${h.address}</a></div>
             </td>
             <td>
-              <div style="font-weight:600; font-size:12.5px;">${z.name.split(':')[0]}</div>
+              <div style="font-weight:600; font-size:12.5px; display:flex; align-items:center; gap:5px;">
+                <span class="zone-swatch" style="background:${z.color};"></span>${z.shortName}
+              </div>
               <div style="font-size:11px; color:var(--text-subtle); margin-top:2px;">${z.subtitle.split('·')[0]}</div>
             </td>
             <td>
@@ -1939,6 +1608,7 @@
                   ${isCmp ? '✓ В сравнении' : '+ Сравнить'}
                 </button>
                 <div class="ext-links">
+                  <button type="button" class="ext-link" data-show-on-map="${h.id}" title="Показать отель на карте">На карте</button>
                   <a class="ext-link" href="${bookingUrl(h)}" target="_blank" rel="noopener">Booking ↗</a>
                   <a class="ext-link" href="${tripUrl(h)}" target="_blank" rel="noopener">Trip ↗</a>
                 </div>
@@ -1948,7 +1618,6 @@
         `;
       }).join('');
 
-      // Render Cards
       cardsWrap.innerHTML = list.map(h => {
         const z = getZone(h.zoneId);
         const isCmp = state.compareIds.includes(h.id);
@@ -1960,30 +1629,30 @@
             <div class="hcard-top">
               <div>
                 <div class="hotel-title">${h.name}</div>
-                <div class="hotel-addr">📍 <a href="${mapsUrl(h)}" target="_blank" rel="noopener">${h.address}</a> · <strong>${z.name.split(':')[0]}</strong></div>
+                <div class="hotel-addr">
+                  <span class="zone-swatch" style="background:${z.color}; vertical-align:middle; margin-right:4px;"></span>
+                  <strong>${z.shortName}</strong> · 📍 <a href="${mapsUrl(h)}" target="_blank" rel="noopener">${h.address}</a>
+                </div>
               </div>
               <span class="tag tag-${h.criterionTone}">${h.criterionTag}</span>
             </div>
-
             <div class="hcard-metrics">
               <div><span>4 ночи (+13%)</span><strong>${formatUSD(h.price4n)}</strong><div style="font-size:10.5px; color:var(--text-muted);">${h.priceRange4n}</div></div>
               <div><span>Площадь</span><strong>${h.sqmLabel}</strong><div style="font-size:10.5px; color:var(--text-muted);">~$${h.priceNightMin}–$${h.priceNightMax}/н</div></div>
               <div><span>Сон / рейтинг</span><strong>${h.ratingNum.toFixed(1)} / 10</strong><div style="font-size:10.5px; color:var(--text-muted);">${doorTag}</div></div>
             </div>
-
             <div style="font-size:12px; color:var(--text-muted);">${h.ratingText}</div>
             <div style="font-size:12.5px; line-height:1.45;">
               <div><strong>Выход:</strong> ${h.doorstepText}</div>
               <div style="margin-top:4px;"><strong>+ Что получите:</strong> ${h.gain}</div>
               <div style="margin-top:4px; color:var(--text-muted);"><strong>↔ Компромисс:</strong> ${h.tradeoff}</div>
             </div>
-
             <div class="hcard-foot">
               <button type="button" class="cmp-btn ${isCmp ? 'active' : ''}" data-cmp="${h.id}">
                 ${isCmp ? '✓ В сравнении' : '+ Сравнить'}
               </button>
               <div class="ext-links">
-                <a class="ext-link" href="${mapsUrl(h)}" target="_blank" rel="noopener">Карта ↗</a>
+                <button type="button" class="ext-link" data-show-on-map="${h.id}">На карте</button>
                 <a class="ext-link" href="${bookingUrl(h)}" target="_blank" rel="noopener">Booking ↗</a>
                 <a class="ext-link" href="${tripUrl(h)}" target="_blank" rel="noopener">Trip ↗</a>
               </div>
@@ -1995,8 +1664,324 @@
       document.querySelectorAll('[data-cmp]').forEach(btn => {
         btn.addEventListener('click', () => toggleCompare(btn.dataset.cmp));
       });
+      document.querySelectorAll('[data-show-on-map]').forEach(btn => {
+        btn.addEventListener('click', () => focusHotelOnMapTab(btn.dataset.showOnMap));
+      });
     }
 
+    function renderAudit() {
+      $('#rejectedZonesGrid').innerHTML = REJECTED_ZONES.map(z => `
+        <div class="audit-item"><strong>✕ ${z.name}</strong><span>${z.reason}</span></div>
+      `).join('');
+      $('#rejectedHotelsGrid').innerHTML = REJECTED_HOTELS.map(h => `
+        <div class="audit-item"><strong>✕ ${h.name}</strong><span>${h.reason}</span></div>
+      `).join('');
+    }
+
+    // ==================== TAB 2: INTERACTIVE MAP ====================
+    let map = null;
+    let tileLayer = null;
+    const zoneLayers = {};   // zoneId -> { polygon, label, route }
+    const hotelMarkers = {}; // hotelId -> L.Marker
+
+    function getTileUrl() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      return isDark
+        ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
+        : 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
+    }
+
+    function hotelPinIcon(hotel) {
+      const z = getZone(hotel.zoneId);
+      const isCmp = state.compareIds.includes(hotel.id);
+      return L.divIcon({
+        className: '',
+        html: `<div class="hk-pin ${isCmp ? 'pin-compared' : ''}" style="background:${z.color};">${formatUSD(hotel.price4n)}</div>`,
+        iconSize: [0, 0]
+      });
+    }
+
+    function hotelPopupHtml(h) {
+      const z = getZone(h.zoneId);
+      const isCmp = state.compareIds.includes(h.id);
+      return `
+        <div class="pop-title">${h.name}</div>
+        <div class="pop-meta">
+          <span class="zone-swatch" style="background:${z.color}; vertical-align:middle; margin-right:4px;"></span>
+          ${z.name} · ${h.address}
+        </div>
+        <div class="pop-price">${formatUSD(h.price4n)} за 4н (${h.priceRange4n}) · ${h.sqmLabel} · ${h.ratingNum.toFixed(1)}/10</div>
+        <div style="margin-bottom:4px;"><strong>Выход:</strong> ${h.doorstepText}</div>
+        <div style="margin-bottom:3px;"><strong>+</strong> ${h.gain}</div>
+        <div style="color:var(--text-muted);"><strong>↔</strong> ${h.tradeoff}</div>
+        <div class="pop-actions">
+          <button type="button" class="cmp-btn ${isCmp ? 'active' : ''}" onclick="window.__toggleCmpFromMap('${h.id}')">
+            ${isCmp ? '✓ В сравнении' : '+ Сравнить'}
+          </button>
+          <a class="ext-link" href="${bookingUrl(h)}" target="_blank" rel="noopener">Booking ↗</a>
+          <a class="ext-link" href="${mapsUrl(h)}" target="_blank" rel="noopener">Google Maps ↗</a>
+        </div>
+      `;
+    }
+
+    window.__toggleCmpFromMap = (id) => {
+      toggleCompare(id);
+      const marker = hotelMarkers[id];
+      const h = HOTELS.find(x => x.id === id);
+      if (marker && h) marker.setPopupContent(hotelPopupHtml(h));
+    };
+
+    function initMapIfNeeded() {
+      if (map) {
+        map.invalidateSize();
+        return;
+      }
+      if (typeof L === 'undefined') {
+        $('#hkMap').innerHTML = `<div style="padding:32px; text-align:center; color:var(--text-muted);">Карта временно не загрузилась (требуется доступ к интернету для подгрузки тайлов карты). Все адреса доступны по ссылкам Google Maps на вкладке «Подбор и матрица».</div>`;
+        return;
+      }
+
+      map = L.map('hkMap', {
+        center: [22.2810, 114.1635],
+        zoom: 14,
+        scrollWheelZoom: true
+      });
+
+      tileLayer = L.tileLayer(getTileUrl(), {
+        attribution: '&copy; OpenStreetMap &copy; CARTO',
+        subdomains: 'abcd',
+        maxZoom: 19
+      }).addTo(map);
+
+      // Build zone polygons, labels, and walking routes
+      ZONES.forEach(z => {
+        const polygon = L.polygon(z.polygon, {
+          color: z.color,
+          weight: 2,
+          opacity: 0.9,
+          fillColor: z.color,
+          fillOpacity: 0.22
+        });
+        polygon.bindPopup(`
+          <div class="pop-title" style="color:${z.color};">${z.name}</div>
+          <div class="pop-meta">${z.subtitle} · ${z.priceRange} / 4н</div>
+          <div style="margin-bottom:4px;"><strong>Границы:</strong> ${z.boundaryLogic}</div>
+          <div><strong>Прогулки:</strong> ${z.routeSummary}</div>
+        `);
+
+        const label = L.marker(z.labelPos, {
+          interactive: false,
+          icon: L.divIcon({
+            className: '',
+            html: `<div class="zone-label-icon" style="color:${z.color}; transform:translate(-50%,-50%);">${z.shortName}</div>`,
+            iconSize: [0, 0]
+          })
+        });
+
+        const route = L.polyline(z.route, {
+          color: z.color,
+          weight: 3.5,
+          opacity: 0.85,
+          dashArray: '7, 7'
+        });
+        route.bindTooltip(`Маршрут: ${z.shortName}`, { sticky: true });
+
+        zoneLayers[z.id] = { polygon, label, route };
+      });
+
+      // Build hotel markers
+      HOTELS.forEach(h => {
+        const marker = L.marker([h.lat, h.lng], {
+          icon: hotelPinIcon(h),
+          title: `${h.name} (${formatUSD(h.price4n)})`
+        });
+        marker.bindPopup(() => hotelPopupHtml(h), { maxWidth: 310 });
+        hotelMarkers[h.id] = marker;
+      });
+
+      syncMapLayers();
+      fitVisibleBounds();
+    }
+
+    function refreshMapPinsStyle() {
+      if (!map) return;
+      HOTELS.forEach(h => {
+        if (hotelMarkers[h.id]) {
+          hotelMarkers[h.id].setIcon(hotelPinIcon(h));
+        }
+      });
+    }
+
+    function syncMapLayers() {
+      if (!map) return;
+      ZONES.forEach(z => {
+        const lyr = zoneLayers[z.id];
+        const showZone = state.mapZones.has(z.id);
+        if (showZone) {
+          if (!map.hasLayer(lyr.polygon)) lyr.polygon.addTo(map);
+          if (!map.hasLayer(lyr.label)) lyr.label.addTo(map);
+          if (state.mapShowRoutes) {
+            if (!map.hasLayer(lyr.route)) lyr.route.addTo(map);
+          } else if (map.hasLayer(lyr.route)) {
+            map.removeLayer(lyr.route);
+          }
+        } else {
+          if (map.hasLayer(lyr.polygon)) map.removeLayer(lyr.polygon);
+          if (map.hasLayer(lyr.label)) map.removeLayer(lyr.label);
+          if (map.hasLayer(lyr.route)) map.removeLayer(lyr.route);
+        }
+      });
+
+      HOTELS.forEach(h => {
+        const marker = hotelMarkers[h.id];
+        const showHotel = state.mapHotels.has(h.id);
+        if (showHotel) {
+          if (!map.hasLayer(marker)) marker.addTo(map);
+        } else if (map.hasLayer(marker)) {
+          map.removeLayer(marker);
+        }
+      });
+
+      $('#mapStatusText').textContent = `На карте: ${state.mapZones.size} из ${ZONES.length} зон · ${state.mapHotels.size} из ${HOTELS.length} отелей`;
+    }
+
+    function fitVisibleBounds() {
+      if (!map) return;
+      const pts = [];
+      ZONES.forEach(z => {
+        if (state.mapZones.has(z.id)) pts.push(...z.polygon);
+      });
+      HOTELS.forEach(h => {
+        if (state.mapHotels.has(h.id)) pts.push([h.lat, h.lng]);
+      });
+      if (pts.length > 0) {
+        map.fitBounds(L.latLngBounds(pts), { padding: [32, 32], maxZoom: 15 });
+      }
+    }
+
+    function focusZoneOnMap(zoneId) {
+      if (!map) return;
+      const z = getZone(zoneId);
+      if (!z) return;
+      state.mapZones.add(zoneId);
+      HOTELS.filter(h => h.zoneId === zoneId).forEach(h => state.mapHotels.add(h.id));
+      renderMapSidebar();
+      syncMapLayers();
+      map.fitBounds(L.latLngBounds(z.polygon), { padding: [44, 44], maxZoom: 16 });
+      $('#hkMap').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function focusHotelOnMapTab(hotelId) {
+      switchTab('map');
+      const h = HOTELS.find(x => x.id === hotelId);
+      if (!h) return;
+      state.mapZones.add(h.zoneId);
+      state.mapHotels.add(h.id);
+      renderMapSidebar();
+      syncMapLayers();
+      setTimeout(() => {
+        if (map && hotelMarkers[h.id]) {
+          map.setView([h.lat, h.lng], 16, { animate: true });
+          hotelMarkers[h.id].openPopup();
+        }
+      }, 180);
+    }
+
+    function renderMapSidebar() {
+      const wrap = $('#mapSidebarList');
+      wrap.innerHTML = ZONES.map(z => {
+        const zChecked = state.mapZones.has(z.id);
+        const zHotels = HOTELS.filter(h => h.zoneId === z.id).sort((a, b) => a.price4n - b.price4n);
+        return `
+          <div class="mzone-group">
+            <div class="mzone-head">
+              <label class="mzone-check-label">
+                <input type="checkbox" data-map-zone="${z.id}" ${zChecked ? 'checked' : ''} />
+                <span class="zone-swatch" style="background:${z.color};"></span>
+                <span class="mzone-title" title="${z.name}">${z.shortName}</span>
+              </label>
+              <button type="button" class="mzone-focus" data-focus-zone="${z.id}" title="Приблизить эту зону">⊕</button>
+            </div>
+            <div class="mzone-hotels">
+              ${zHotels.map(h => `
+                <div class="mhotel-row">
+                  <label>
+                    <input type="checkbox" data-map-hotel="${h.id}" ${state.mapHotels.has(h.id) ? 'checked' : ''} />
+                    <span class="mhotel-name" title="${h.name}">${h.name}</span>
+                  </label>
+                  <span class="mhotel-price" data-pan-hotel="${h.id}" title="Показать на карте">${formatUSD(h.price4n)}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      wrap.querySelectorAll('[data-map-zone]').forEach(chk => {
+        chk.addEventListener('change', () => {
+          const zid = chk.dataset.mapZone;
+          if (chk.checked) {
+            state.mapZones.add(zid);
+            HOTELS.filter(h => h.zoneId === zid).forEach(h => state.mapHotels.add(h.id));
+          } else {
+            state.mapZones.delete(zid);
+            HOTELS.filter(h => h.zoneId === zid).forEach(h => state.mapHotels.delete(h.id));
+          }
+          renderMapSidebar();
+          syncMapLayers();
+        });
+      });
+
+      wrap.querySelectorAll('[data-map-hotel]').forEach(chk => {
+        chk.addEventListener('change', () => {
+          const hid = chk.dataset.mapHotel;
+          if (chk.checked) state.mapHotels.add(hid);
+          else state.mapHotels.delete(hid);
+          syncMapLayers();
+        });
+      });
+
+      wrap.querySelectorAll('[data-focus-zone]').forEach(btn => {
+        btn.addEventListener('click', () => focusZoneOnMap(btn.dataset.focusZone));
+      });
+
+      wrap.querySelectorAll('[data-pan-hotel]').forEach(el => {
+        el.addEventListener('click', () => {
+          const hid = el.dataset.panHotel;
+          const h = HOTELS.find(x => x.id === hid);
+          if (!h) return;
+          state.mapHotels.add(hid);
+          renderMapSidebar();
+          syncMapLayers();
+          if (map && hotelMarkers[hid]) {
+            map.setView([h.lat, h.lng], 16, { animate: true });
+            hotelMarkers[hid].openPopup();
+          }
+        });
+      });
+    }
+
+    function renderRoutesGuide() {
+      $('#routesGuideGrid').innerHTML = ZONES.map(z => {
+        const zHotels = HOTELS.filter(h => h.zoneId === z.id);
+        return `
+          <article class="route-card" style="border-left-color:${z.color};" data-card-focus="${z.id}">
+            <h4>
+              <span>${z.name}</span>
+              <span class="tag tag-neutral">${zHotels.length} отел.</span>
+            </h4>
+            <p><strong>Границы на карте:</strong> ${z.boundaryLogic}</p>
+            <p><strong>Пешие маршруты:</strong> ${z.routeSummary}</p>
+          </article>
+        `;
+      }).join('');
+
+      document.querySelectorAll('[data-card-focus]').forEach(card => {
+        card.addEventListener('click', () => focusZoneOnMap(card.dataset.cardFocus));
+      });
+    }
+
+    // ==================== COMPARE DOCK & DIALOG ====================
     function renderCompareDock() {
       const dock = $('#compareDock');
       if (state.compareIds.length === 0) {
@@ -2014,9 +1999,7 @@
           </span>
         `).join('')}
       `;
-      $('#btnOpenCompare').textContent = items.length < 2
-        ? 'Выберите ещё 1 отель'
-        : `Сравнить (${items.length})`;
+      $('#btnOpenCompare').textContent = items.length < 2 ? 'Выберите ещё 1 отель' : `Сравнить (${items.length})`;
       $('#btnOpenCompare').disabled = items.length < 2;
 
       $('#dockChips').querySelectorAll('[data-rm]').forEach(b => {
@@ -2032,7 +2015,9 @@
       const rows = [
         ['Отель и зона', items.map(h => `
           <div style="font-weight:700; font-size:14px;">${h.name}</div>
-          <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">${getZone(h.zoneId).name}</div>
+          <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">
+            <span class="zone-swatch" style="background:${getZone(h.zoneId).color}; vertical-align:middle; margin-right:4px;"></span>${getZone(h.zoneId).name}
+          </div>
           <div style="font-size:11.5px; margin-top:4px;"><a href="${mapsUrl(h)}" target="_blank" rel="noopener">📍 ${h.address}</a></div>
         `)],
         ['Цена за 4 ночи (+13%)', items.map(h => {
@@ -2054,10 +2039,7 @@
           <div style="font-weight:700;">${h.sqmLabel} · ${h.ratingNum.toFixed(1)}/10</div>
           <div style="font-size:12px; color:var(--text-muted); margin-top:3px;">${h.ratingText}</div>
         `)],
-        ['Прогулочный опыт зоны', items.map(h => {
-          const z = getZone(h.zoneId);
-          return `<div>${z.walkHighlights}</div>`;
-        })],
+        ['Прогулочный опыт зоны', items.map(h => `<div>${getZone(h.zoneId).walkHighlights}</div>`)],
         ['За что вы платите (+)', items.map(h => `<div>${h.gain}</div>`)],
         ['Чем жертвуете (↔)', items.map(h => `<div style="color:var(--text-muted);">${h.tradeoff}</div>`)],
         ['Проверить даты 15–19 дек', items.map(h => `
@@ -2072,10 +2054,7 @@
         <table class="cmp-table">
           <tbody>
             ${rows.map(([label, cols]) => `
-              <tr>
-                <th>${label}</th>
-                ${cols.map(c => `<td>${c}</td>`).join('')}
-              </tr>
+              <tr><th>${label}</th>${cols.map(c => `<td>${c}</td>`).join('')}</tr>
             `).join('')}
           </tbody>
         </table>
@@ -2083,26 +2062,28 @@
       $('#compareDialog').showModal();
     }
 
-    function renderAudit() {
-      $('#rejectedZonesGrid').innerHTML = REJECTED_ZONES.map(z => `
-        <div class="audit-item">
-          <strong>✕ ${z.name}</strong>
-          <span>${z.reason}</span>
-        </div>
-      `).join('');
-
-      $('#rejectedHotelsGrid').innerHTML = REJECTED_HOTELS.map(h => `
-        <div class="audit-item">
-          <strong>✕ ${h.name}</strong>
-          <span>${h.reason}</span>
-        </div>
-      `).join('');
+    // ==================== TAB SWITCHING & EVENTS ====================
+    function switchTab(tab) {
+      state.activeTab = tab;
+      const isSel = tab === 'selector';
+      $('#tabBtnSelector').setAttribute('aria-selected', String(isSel));
+      $('#tabBtnMap').setAttribute('aria-selected', String(!isSel));
+      $('#panelSelector').classList.toggle('hidden', !isSel);
+      $('#panelMap').classList.toggle('hidden', isSel);
+      if (!isSel) {
+        setTimeout(() => {
+          initMapIfNeeded();
+          if (map) map.invalidateSize();
+        }, 40);
+      }
     }
+
+    $('#tabBtnSelector').addEventListener('click', () => switchTab('selector'));
+    $('#tabBtnMap').addEventListener('click', () => switchTab('map'));
 
     function syncFilterUI() {
       document.querySelectorAll('[data-filter]').forEach(btn => {
-        const key = btn.dataset.filter;
-        btn.classList.toggle('active', state[key] === btn.dataset.value);
+        btn.classList.toggle('active', state[btn.dataset.filter] === btn.dataset.value);
       });
       document.querySelectorAll('[data-toggle]').forEach(btn => {
         btn.classList.toggle('active', Boolean(state[btn.dataset.toggle]));
@@ -2112,7 +2093,6 @@
       $('#viewCards').classList.toggle('active', state.view === 'cards');
     }
 
-    // Bind events
     document.querySelectorAll('[data-filter]').forEach(btn => {
       btn.addEventListener('click', () => {
         state[btn.dataset.filter] = btn.dataset.value;
@@ -2120,7 +2100,6 @@
         renderHotels();
       });
     });
-
     document.querySelectorAll('[data-toggle]').forEach(btn => {
       btn.addEventListener('click', () => {
         const key = btn.dataset.toggle;
@@ -2129,22 +2108,9 @@
         renderHotels();
       });
     });
-
-    $('#sortSelect').addEventListener('change', (e) => {
-      state.sort = e.target.value;
-      renderHotels();
-    });
-
-    $('#viewMatrix').addEventListener('click', () => {
-      state.view = 'matrix';
-      syncFilterUI();
-      renderHotels();
-    });
-    $('#viewCards').addEventListener('click', () => {
-      state.view = 'cards';
-      syncFilterUI();
-      renderHotels();
-    });
+    $('#sortSelect').addEventListener('change', (e) => { state.sort = e.target.value; renderHotels(); });
+    $('#viewMatrix').addEventListener('click', () => { state.view = 'matrix'; syncFilterUI(); renderHotels(); });
+    $('#viewCards').addEventListener('click', () => { state.view = 'cards'; syncFilterUI(); renderHotels(); });
 
     $('#btnResetAll').addEventListener('click', () => {
       state.selectedZones.clear();
@@ -2159,19 +2125,47 @@
       renderHotels();
     });
 
+    // Map quick controls
+    $('#mapAllOn').addEventListener('click', () => {
+      ZONES.forEach(z => state.mapZones.add(z.id));
+      HOTELS.forEach(h => state.mapHotels.add(h.id));
+      renderMapSidebar();
+      syncMapLayers();
+      fitVisibleBounds();
+    });
+    $('#mapAllOff').addEventListener('click', () => {
+      state.mapZones.clear();
+      state.mapHotels.clear();
+      renderMapSidebar();
+      syncMapLayers();
+    });
+    $('#mapZonesOnly').addEventListener('click', () => {
+      ZONES.forEach(z => state.mapZones.add(z.id));
+      state.mapHotels.clear();
+      renderMapSidebar();
+      syncMapLayers();
+      fitVisibleBounds();
+    });
+    $('#mapFitAll').addEventListener('click', fitVisibleBounds);
+    $('#chkRoutes').addEventListener('change', (e) => {
+      state.mapShowRoutes = e.target.checked;
+      syncMapLayers();
+    });
+
+    // Compare controls
     $('#btnClearCompare').addEventListener('click', () => {
       state.compareIds = [];
       renderHotels();
       renderCompareDock();
+      refreshMapPinsStyle();
     });
-
     $('#btnOpenCompare').addEventListener('click', openCompareDialog);
     $('#btnCloseCompare').addEventListener('click', () => $('#compareDialog').close());
     $('#compareDialog').addEventListener('click', (e) => {
       if (e.target === $('#compareDialog')) $('#compareDialog').close();
     });
 
-    // Theme toggle
+    // Theme toggle (also updates Leaflet basemap!)
     const savedTheme = localStorage.getItem('hk-hotels-lab-theme');
     if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
     $('#btnTheme').addEventListener('click', () => {
@@ -2179,13 +2173,16 @@
       const next = cur === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
       localStorage.setItem('hk-hotels-lab-theme', next);
+      if (tileLayer) tileLayer.setUrl(getTileUrl());
     });
 
-    // Initial render
+    // Init
     syncFilterUI();
     renderZones();
     renderHotels();
     renderAudit();
+    renderMapSidebar();
+    renderRoutesGuide();
   </script>
 </body>
 </html>
