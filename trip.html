@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="HK 15–19 дек" />
+  <meta name="theme-color" content="#1f4e3d" />
+  <link rel="manifest" href="./trip-manifest.json" />
+  <title>Гонконг 15–19 дек · Личный iPhone-гид</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f7f4ee;
+      --surface: #ffffff;
+      --surface-alt: #f0ebe2;
+      --border: #e1d9cc;
+      --border-strong: #cbc0ae;
+      --text: #1c1a17;
+      --text-muted: #5b554c;
+      --text-subtle: #7f786d;
+      --accent: #1f4e3d;
+      --accent-soft: #e6f2ec;
+      --accent-border: #a6d1be;
+      --terra: #b8441e;
+      --terra-soft: #fcece6;
+      --terra-border: #ebb5a2;
+      --amber: #a16207;
+      --amber-soft: #fef5e2;
+      --amber-border: #edd095;
+      --indigo: #3f3ab8;
+      --indigo-soft: #eeeffd;
+      --indigo-border: #c5c6f2;
+      --teal: #0e7490;
+      --teal-soft: #e6f5f9;
+      --teal-border: #a5d8e6;
+      --shadow-sm: 0 1px 2px rgba(28, 26, 23, 0.05);
+      --shadow-md: 0 8px 24px rgba(28, 26, 23, 0.09);
+      --radius: 14px;
+      --radius-sm: 9px;
+      --pill: 999px;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #141311;
+      --surface: #1e1c19;
+      --surface-alt: #272420;
+      --border: #332f29;
+      --border-strong: #4a443b;
+      --text: #f3efe8;
+      --text-muted: #bbb3a6;
+      --text-subtle: #8d867b;
+      --accent: #5ec29b;
+      --accent-soft: rgba(94, 194, 155, 0.14);
+      --accent-border: rgba(94, 194, 155, 0.35);
+      --terra: #f0835c;
+      --terra-soft: rgba(240, 131, 92, 0.14);
+      --terra-border: rgba(240, 131, 92, 0.35);
+      --amber: #f2be54;
+      --amber-soft: rgba(242, 190, 84, 0.14);
+      --amber-border: rgba(242, 190, 84, 0.35);
+      --indigo: #9b99f5;
+      --indigo-soft: rgba(155, 153, 245, 0.14);
+      --indigo-border: rgba(155, 153, 245, 0.35);
+      --teal: #5bc2de;
+      --teal-soft: rgba(91, 194, 222, 0.14);
+      --teal-border: rgba(91, 194, 222, 0.35);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.5);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(82px + env(safe-area-inset-bottom));
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrap { max-width: 880px; margin: 0 auto; padding: 0 15px; }
+
+    /* Top App Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top);
+    }
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 0;
+    }
+    .header-title { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .hk-badge {
+      width: 30px; height: 30px; border-radius: 9px;
+      background: var(--accent); color: #fff;
+      font-weight: 800; font-size: 12px; letter-spacing: 0.02em;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .header-title h1 { font-size: 15.5px; font-weight: 700; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .header-title span { display: block; font-size: 11.5px; color: var(--text-muted); }
+    .header-right { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+
+    .offline-pill {
+      font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: var(--pill);
+      background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border);
+      white-space: nowrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      padding: 8px 12px; border-radius: var(--radius-sm);
+      font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;
+      transition: opacity 0.14s, background 0.14s;
+      text-decoration: none;
+    }
+    .btn:active { opacity: 0.75; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { color: #fff; text-decoration: none; opacity: 0.92; }
+    .btn-soft { background: var(--surface-alt); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; }
+    .btn-taxi {
+      background: #c81e1e; border-color: #c81e1e; color: #fff;
+      padding: 6px 10px; font-size: 12px; border-radius: var(--radius-sm);
+    }
+    .btn-taxi:hover { color: #fff; text-decoration: none; opacity: 0.92; }
+
+    /* Cards & Typography */
+    .section { margin-top: 16px; }
+    .section-title {
+      font-size: 17px; font-weight: 800; letter-spacing: -0.015em;
+      margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 15px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 12px;
+    }
+    .card-head {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+      margin-bottom: 8px;
+    }
+    .card h3 { font-size: 15.5px; font-weight: 700; line-height: 1.25; }
+    .muted { font-size: 13px; color: var(--text-muted); }
+    .small { font-size: 12px; color: var(--text-muted); }
+
+    .tag {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: var(--pill);
+      font-size: 11px; font-weight: 700; white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .tag-green { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+    .tag-terra { background: var(--terra-soft); color: var(--terra); border-color: var(--terra-border); }
+    .tag-amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+    .tag-indigo { background: var(--indigo-soft); color: var(--indigo); border-color: var(--indigo-border); }
+    .tag-teal { background: var(--teal-soft); color: var(--teal); border-color: var(--teal-border); }
+    .tag-neutral { background: var(--surface-alt); color: var(--text-muted); border-color: var(--border); }
+
+    /* Flight Strip */
+    .flight-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 620px) { .flight-grid { grid-template-columns: 1fr; } }
+    .flight-box {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 11px; padding: 12px 13px;
+    }
+    .flight-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 12px; font-weight: 700; }
+    .flight-times { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0; }
+    .ft-col strong { font-size: 20px; font-weight: 800; display: block; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .ft-col span { font-size: 11.5px; color: var(--text-muted); }
+    .ft-mid { flex: 1; text-align: center; font-size: 11px; color: var(--text-subtle); border-bottom: 1.5px dashed var(--border-strong); padding-bottom: 3px; }
+
+    /* Vault Inputs */
+    .vault-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+    @media (max-width: 560px) { .vault-grid { grid-template-columns: 1fr; } }
+    .vault-field { display: flex; flex-direction: column; gap: 4px; }
+    .vault-field label { font-size: 11px; font-weight: 600; color: var(--text-subtle); text-transform: uppercase; letter-spacing: 0.04em; }
+    .vault-input-row { display: flex; gap: 5px; }
+    .vault-input-row input {
+      flex: 1; min-width: 0; border: 1px solid var(--border-strong); background: var(--surface-alt);
+      color: var(--text); border-radius: 8px; padding: 8px 10px; font-size: 13.5px; font-family: inherit;
+    }
+
+    /* Timeline Steps */
+    .steps-list { display: flex; flex-direction: column; gap: 9px; margin-top: 8px; }
+    .step-row { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; }
+    .step-num {
+      width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+      background: var(--accent-soft); color: var(--accent); font-size: 11.5px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; margin-top: 1px;
+    }
+
+    /* Checklist */
+    .check-list { display: flex; flex-direction: column; gap: 7px; }
+    .check-item {
+      display: flex; align-items: flex-start; gap: 10px; padding: 9px 11px;
+      background: var(--surface-alt); border-radius: 10px; cursor: pointer; font-size: 13px;
+    }
+    .check-item input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--accent); flex-shrink: 0; }
+    .check-item.done { opacity: 0.58; text-decoration: line-through; }
+
+    /* Pills Bar */
+    .pills-bar {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .pills-bar::-webkit-scrollbar { display: none; }
+    .pill {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text-muted);
+      padding: 6px 12px; border-radius: var(--pill); font-size: 12.5px; font-weight: 600;
+      cursor: pointer; white-space: nowrap; font-family: inherit; flex-shrink: 0;
+    }
+    .pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    /* Interactive Editorial SVG Neighborhood Map */
+    .svg-map-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm);
+      margin-bottom: 12px;
+    }
+    .svg-map-head {
+      padding: 11px 14px; background: var(--surface-alt); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .svg-stage {
+      width: 100%; overflow-x: auto; background: #f3efe6;
+      -webkit-overflow-scrolling: touch;
+    }
+    [data-theme="dark"] .svg-stage { background: #1a1916; }
+    .svg-stage svg { display: block; width: 100%; min-width: 560px; height: auto; user-select: none; }
+    .svg-pin { cursor: pointer; transition: transform 0.14s; transform-box: fill-box; transform-origin: center; }
+    .svg-pin:hover, .svg-pin.active-pin { transform: scale(1.22); }
+    .svg-corridor { transition: opacity 0.2s; }
+    .svg-corridor.dim { opacity: 0.16; }
+    .svg-pin.dim { opacity: 0.25; }
+
+    .pin-preview {
+      padding: 12px 14px; border-top: 1px solid var(--border); background: var(--surface);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+
+    /* Shop Cards Grid */
+    .shops-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 640px) { .shops-grid { grid-template-columns: 1fr; } }
+    .shop-card {
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: var(--radius); padding: 13px 14px; box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; gap: 7px;
+    }
+    .shop-card.visited { opacity: 0.65; }
+    .shop-card.highlighted { border-color: var(--terra); box-shadow: 0 0 0 3px var(--terra-soft); }
+    .shop-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .shop-name { font-size: 14.5px; font-weight: 800; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pin-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 20px; height: 20px; border-radius: 50%; color: #fff; font-size: 11px; font-weight: 800; flex-shrink: 0;
+    }
+    .shop-foot {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding-top: 7px; border-top: 1px solid var(--border); margin-top: auto;
+    }
+
+    /* Nature Cards */
+    .nature-hero {
+      border-radius: 10px; padding: 11px 13px; margin: 8px 0;
+      background: var(--surface-alt); font-size: 12.5px; display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+    }
+    @media (max-width: 500px) { .nature-hero { grid-template-columns: 1fr 1fr; } }
+    .nature-hero span { display: block; font-size: 10.5px; color: var(--text-subtle); }
+    .nature-hero strong { font-size: 12.5px; color: var(--text); }
+
+    .callout {
+      padding: 10px 12px; border-radius: 9px; font-size: 12.5px; margin-top: 8px;
+      background: var(--amber-soft); border: 1px solid var(--amber-border); color: var(--text);
+    }
+    .callout strong { color: var(--amber); }
+
+    /* Day Cards */
+    .day-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-left: 4px solid var(--accent); border-radius: var(--radius);
+      padding: 13px 14px; margin-bottom: 11px; box-shadow: var(--shadow-sm);
+    }
+    .day-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+    .day-head h3 { font-size: 15px; font-weight: 800; }
+
+    /* Bottom iPhone Tab Bar */
+    .bottom-nav {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 60;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      box-shadow: 0 -4px 18px rgba(0,0,0,0.06);
+    }
+    .bnav-btn {
+      border: none; background: transparent; color: var(--text-muted);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      padding: 5px 4px; border-radius: 10px; cursor: pointer; font-family: inherit;
+      font-size: 11px; font-weight: 600;
+    }
+    .bnav-btn .ico { font-size: 19px; line-height: 1.1; }
+    .bnav-btn[aria-selected="true"] {
+      color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 700;
+    }
+
+    /* Fullscreen Taxi Card Dialog */
+    dialog.taxi-dlg {
+      width: min(520px, calc(100vw - 24px));
+      margin: auto; border: none; border-radius: 18px;
+      background: #111111; color: #ffffff; padding: 24px 20px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.65); text-align: center;
+    }
+    dialog.taxi-dlg::backdrop { background: rgba(0,0,0,0.75); backdrop-filter: blur(5px); }
+    .taxi-zh { font-size: 30px; font-weight: 800; line-height: 1.25; margin: 14px 0 8px; letter-spacing: 0.02em; }
+    .taxi-en { font-size: 15px; color: #d4d0c8; margin-bottom: 10px; }
+    .taxi-note { font-size: 12.5px; color: #facc15; background: rgba(250, 204, 21, 0.14); padding: 8px 10px; border-radius: 8px; margin-bottom: 16px; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: calc(88px + env(safe-area-inset-bottom));
+      transform: translateX(-50%); background: var(--text); color: var(--bg);
+      padding: 8px 14px; border-radius: var(--pill); font-size: 12.5px; font-weight: 600;
+      z-index: 80; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+    }
+    .toast.show { opacity: 1; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="wrap header-row">
+      <div class="header-title">
+        <div class="hk-badge">HK</div>
+        <div>
+          <h1>Гонконг · 15–19 декабря</h1>
+          <span>Hotel Madera Hollywood · Emirates A380</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <span class="offline-pill" id="offlineBadge">Офлайн готов</span>
+        <button class="btn btn-sm" id="btnTheme" type="button" aria-label="Сменить тему">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- ==================== TAB 1: BASE & LOGISTICS ==================== -->
+    <section id="tabBase" role="tabpanel">
+      <div class="section">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>✈️ Перелёт · Emirates A380</h3>
+              <div class="small">Бангкок Suvarnabhumi (BKK) ↔ Гонконг Terminal 1 (HKG) · разница +1 час</div>
+            </div>
+            <span class="tag tag-green">Подтверждено</span>
+          </div>
+
+          <div class="flight-grid">
+            <div class="flight-box">
+              <div class="flight-top">
+                <span>Туда · Вт, 15 дек 2026</span>
+                <span class="tag tag-terra">EK384</span>
+              </div>
+              <div class="flight-times">
+                <div class="ft-col"><strong>13:45</strong><span>BKK (UTC+7)</span></div>
+                <div class="ft-mid">~2ч 55м</div>
+                <div class="ft-col" style="text-align:right;"><strong>17:40</strong><span>HKG (UTC+8)</span></div>
+              </div>
+              <div class="small">В отеле ориентировочно в 19:00–19:30. Регистрация в BKK закрывается за 60 мин.</div>
+            </div>
+
+            <div class="flight-box">
+              <div class="flight-top">
+                <span>Обратно · Сб, 19 дек 2026</span>
+                <span class="tag tag-indigo">EK385</span>
+              </div>
+              <div class="flight-times">
+                <div class="ft-col"><strong>21:00</strong><span>HKG (UTC+8)</span></div>
+                <div class="ft-mid">~2ч 25м</div>
+                <div class="ft-col" style="text-align:right;"><strong>23:15</strong><span>BKK (UTC+7)</span></div>
+              </div>
+              <div class="small">Поздний вылет = полноценный 5-й день! Выезд из отеля в аэропорт в 17:30–17:45.</div>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+            <button type="button" class="btn btn-primary btn-sm" id="btnDownloadICS">📅 Добавить рейсы и отель в Календарь iPhone</button>
+            <a class="btn btn-sm" href="https://www.emirates.com/manage-booking/" target="_blank" rel="noopener">Emirates · Управление бронью ↗</a>
+          </div>
+        </div>
+
+        <!-- PRIVATE LOCAL-ONLY VAULT -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>🔒 Мои номера броней (только на этом iPhone)</h3>
+              <div class="small">Хранятся исключительно в памяти браузера на вашем телефоне — в сеть не отправляются.</div>
+            </div>
+          </div>
+          <div class="vault-grid">
+            <div class="vault-field">
+              <label for="vPnr">Код брони Emirates (PNR)</label>
+              <div class="vault-input-row">
+                <input id="vPnr" type="text" placeholder="Введите PNR..." autocomplete="off" />
+                <button type="button" class="btn btn-sm" data-copy="vPnr">Коп.</button>
+              </div>
+            </div>
+            <div class="vault-field">
+              <label for="vHotelRef">Номер брони Hotel Madera</label>
+              <div class="vault-input-row">
+                <input id="vHotelRef" type="text" placeholder="Введите номер..." autocomplete="off" />
+                <button type="button" class="btn btn-sm" data-copy="vHotelRef">Коп.</button>
+              </div>
+            </div>
+            <div class="vault-field">
+              <label for="vTkt1">Эл. билет №1</label>
+              <div class="vault-input-row">
+                <input id="vTkt1" type="text" placeholder="176-..." autocomplete="off" />
+                <button type="button" class="btn btn-sm" data-copy="vTkt1">Коп.</button>
+              </div>
+            </div>
+            <div class="vault-field">
+              <label for="vTkt2">Эл. билет №2</label>
+              <div class="vault-input-row">
+                <input id="vTkt2" type="text" placeholder="176-..." autocomplete="off" />
+                <button type="button" class="btn btn-sm" data-copy="vTkt2">Коп.</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- HOTEL CARD -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>🏨 Hotel Madera Hollywood</h3>
+              <div class="small">53-55 Hollywood Road, Central · 4 ночи (15 дек 15:00 → 19 дек 12:00)</div>
+            </div>
+            <span class="tag tag-green">Сьюты 54+ м²</span>
+          </div>
+          <p class="muted">
+            Ваша идеальная база: прямо напротив архива <strong>HULA</strong>, в 1 мин от эскалатора Mid-Levels, в 2 мин от двора <strong>Tai Kwun</strong> и <strong>Vission Bakery</strong>, в 3–4 мин от <strong>PMQ / Gough St</strong> и в 6–8 мин от <strong>PoHo</strong> и <strong>Ботанического сада</strong>.
+          </p>
+          <div style="display:flex; gap:7px; flex-wrap:wrap; margin-top:11px;">
+            <button type="button" class="btn-taxi" data-taxi="hotel">🚕 Показать адрес таксисту (иероглифы)</button>
+            <a class="btn btn-sm" href="tel:+85239132888">📞 +852 3913 2888</a>
+            <a class="btn btn-sm" href="https://www.google.com/maps/search/?api=1&query=Hotel+Madera+Hollywood+53+Hollywood+Road+Central+Hong+Kong" target="_blank" rel="noopener">📍 Google Maps ↗</a>
+          </div>
+        </div>
+
+        <!-- AIRPORT <-> HOTEL -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>🚆 Аэропорт HKG ↔ Hotel Madera Hollywood</h3>
+              <div class="small">Оптимальная связка без пробок и лишней ходьбы в горку с чемоданами</div>
+            </div>
+          </div>
+          <div class="steps-list">
+            <div class="step-row">
+              <span class="step-num">1</span>
+              <div><strong>Прилёт 15 дек (~17:40):</strong> паспортный контроль + багаж (~30 мин) → выход в зал прибытия → по указателям <strong>Airport Express</strong> (поезд каждые 10 мин, <strong>24 мин до Hong Kong Station</strong>, ~HK$115 / чел., оплата Octopus в Apple Wallet или картой).</div>
+            </div>
+            <div class="step-row">
+              <span class="step-num">2</span>
+              <div><strong>От Hong Kong Station до отеля:</strong> спуститесь на стоянку красных такси и покажите иероглифы отеля — <strong>5 минут, ~HK$35–45</strong> (пешком 12 мин, но с чемоданами идти в горку на Hollywood Rd неудобно). <em>Альтернатива: прямое красное такси прямо из аэропорта (~40 мин, ~HK$360–400).</em></div>
+            </div>
+            <div class="step-row">
+              <span class="step-num">3</span>
+              <div><strong>Вылет 19 дек (EK385 в 21:00):</strong> в 12:00 выселяетесь и <strong>бесплатно оставляете чемоданы на ресепшене отеля</strong> <em>(важно: Emirates не участвует в In-Town Check-in на Hong Kong Station в 2026)</em>. Гуляете налегке, в <strong>17:30</strong> забираете багаж → такси 5 мин до Hong Kong Station → Airport Express 24 мин → в 18:15 вы в терминале.</div>
+            </div>
+          </div>
+          <div style="margin-top:10px;">
+            <button type="button" class="btn-taxi" data-taxi="hkstation">🚕 Таксисту: станция Hong Kong (Airport Express)</button>
+          </div>
+        </div>
+
+        <!-- ESSENTIALS CHECKLIST -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>✓ Что реально нужно подготовить (чек-лист)</h3>
+              <div class="small">Отметки сохраняются на вашем iPhone</div>
+            </div>
+          </div>
+          <div class="check-list" id="prepChecklist"></div>
+          <div class="callout">
+            <strong>Как сохранить этот гид офлайн на iPhone:</strong> откройте ссылку в <strong>Safari</strong> → нажмите кнопку <strong>«Поделиться»</strong> (квадрат со стрелкой вверх) → <strong>«На экран «Домой»»</strong>. Иконка «HK 15–19 дек» появится на рабочем столе и откроется даже в самолёте или в горах без связи.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: AROUND HOTEL MAP + SHOPS ==================== -->
+    <section id="tabAround" role="tabpanel" class="hidden">
+      <div class="section">
+        <div class="section-title">
+          <span>Вокруг Hotel Madera Hollywood</span>
+          <span class="tag tag-green">100% офлайн-схема</span>
+        </div>
+
+        <!-- Corridor Filter Pills -->
+        <div class="pills-bar" id="corridorPills">
+          <button type="button" class="pill active" data-corridor="all">Все дорожки вокруг отеля</button>
+          <button type="button" class="pill" data-corridor="poho">🟠 Винтаж и PoHo (на запад)</button>
+          <button type="button" class="pill" data-corridor="parks">🟢 Эскалатор, Tai Kwun и парки</button>
+          <button type="button" class="pill" data-corridor="food">☕ Кофейни, пекарни и ужины</button>
+        </div>
+
+        <!-- EMBEDDED EDITORIAL VECTOR NEIGHBORHOOD MAP -->
+        <div class="svg-map-card">
+          <div class="svg-map-head">
+            <span style="font-size:12.5px; font-weight:700;">Схема улочек вокруг 53-55 Hollywood Rd · нажмите на любую цифру</span>
+            <span class="small">↑ вниз к заливу (Север) · ↓ в горку к паркам (Юг)</span>
+          </div>
+
+          <div class="svg-stage">
+            <svg viewBox="0 0 680 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Схема улиц, эскалатора и магазинов вокруг Hotel Madera Hollywood">
+              <!-- Soft Urban Blocks & Parks -->
+              <rect x="0" y="0" width="680" height="430" fill="#f3efe6" />
+              <!-- Botanical Gardens Green Area (South-East) -->
+              <path d="M 465 340 L 665 335 L 665 422 L 455 422 Z" rx="14" fill="#d3e8d8" stroke="#8ec29c" stroke-width="1.5" />
+              <text x="565" y="396" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f4e3d">Ботанический сад</text>
+              <text x="565" y="410" text-anchor="middle" font-size="9.5" fill="#2d6a4f">→ далее HK Park и Starstreet</text>
+
+              <!-- Blake Garden (West PoHo) -->
+              <rect x="34" y="242" width="112" height="58" rx="10" fill="#d9eadc" stroke="#9ac8a4" stroke-width="1.2" />
+              <text x="90" y="288" text-anchor="middle" font-size="10" font-weight="700" fill="#25573c">Blake Garden</text>
+
+              <!-- Tai Kwun Heritage Courtyard -->
+              <rect x="528" y="176" width="102" height="62" rx="9" fill="#efe3d4" stroke="#c9ae8c" stroke-width="1.4" />
+              <text x="579" y="228" text-anchor="middle" font-size="10" font-weight="700" fill="#704a24">Tai Kwun (двор)</text>
+
+              <!-- PMQ Courtyard -->
+              <rect x="315" y="222" width="76" height="54" rx="8" fill="#efe7da" stroke="#cbb89d" stroke-width="1.2" />
+              <text x="353" y="268" text-anchor="middle" font-size="10" font-weight="700" fill="#6b563c">PMQ (арт-двор)</text>
+
+              <!-- STREET GRID (Authentic Geometry around 53-55 Hollywood Rd) -->
+              <g stroke="#ffffff" stroke-linecap="round" fill="none">
+                <!-- Queen's Road Central (North) -->
+                <path d="M 20 56 Q 340 48 660 66" stroke-width="11" />
+                <!-- Wellington St & Gough St -->
+                <path d="M 285 112 L 645 124" stroke-width="7" />
+                <path d="M 285 124 L 410 124" stroke-width="6" />
+                <!-- Hollywood Road (Main Spine!) -->
+                <path d="M 35 190 Q 250 182 445 195 Q 540 202 660 194" stroke-width="12" />
+                <!-- Staunton St & Bridges St -->
+                <path d="M 210 250 L 580 258" stroke-width="7" />
+                <!-- Tai Ping Shan St (PoHo heart) -->
+                <path d="M 45 258 Q 145 256 225 236" stroke-width="8" />
+                <!-- Caine Rd / Upper Albert Rd -->
+                <path d="M 40 342 Q 340 348 660 332" stroke-width="9" />
+                <!-- Cross streets: Tung St, Ladder St, Aberdeen St, Peel St, Cochrane/Escalator -->
+                <path d="M 158 64 L 152 256" stroke-width="6" />
+                <path d="M 235 60 L 228 242" stroke-width="5.5" />
+                <path d="M 352 60 L 352 344" stroke-width="7" />
+                <path d="M 424 62 L 424 345" stroke-width="6.5" />
+                <path d="M 490 60 L 490 345" stroke-width="8" />
+              </g>
+
+              <!-- Street Labels -->
+              <g font-size="9.5" fill="#7c7366" font-weight="600">
+                <text x="175" y="45">Queen's Road Central (к метро Central / Hong Kong Station · 10–12 мин)</text>
+                <text x="530" y="114">Wellington St</text>
+                <text x="330" y="116">Gough St</text>
+                <text x="278" y="180" fill="#474139" font-size="10.5" font-weight="800">HOLLYWOOD ROAD</text>
+                <text x="520" y="249">Staunton St</text>
+                <text x="64" y="232" fill="#8b3b1c" font-weight="700">Tai Ping Shan St (PoHo)</text>
+                <text x="108" y="142">Tung St</text>
+                <text x="305" y="302">Aberdeen St</text>
+                <text x="405" y="314">Peel St</text>
+                <text x="165" y="362">Caine Rd / Верхний уровень (Mid-Levels)</text>
+              </g>
+
+              <!-- MID-LEVELS ESCALATOR TRACK (Gold Highlight) -->
+              <g class="svg-corridor" data-path="parks">
+                <line x1="490" y1="68" x2="490" y2="340" stroke="#d97706" stroke-width="5" stroke-dasharray="8 4" />
+                <rect x="448" y="74" width="84" height="18" rx="5" fill="#d97706" />
+                <text x="490" y="86" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">ЭСКАЛАТОР ↑</text>
+              </g>
+
+              <!-- CORRIDOR A: POHO & VINTAGE (Terracotta) -->
+              <path class="svg-corridor" data-path="poho"
+                d="M 445 195 L 425 182 L 352 184 L 352 124 L 352 240 L 228 186 L 158 156 L 185 236 L 112 260"
+                fill="none" stroke="#c2410c" stroke-width="4" stroke-dasharray="7 5" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" />
+
+              <!-- CORRIDOR B: ESCALATOR, TAI KWUN & PARKS (Botanical Green) -->
+              <path class="svg-corridor" data-path="parks"
+                d="M 445 195 L 490 198 L 560 202 L 512 258 L 490 335 L 555 362"
+                fill="none" stroke="#15803d" stroke-width="4" stroke-dasharray="7 5" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" />
+
+              <!-- CORRIDOR C: CAFES & EVENINGS (Teal) -->
+              <path class="svg-corridor" data-path="food"
+                d="M 445 195 L 424 252 L 510 260 M 352 124 L 228 186 L 185 236 L 112 260"
+                fill="none" stroke="#0e7490" stroke-width="3" stroke-dasharray="4 5" stroke-linecap="round" opacity="0.72" />
+
+              <!-- HOTEL STAR PIN (CENTER ANCHOR) -->
+              <g class="svg-pin" data-pin="hotel" transform="translate(445, 195)">
+                <circle r="15" fill="#1f4e3d" stroke="#ffffff" stroke-width="3" />
+                <text y="4.5" text-anchor="middle" font-size="13" fill="#fde047" font-weight="800">★</text>
+                <rect x="-52" y="-34" width="104" height="17" rx="5" fill="#1f4e3d" />
+                <text y="-22" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">ВАШ ОТЕЛЬ · MADERA</text>
+              </g>
+
+              <!-- CLICKABLE SHOP & LANDMARK PINS -->
+              <g id="svgPinsLayer"></g>
+            </svg>
+          </div>
+
+          <div class="pin-preview" id="pinPreview">
+            <div style="font-size:13px; color:var(--text-muted);">👆 Нажмите на любую цифру на схеме выше — сразу откроется описание точки, сколько минут идти от отеля и кнопка карты.</div>
+          </div>
+        </div>
+
+        <!-- 2 EXCURSIONS OUTSIDE WALKING RADIUS -->
+        <div class="section-title" style="margin-top:18px;">
+          <span>2 точечные вылазки (такси / метро)</span>
+        </div>
+
+        <!-- Excursion 1: Causeway Bay Japanese Archives Mini-Atlas -->
+        <div class="svg-map-card">
+          <div class="svg-map-head">
+            <span style="font-size:13px; font-weight:800;">🇯🇵 Вылазка 1 · Японские архивы (Causeway Bay & Starstreet)</span>
+            <span class="tag tag-indigo">12 мин такси / трамвай</span>
+          </div>
+          <div class="svg-stage">
+            <svg viewBox="0 0 680 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Схема японских архивных магазинов в Causeway Bay и Tai Hang">
+              <rect width="680" height="180" fill="#f3efe6" />
+              <!-- Victoria Park -->
+              <rect x="435" y="18" width="128" height="106" rx="12" fill="#d3e8d8" stroke="#8ec29c" stroke-width="1.4" />
+              <text x="499" y="75" text-anchor="middle" font-size="11" font-weight="700" fill="#1f4e3d">Victoria Park</text>
+              <!-- Tai Hang -->
+              <rect x="576" y="76" width="90" height="86" rx="10" fill="#f1e8f9" stroke="#c8a8eb" stroke-width="1.2" />
+              <text x="621" y="122" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6b21a8">Tai Hang</text>
+              <text x="621" y="136" text-anchor="middle" font-size="9" fill="#7e22ce">кофе и тишина</text>
+              <!-- Streets -->
+              <g stroke="#ffffff" stroke-width="7" fill="none" stroke-linecap="round">
+                <path d="M 20 82 L 430 82" />
+                <path d="M 190 36 L 420 36" />
+                <path d="M 220 132 L 420 132" />
+                <path d="M 270 25 L 270 155" />
+                <path d="M 355 25 L 355 155" />
+              </g>
+              <g font-size="9.5" fill="#7c7366" font-weight="600">
+                <text x="30" y="72">← от Starstreet (kapok)</text>
+                <text x="200" y="26">Paterson St &amp; Cleveland St (Fashion Walk)</text>
+                <text x="205" y="152">Pak Sha Rd &amp; Haven St</text>
+              </g>
+              <!-- Route line -->
+              <path d="M 88 82 L 265 44 L 355 44 L 285 128 L 368 128 L 495 88 L 615 112"
+                fill="none" stroke="#3f3ab8" stroke-width="3.5" stroke-dasharray="6 5" />
+              <!-- Pins -->
+              <g id="svgCwbPinsLayer"></g>
+            </svg>
+          </div>
+          <div style="padding:10px 14px; font-size:12.5px; color:var(--text-muted); display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span><strong>Связка:</strong> старт в <strong>kapok (Starstreet)</strong> → 5 мин на трамвае до <strong>Paterson St (INK + DELstore + okura)</strong> → <strong>Hide &amp; Seek</strong> → <strong>Luddite</strong> → отдых в парке и тихом <strong>Tai Hang</strong>.</span>
+            <button type="button" class="btn-taxi" data-taxi="cwb">🚕 Таксисту: Paterson St</button>
+          </div>
+        </div>
+
+        <!-- Excursion 2: Anime / Figures -->
+        <div class="card" style="border-left:4px solid var(--indigo);">
+          <div class="card-head">
+            <div>
+              <h3>🎌 Вылазка 2 · Аниме, фигурки и японский мерч (Коулун)</h3>
+              <div class="small">15 мин на красной ветке MTR от Central до Yau Ma Tei / Mong Kok · на 2–3 часа</div>
+            </div>
+            <span class="tag tag-indigo">После 14:00!</span>
+          </div>
+          <p class="muted">
+            Это не «уютные улочки для прогулок», а два легендарных многоэтажных здания для настоящих коллекционеров в 5 минутах ходьбы друг от друга по Nathan Rd. <strong>Важно:</strong> многие лавки открываются только в 14:00–15:00 и работают до 21:00–22:00.
+          </p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+            <button type="button" class="btn-taxi" data-taxi="anime">🚕 Таксисту: In's Point</button>
+            <a class="btn btn-sm" href="https://www.google.com/maps/search/?api=1&query=In%27s+Point+530+Nathan+Road+Yau+Ma+Tei+Hong+Kong" target="_blank" rel="noopener">In's Point ↗</a>
+            <a class="btn btn-sm" href="https://www.google.com/maps/search/?api=1&query=Sino+Centre+582+Nathan+Road+Mong+Kok+Hong+Kong" target="_blank" rel="noopener">Sino Centre ↗</a>
+          </div>
+        </div>
+
+        <!-- FULL CURATED SHOP LIST -->
+        <div class="section-title" style="margin-top:18px;">
+          <span>Все отобранные места (20 точек)</span>
+        </div>
+        <div class="pills-bar" id="shopCatPills">
+          <button type="button" class="pill active" data-cat="all">Все (20)</button>
+          <button type="button" class="pill" data-cat="fashion">Японская мода и архивы</button>
+          <button type="button" class="pill" data-cat="vintage">Винтаж, сумки, украшения</button>
+          <button type="button" class="pill" data-cat="anime">Аниме и фигурки</button>
+          <button type="button" class="pill" data-cat="food">Кофейни, пекарни, ужины</button>
+        </div>
+
+        <div class="shops-grid" id="shopsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: VOLCANIC & WILD NATURE ==================== -->
+    <section id="tabNature" role="tabpanel" class="hidden">
+      <div class="section">
+        <div class="section-title">
+          <span>Природа «под Чеджу и Исландию» + парки</span>
+        </div>
+        <p class="muted" style="margin-bottom:12px;">
+          Декабрь (+16…+21°C, сухой прозрачный воздух) — идеальный сезон для выездов. Показаны оба вулканических варианта + две лёгкие прогулки рядом с отелем: выбирайте на месте по погоде и настроению.
+        </p>
+
+        <!-- NATURE 1: EAST DAM -->
+        <article class="card" style="border-left:4px solid var(--teal);">
+          <div class="card-head">
+            <div>
+              <h3>🌋 High Island Reservoir East Dam &amp; Po Pin Chau</h3>
+              <div class="small">ЮНЕСКО Геопарк (Сай Кунг) · главный аналог Чеджу и Исландии</div>
+            </div>
+            <span class="tag tag-teal">Вау №1 · Полдня</span>
+          </div>
+          <p class="muted">
+            Гигантские <strong>шестигранные вулканические базальтовые колонны</strong> возрастом 140 млн лет, бирюзовая вода, отвесная морская скала <strong>Po Pin Chau</strong> и морская пещера. От дамбы до главной смотровой — около 2 км (1.5–2 ч неспешной прогулки с фото).
+          </p>
+          <div class="nature-hero">
+            <div><span>Такси от отеля</span><strong>55–65 мин · ~HK$360–420</strong></div>
+            <div><span>Пешая часть</span><strong>1.5–2 ч (2 км петля)</strong></div>
+            <div><span>Лучшее время</span><strong>Утро 09:00 или закат</strong></div>
+          </div>
+          <div class="callout">
+            <strong>Важные правила на будни (16–18 дек):</strong> маршрутка 9A ходит <strong>только по выходным</strong>! В будни езжайте на такси (красном прямо от отеля либо метро до Hang Hau / такси до Sai Kung → зелёное такси ~HK$150). В горах <strong>слабая связь и нет магазинов</strong> — возьмите воду, ветровку и заранее договоритесь с водителем о времени обратного забора (или в субботу 19 дек утром работает 9A).
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+            <button type="button" class="btn-taxi" data-taxi="eastdam">🚕 Таксисту: East Dam (萬宜水庫東壩)</button>
+            <a class="btn btn-sm" href="https://www.google.com/maps/search/?api=1&query=High+Island+Reservoir+East+Dam+Hong+Kong" target="_blank" rel="noopener">📍 Google Maps ↗</a>
+          </div>
+        </article>
+
+        <!-- NATURE 2: CAPE D'AGUILAR -->
+        <article class="card" style="border-left:4px solid var(--terra);">
+          <div class="card-head">
+            <div>
+              <h3>🌊 Cape D'Aguilar (Мыс д’Агилар)</h3>
+              <div class="small">Юг острова Гонконг · дикие чёрные утёсы, морские пещеры и маяк 1875 г.</div>
+            </div>
+            <span class="tag tag-terra">Близко · 35 мин</span>
+          </div>
+          <p class="muted">
+            Чёрные базальтовые скалы, арка <strong>Crab Cave</strong>, акустическая пещера <strong>Thunder Cave</strong> с рёвом океана и самый старый маяк Гонконга (1875). Можно совместить с обедом в цветной пляжной деревеньке <strong>Shek O</strong> (10 мин на такси рядом).
+          </p>
+          <div class="nature-hero">
+            <div><span>Красное такси</span><strong>30–35 мин · ~HK$220–260</strong></div>
+            <div><span>Пешая часть</span><strong>15 мин ровно от шлагбаума!</strong></div>
+            <div><span>Лучшее время</span><strong>Утро 09:30 или 15:00 к закату</strong></div>
+          </div>
+          <div class="callout">
+            <strong>🔥 Главный лайфхак (экономит 1.5 часа пешком!):</strong> на дорогу Cape D'Aguilar Road <strong>нельзя заезжать Uber и частным машинам</strong> — вас высадят за 3.5 км до мыса. А <strong>обычное красное городское такси имеет законный пропуск</strong> прямо до шлагбаума радиостанции (<code>鶴咀電台閘口</code>) — оттуда до пещер и маяка всего 15 минут по ровной дороге! Попросите консьержа отеля вызвать красное такси и сразу запишите контакт водителя на обратную дорогу.
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+            <button type="button" class="btn-taxi" data-taxi="capedaguilar">🚕 Таксисту: Cape D'Aguilar Gate</button>
+            <a class="btn btn-sm" href="https://www.google.com/maps/search/?api=1&query=Cape+D%27Aguilar+Lighthouse+Hong+Kong" target="_blank" rel="noopener">📍 Google Maps ↗</a>
+          </div>
+        </article>
+
+        <!-- NATURE 3: PEAK LUGARD ROAD -->
+        <article class="card" style="border-left:4px solid var(--accent);">
+          <div class="card-head">
+            <div>
+              <h3>⛰ Victoria Peak · Тропа Lugard Road (без очереди на трамвай)</h3>
+              <div class="small">15 мин на такси наверх от отеля · идеально ровная лесная петля над заливом</div>
+            </div>
+            <span class="tag tag-green">1.5–2 часа · Закат</span>
+          </div>
+          <p class="muted">
+            Вместо 1-часовой очереди на Peak Tram берёте красное такси прямо от Hotel Madera Hollywood наверх (~HK$90–110) и идёте по плоской тенистой тропе <strong>Lugard Road</strong> (3.5 км, 45–60 мин): субтропические деревья + самый красивый панорамный вид на небоскрёбы и закат без толп.
+          </p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+            <button type="button" class="btn-taxi" data-taxi="peak">🚕 Таксисту: The Peak Galleria</button>
+            <a class="btn btn-sm" href="https://www.google.com/maps/search/?api=1&query=Lugard+Road+Lookout+Hong+Kong" target="_blank" rel="noopener">📍 Lugard Road ↗</a>
+          </div>
+        </article>
+
+        <!-- NATURE 4: WALK FROM HOTEL -->
+        <article class="card" style="border-left:4px solid var(--amber);">
+          <div class="card-head">
+            <div>
+              <h3>🌿 Ботанический сад → Hong Kong Park → Bowen Road Trail</h3>
+              <div class="small">Пешком прямо от двери отеля · 0 поездок · до 15 000 шагов в зелени</div>
+            </div>
+            <span class="tag tag-amber">Прямо от отеля</span>
+          </div>
+          <p class="muted">
+            Поднимаетесь 6–7 мин вверх от отеля в старинный <strong>Zoological &amp; Botanical Gardens</strong> → переходите в <strong>Hong Kong Park</strong> (водопад, оранжерея, музей чая Flagstaff House) → выходите на плоскую зелёную тропу <strong>Bowen Road Fitness Trail</strong> над Wan Chai, где бегают местные. Обратно удобно спуститься в уютный <strong>Starstreet Precinct</strong> на кофе.
+          </p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+            <a class="btn btn-sm" href="https://www.google.com/maps/search/?api=1&query=Hong+Kong+Zoological+and+Botanical+Gardens" target="_blank" rel="noopener">Ботанический сад ↗</a>
+            <a class="btn btn-sm" href="https://www.google.com/maps/search/?api=1&query=Bowen+Road+Fitness+Trail+Hong+Kong" target="_blank" rel="noopener">Bowen Rd Trail ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: FLEXIBLE 5-DAY RHYTHM ==================== -->
+    <section id="tabDays" role="tabpanel" class="hidden">
+      <div class="section">
+        <div class="section-title">
+          <span>Гибкий ритм на 5 дней (15–19 дек)</span>
+        </div>
+        <p class="muted" style="margin-bottom:12px;">
+          Не жёсткий график по часам, а 5 готовых «кирпичиков», которые легко менять местами под погоду и настроение. Отмечайте галочками то, что уже успели.
+        </p>
+        <div id="daysList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOTTOM IPHONE TAB BAR -->
+  <nav class="bottom-nav" role="tablist" aria-label="Навигация гида">
+    <button type="button" class="bnav-btn" role="tab" data-tab="tabBase" aria-selected="true">
+      <span class="ico">✈️</span><span>База</span>
+    </button>
+    <button type="button" class="bnav-btn" role="tab" data-tab="tabAround" aria-selected="false">
+      <span class="ico">🗺</span><span>Вокруг отеля</span>
+    </button>
+    <button type="button" class="bnav-btn" role="tab" data-tab="tabNature" aria-selected="false">
+      <span class="ico">🌋</span><span>Природа</span>
+    </button>
+    <button type="button" class="bnav-btn" role="tab" data-tab="tabDays" aria-selected="false">
+      <span class="ico">📅</span><span>5 дней</span>
+    </button>
+  </nav>
+
+  <!-- FULLSCREEN TAXI CARD DIALOG -->
+  <dialog class="taxi-dlg" id="taxiDialog">
+    <div style="font-size:12px; text-transform:uppercase; letter-spacing:0.08em; color:#a3a3a3;">Показать водителю такси · Show Taxi Driver</div>
+    <div class="taxi-zh" id="taxiZh"></div>
+    <div class="taxi-en" id="taxiEn"></div>
+    <div class="taxi-note" id="taxiNote"></div>
+    <button type="button" class="btn btn-primary" id="btnCloseTaxi" style="width:100%;">Закрыть карточку</button>
+  </dialog>
+
+  <div class="toast" id="toast">Скопировано</div>
+
+  <script>
+    const TAXI_CARDS = {
+      hotel: {
+        zh: '中環荷李活道 53-55 號\n木的地酒店',
+        en: 'Hotel Madera Hollywood · 53-55 Hollywood Road, Central',
+        note: 'Ориентир: рядом с Peel St / эскалатором Mid-Levels (5 мин от Hong Kong Station)'
+      },
+      hkstation: {
+        zh: '中環香港站\n機場快綫落客區',
+        en: 'Hong Kong Station — Airport Express Drop-off',
+        note: '5 мин от отеля (~HK$35–45). Далее поезд Airport Express 24 мин прямо в терминал.'
+      },
+      eastdam: {
+        zh: '西貢萬宜水庫東壩',
+        en: 'High Island Reservoir East Dam, Sai Kung',
+        note: 'В горах слабая связь — сразу спросите водителя, заберёт ли обратно через 2 часа (WhatsApp / номер).'
+      },
+      capedaguilar: {
+        zh: '鶴咀道\n鶴咀電台閘口（禁區）',
+        en: "Cape D'Aguilar Road — Radio Transmitter Gate",
+        note: 'ВАЖНО: просите довезти именно до шлагбаума радиостанции (красному такси туда можно!). Оттуда 15 мин ровно пешком.'
+      },
+      peak: {
+        zh: '山頂廣場落客區',
+        en: 'The Peak Galleria Drop-off (for Lugard Road walk)',
+        note: '15 мин наверх от отеля (~HK$90–110), вход на плоскую тропу Lugard Road сразу у башни.'
+      },
+      cwb: {
+        zh: '銅鑼灣百德新街\nFashion Walk',
+        en: 'Paterson Street / Fashion Walk, Causeway Bay',
+        note: 'Прямо к кластеру японских архивов INK, DELstore и okura (~12 мин от отеля).'
+      },
+      anime: {
+        zh: '油麻地彌敦道 530 號\n現時點 (In\'s Point)',
+        en: "In's Point · 530-538 Nathan Road, Yau Ma Tei",
+        note: 'Либо 15 мин на красной ветке MTR от Central до Yau Ma Tei (Exit A2).'
+      }
+    };
+
+    const PREP_ITEMS = [
+      { id: 'octopus', text: '<strong>Octopus в Apple Wallet:</strong> скачать приложение <em>Octopus for Tourists</em> ещё в Бангкоке, выпустить виртуальную карту и пополнить через Apple Pay (~HK$250–300 на чел.). Работает на Airport Express, метро, трамваях, паромах и в 7-Eleven.' },
+      { id: 'adapter', text: '<strong>Переходник Type G:</strong> в Гонконге британские розетки с тремя прямоугольными штырями.' },
+      { id: 'cash', text: '<strong>Наличные HKD:</strong> ~HK$1 000–1 500 на двоих (для красных такси, маленьких винтажных лавок вроде Select 18 и локальных пекарен).' },
+      { id: 'esim', text: '<strong>Интернет (eSIM / роуминг)</strong> + сохранить этот гид в Safari → «На экран Домой».' },
+      { id: 'clothes', text: '<strong>Одежда на +16…+21°C:</strong> удобная обувь на 15–20k шагов + ветровка/кардиган на сильный ветер на East Dam и Cape D\'Aguilar.' },
+      { id: 'apps', text: '<strong>Приложения на iPhone:</strong> Google Maps (или Citymapper), Uber / HKTaxi, Emirates App (онлайн-регистрация за 48 часов до вылета!).' }
+    ];
+
+    // Curated shops: first 12 appear directly on the main Hollywood Rd / PoHo SVG map;
+    // next 6 appear on the Causeway Bay / Starstreet SVG mini-map; last 2 are Kowloon Anime excursion.
+    const SHOPS = [
+      // MAIN MAP AROUND HOTEL MADERA HOLLYWOOD (x, y on 680x430 SVG)
+      {
+        id: 'hula', num: 1, map: 'main', x: 425, y: 174, color: '#c2410c', corridor: 'poho', cat: 'vintage',
+        name: 'HULA (Soho Boutique)', walk: '1 мин · прямо напротив!',
+        address: 'G/F, 56-58 Hollywood Road, Central', hours: '11:00–20:00',
+        why: 'Архивный люкс от фэшн-редакторов и стилистов Гонконга (Céline Фиби Файло, Maison Margiela, Issey Miyake, сумки и редкие платья — никакой «барахолки»).'
+      },
+      {
+        id: 'taikwun', num: 2, map: 'main', x: 562, y: 198, color: '#15803d', corridor: 'parks', cat: 'food',
+        name: 'Tai Kwun (арт-двор и галереи)', walk: '2 мин пешком',
+        address: '10 Hollywood Road, Central', hours: '08:00–23:00',
+        why: 'Бывшая викторианская тюрьма и полиция, реконструированная Herzog & de Meuron. В декабре 2026 там красивая рождественская подсветка, тихие дворы, выставки и коктейль-бары.'
+      },
+      {
+        id: 'vission', num: 3, map: 'main', x: 514, y: 262, color: '#0e7490', corridor: 'food', cat: 'food',
+        name: 'Vission Bakery', walk: '2 мин · у эскалатора',
+        address: 'LG/F, 7 Staunton Street, Central', hours: '07:30–21:00',
+        why: 'Лучшая крафтовая выпечка района прямо под боком: фисташковые круассаны, матча-даниши и тарты. Идеально брать с утра перед прогулкой (приходить до 10:00 без очереди).'
+      },
+      {
+        id: 'peel-cafes', num: 4, map: 'main', x: 424, y: 252, color: '#0e7490', corridor: 'food', cat: 'food',
+        name: 'Fineprint & ужин на Peel St', walk: '2 мин вверх по Peel St',
+        address: '38 Peel Street, Central (и соседние бары)', hours: '06:00–18:00 (кафе) / до 23:00 (бары)',
+        why: 'Отличный утренний спешелти-кофе и рикотта-тосты днём; вечером на тихом верхнем участке Peel/Staunton St — атмосферные камерные винные и японские изакая.'
+      },
+      {
+        id: 'bangbang', num: 5, map: 'main', x: 352, y: 168, color: '#c2410c', corridor: 'poho', cat: 'vintage',
+        name: 'BangBang70s', walk: '3 мин пешком',
+        address: '1/F, 16A Aberdeen Street, Central', hours: '12:30–19:30 (пн-сб)',
+        why: 'Камерный салон на 2-м этаже с фокусом на редких винтажных кожаных сумках 60–80-х (старый Céline, Gucci, Loewe, Ferragamo) и шёлковых платках.'
+      },
+      {
+        id: 'obellery', num: 6, map: 'main', x: 352, y: 242, color: '#c2410c', corridor: 'poho', cat: 'vintage',
+        name: 'PMQ & OBELLERY Jewellery Studio', walk: '3 мин пешком',
+        address: 'Unit H402-H403, Block B, PMQ, 35 Aberdeen St', hours: '13:00–19:30',
+        why: 'Арт-двор бывших полицейских казарм 1951 года с десятками маленьких авторских студий. Внутри OBELLERY — современная скульптурная ювелирка из серебра/золота от независимых художников.'
+      },
+      {
+        id: 'gough', num: 7, map: 'main', x: 365, y: 124, color: '#c2410c', corridor: 'poho', cat: 'fashion',
+        name: 'Gough Street (улочка дизайна и ниши)', walk: '4 мин пешком',
+        address: 'Gough Street, Central', hours: '11:30–19:30',
+        why: 'Одна из самых красивых камерных улиц города: нишевые японские и гонконгские бутики аксессуаров/керамики, парфюмерия, тихие кофейни (NOC, Elephant Grounds).'
+      },
+      {
+        id: 'vintage1961', num: 8, map: 'main', x: 228, y: 186, color: '#c2410c', corridor: 'poho', cat: 'vintage',
+        name: 'Vintage 1961 (у храма Man Mo)', walk: '6 мин по Hollywood Rd',
+        address: 'G/F, 108 Hollywood Road, Sheung Wan', hours: '12:00–19:00',
+        why: 'Крошечная шкатулка с деревянным фасадом в 30 м от храма Ман Мо (1847): редкие вечерние сумки, французская и японская винтажная бижутерия.'
+      },
+      {
+        id: 'select18', num: 9, map: 'main', x: 158, y: 156, color: '#c2410c', corridor: 'poho', cat: 'vintage',
+        name: 'Select 18 (очки и артефакты)', walk: '8 мин пешком',
+        address: 'G/F, 14 Tung Street, Sheung Wan', hours: '12:00–19:00',
+        why: 'Культовая лавка коллекционера Мидо (переехала с Bridges St на Tung St!): стена редких винтажных оправ и очков (Cartier, японский титан 80–90-х), винтажные часы и необычные аксессуары.'
+      },
+      {
+        id: 'halfway', num: 10, map: 'main', x: 185, y: 236, color: '#0e7490', corridor: 'food', cat: 'food',
+        name: 'Halfway Coffee (Upper Lascar Row)', walk: '8 мин пешком',
+        address: '12 Upper Lascar Row, Sheung Wan', hours: '08:00–18:00',
+        why: 'Легендарный кофе в винтажном китайском фарфоре прямо на антикварной пешеходной улочке Cat Street — идеальная пауза посреди винтажного маршрута.'
+      },
+      {
+        id: 'poho-gwee', num: 11, map: 'main', x: 112, y: 260, color: '#0e7490', corridor: 'poho', cat: 'food',
+        name: 'PoHo: Tai Ping Shan St & Gwee Coffee', walk: '9 мин пешком',
+        address: 'Tai Ping Shan Street / Po Hing Fong, Sheung Wan', hours: '09:00–18:00',
+        why: 'Самые «японские» тихие переулки старого Гонконга у сквера Blake Garden: инди-кофейни (Gwee, Brew Bros), маленькие книжные, керамика и тихие лавки локальных дизайнеров.'
+      },
+      {
+        id: 'botanical', num: 12, map: 'main', x: 556, y: 362, color: '#15803d', corridor: 'parks', cat: 'food',
+        name: 'Ботанический сад (HKZBG)', walk: '7 мин вверх пешком',
+        address: 'Albany Road, Central', hours: '06:00–19:00',
+        why: 'Старейший тропический парк Гонконга (1871) с фонтанами, бамбуковой рощей и оранжереей — прямой зелёный переход в Hong Kong Park и на Bowen Road.'
+      },
+
+      // EXCURSION 1: CAUSEWAY BAY & STARSTREET MINI-MAP (x, y on 680x180 SVG)
+      {
+        id: 'kapok', num: 'A', map: 'cwb', x: 88, y: 82, color: '#3f3ab8', corridor: 'cwb', cat: 'fashion',
+        name: 'kapok (Sun Street Flagship)', walk: 'Starstreet · 10 мин такси',
+        address: 'G/F, 8 Sun Street, Wan Chai', hours: '11:00–20:00',
+        why: 'Главный независимый концепт-стор Гонконга в тихом тупике Starstreet: селект японских и французских марок (Porter, Maison Kitsuné, нишевые сумки, ароматы, аксессуары).'
+      },
+      {
+        id: 'ink', num: 'B', map: 'cwb', x: 265, y: 44, color: '#3f3ab8', corridor: 'cwb', cat: 'fashion',
+        name: 'INK Clothing (Авангард)', walk: 'Causeway Bay · 12 мин такси',
+        address: '2B Hyde Park Mansion, 53 Paterson St', hours: '12:00–21:00',
+        why: 'Главный секретный авангард-бутик Гонконга вне ТЦ: Yohji Yamamoto, Comme des Garçons, Guidi, Uma Wang, Paul Harnden, редкая японская и бельгийская мода.'
+      },
+      {
+        id: 'delstore', num: 'C', map: 'cwb', x: 308, y: 44, color: '#3f3ab8', corridor: 'cwb', cat: 'fashion',
+        name: 'DELstore (& Archival)', walk: 'Соседняя дверь с INK',
+        address: 'Shop F, G/F, 51 Paterson St, Causeway Bay', hours: '12:00–20:30',
+        why: 'Топ-селект японских марок уровня Токио: Auralee, Comoli, Visvim, Graphpaper, редкий японский деним, сумки и аксессуары.'
+      },
+      {
+        id: 'okura', num: 'D', map: 'cwb', x: 362, y: 44, color: '#3f3ab8', corridor: 'cwb', cat: 'fashion',
+        name: 'OKURA (Fashion Walk)', walk: '2 мин от INK/DELstore',
+        address: 'Shop A, G/F, 1-3 Cleveland St, Causeway Bay', hours: '11:00–21:00',
+        why: 'Японский концепт-стор (переехал из Sheung Wan сюда!): независимые токийские бренды, индиго-текстиль, сумки, головные уборы и необычные японские подарки.'
+      },
+      {
+        id: 'hideandseek', num: 'E', map: 'cwb', x: 285, y: 128, color: '#3f3ab8', corridor: 'cwb', cat: 'fashion',
+        name: 'Hide & Seek Store', walk: '4 мин от Paterson St',
+        address: '1/F, 11 Pak Sha Road, Causeway Bay', hours: '13:00–20:30',
+        why: 'Спрятан на 2-м этаже старого дома: японское ремесло и сложные силуэты — Kapital, Porter Classic, OrSlow, Needles, редкие аксессуары.'
+      },
+      {
+        id: 'luddite', num: 'F', map: 'cwb', x: 368, y: 128, color: '#3f3ab8', corridor: 'cwb', cat: 'vintage',
+        name: 'Luddite (музейный архив)', walk: '4 мин от Hide & Seek',
+        address: 'G/F, 15A Haven Street, Causeway Bay', hours: '13:00–20:00',
+        why: 'Закрытый мир для ценителей текстиля: архивный японский ремейк боро/сашико, винтажный деним, редкий французский workwear начала XX века и авторские сумки.'
+      },
+
+      // EXCURSION 2: KOWLOON ANIME
+      {
+        id: 'inspoint', num: '🎌', map: 'none', color: '#3f3ab8', corridor: 'anime', cat: 'anime',
+        name: "In's Point (現時點)", walk: '15 мин MTR → Yau Ma Tei Exit A2',
+        address: '530-538 Nathan Road, Yau Ma Tei, Kowloon', hours: '14:00–21:30',
+        why: 'Настоящая коллекционная мекка без туристической мишуры: 2 этажа маленьких витрин с редкими аниме-фигурками, гачапонами, винтажными японскими игрушками и мерчем.'
+      },
+      {
+        id: 'sino', num: '🎌', map: 'none', color: '#3f3ab8', corridor: 'anime', cat: 'anime',
+        name: 'Sino Centre (信和中心)', walk: '5 мин пешком от In\'s Point',
+        address: '582-592 Nathan Road, Mong Kok, Kowloon', hours: '14:00–22:00',
+        why: 'Культовый ретро-лабиринт из 4 этажей: аниме, манга, артбуки, японский винил, редкие фигурки, фотокниги и японская поп-культура.'
+      }
+    ];
+
+    const DAYS = [
+      {
+        id: 'd1', date: 'Вт, 15 дек', title: 'Вечер прилёта · Мягкий вход в Гонконг', badge: 'С 19:30', color: '#1f4e3d',
+        items: [
+          '13:45 вылет EK384 из Бангкока → 17:40 прилёт в HKG → Airport Express + 5 мин такси в Hotel Madera Hollywood (~19:15).',
+          'Выйти на 2 минуты пешком в вечерний рождественский двор Tai Kwun (открыт до 23:00).',
+          'Спокойный ужин в 2–3 минутах от отеля на Peel St / Staunton St или Gough St — и ранний сон.'
+        ]
+      },
+      {
+        id: 'd2', date: 'Ср, 16 дек', title: 'День вокруг отеля · PoHo, винтаж и закат', badge: 'Пешком', color: '#c2410c',
+        items: [
+          'Завтрак в Vission Bakery (2 мин) или кофе в Fineprint → HULA прямо напротив отеля.',
+          'Медленная петля на запад: BangBang70s → PMQ (OBELLERY) → Gough St → Vintage 1961 → Select 18 → Halfway Coffee → улочки PoHo (Tai Ping Shan St, Gwee).',
+          'Ближе к закату (16:30): 15 мин такси на Пик (Lugard Road — ровная тропа с панорамой) ИЛИ спуск пешком на набережную Sai Ying Pun.'
+        ]
+      },
+      {
+        id: 'd3', date: 'Чт, 17 дек', title: 'Вулканическая природа «под Чеджу»', badge: 'Выезд на такси', color: '#0e7490',
+        items: [
+          'По утренней погоде выбрать один из двух главных хитов: High Island East Dam (базальтовые колонны, ~60 мин такси) ИЛИ Cape D\'Aguilar (чёрные утёсы, пещеры, маяк, 35 мин на красном такси до шлагбаума!).',
+          'При выборе Cape D\'Aguilar — обед у моря в Shek O Village (10 мин рядом).',
+          'Вечером возвращение в отель, душ и расслабленный вечер в SoHo / Central.'
+        ]
+      },
+      {
+        id: 'd4', date: 'Пт, 18 дек', title: 'Японские архивы + Tai Hang + (опция) Аниме', badge: 'Мода и культура', color: '#3f3ab8',
+        items: [
+          'Утро в Starstreet Precinct (kapok + кофейни), затем на трамвае или такси в Causeway Bay.',
+          'Японский кластер: INK → DELstore → okura (Fashion Walk) → Hide & Seek → Luddite → прогулка через Victoria Park в тихую «деревеньку» Tai Hang.',
+          'Если есть силы после 14:30: 15 мин на метро в Коулун (In\'s Point + Sino Centre) за аниме и фигурками на 2 часа.'
+        ]
+      },
+      {
+        id: 'd5', date: 'Сб, 19 дек', title: 'Длинный финальный день до EK385 (21:00)', badge: 'До 17:30', color: '#a16207',
+        items: [
+          'Утром до 12:00: Ботанический сад → Hong Kong Park → прогулка по Bowen Road (или спокойные сборы + кофе в PoHo).',
+          '12:00 чек-аут — оставляем чемоданы бесплатно на ресепшене Hotel Madera Hollywood.',
+          '12:00–17:15: финальный шопинг / докупки на Hollywood Rd и обед без спешки.',
+          '17:30 забрать чемоданы → 5 мин такси на Hong Kong Station → Airport Express 24 мин → 18:15 в HKG → 21:00 вылет домой EK385!'
+        ]
+      }
+    ];
+
+    const $ = (s) => document.querySelector(s);
+    const STORAGE_KEY = 'hk_trip_2026_state_v1';
+
+    let saved = { vault: {}, prep: {}, visited: {}, days: {} };
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) saved = Object.assign(saved, JSON.parse(raw));
+    } catch (_) {}
+
+    function persist() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch (_) {}
+    }
+
+    function showToast(msg) {
+      const t = $('#toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+    }
+
+    function mapsUrl(s) {
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.name + ' ' + s.address + ' Hong Kong')}`;
+    }
+
+    // ==================== TAB SWITCHING ====================
+    function openTab(tabId) {
+      ['tabBase', 'tabAround', 'tabNature', 'tabDays'].forEach(id => {
+        $('#' + id).classList.toggle('hidden', id !== tabId);
+      });
+      document.querySelectorAll('.bnav-btn').forEach(btn => {
+        btn.setAttribute('aria-selected', String(btn.dataset.tab === tabId));
+      });
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+    document.querySelectorAll('.bnav-btn').forEach(btn => {
+      btn.addEventListener('click', () => openTab(btn.dataset.tab));
+    });
+
+    // ==================== VAULT & COPY ====================
+    ['vPnr', 'vHotelRef', 'vTkt1', 'vTkt2'].forEach(id => {
+      const el = $('#' + id);
+      el.value = saved.vault[id] || '';
+      el.addEventListener('input', () => {
+        saved.vault[id] = el.value;
+        persist();
+      });
+    });
+
+    document.querySelectorAll('[data-copy]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = $('#' + btn.dataset.copy).value.trim();
+        if (!val) { showToast('Сначала введите номер'); return; }
+        navigator.clipboard?.writeText(val).then(() => showToast('Скопировано: ' + val)).catch(() => showToast('Выделите текст вручную'));
+      });
+    });
+
+    // ==================== ICS CALENDAR EXPORT ====================
+    $('#btnDownloadICS').addEventListener('click', () => {
+      const pnr = saved.vault.vPnr ? `PNR: ${saved.vault.vPnr}\\n` : '';
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//HK Trip Guide//RU',
+        'CALSCALE:GREGORIAN',
+        'BEGIN:VEVENT',
+        'UID:hk-ek384-20261215@hktrip',
+        'DTSTAMP:20261212T060000Z',
+        'DTSTART:20261215T064500Z',
+        'DTEND:20261215T094000Z',
+        'SUMMARY:✈️ Вылет в Гонконг — Emirates EK384 (BKK → HKG)',
+        `DESCRIPTION:${pnr}Вылет BKK 13:45 (UTC+7) -> Прилёт HKG 17:40 (UTC+8). Аэропорт Suvarnabhumi -> HKG Terminal 1.`,
+        'LOCATION:Suvarnabhumi Airport (BKK)',
+        'BEGIN:VALARM',
+        'TRIGGER:-PT3H',
+        'ACTION:DISPLAY',
+        'DESCRIPTION:Выезд в аэропорт BKK на рейс EK384',
+        'END:VALARM',
+        'END:VEVENT',
+        'BEGIN:VEVENT',
+        'UID:hk-hotel-madera-20261215@hktrip',
+        'DTSTAMP:20261212T060000Z',
+        'DTSTART:20261215T070000Z',
+        'DTEND:20261219T040000Z',
+        'SUMMARY:🏨 Hotel Madera Hollywood (53-55 Hollywood Rd)',
+        'DESCRIPTION:Check-in 15 дек с 15:00 · Check-out 19 дек до 12:00. Тел: +852 3913 2888. Адрес таксисту: 中環荷李活道53-55號 木的地酒店',
+        'LOCATION:53-55 Hollywood Road, Central, Hong Kong',
+        'END:VEVENT',
+        'BEGIN:VEVENT',
+        'UID:hk-ek385-20261219@hktrip',
+        'DTSTAMP:20261212T060000Z',
+        'DTSTART:20261219T130000Z',
+        'DTEND:20261219T161500Z',
+        'SUMMARY:✈️ Вылет в Бангкок — Emirates EK385 (HKG → BKK)',
+        `DESCRIPTION:${pnr}Вылет HKG 21:00 (UTC+8) -> Прилёт BKK 23:15 (UTC+7). Забрать чемоданы из отеля в 17:30 -> Airport Express.`,
+        'LOCATION:Hong Kong International Airport Terminal 1',
+        'BEGIN:VALARM',
+        'TRIGGER:-PT3H30M',
+        'ACTION:DISPLAY',
+        'DESCRIPTION:Пора забрать чемоданы из отеля и ехать на Airport Express!',
+        'END:VALARM',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'HongKong_15-19Dec2026.ics';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('Файл .ics готов — откройте в Календаре');
+    });
+
+    // ==================== TAXI DIALOG ====================
+    document.querySelectorAll('[data-taxi]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const d = TAXI_CARDS[btn.dataset.taxi];
+        if (!d) return;
+        $('#taxiZh').innerHTML = d.zh.replace(/\n/g, '<br/>');
+        $('#taxiEn').textContent = d.en;
+        $('#taxiNote').textContent = d.note;
+        $('#taxiDialog').showModal();
+      });
+    });
+    $('#btnCloseTaxi').addEventListener('click', () => $('#taxiDialog').close());
+    $('#taxiDialog').addEventListener('click', (e) => {
+      if (e.target === $('#taxiDialog')) $('#taxiDialog').close();
+    });
+
+    // ==================== CHECKLIST ====================
+    function renderChecklist() {
+      $('#prepChecklist').innerHTML = PREP_ITEMS.map(item => {
+        const done = Boolean(saved.prep[item.id]);
+        return `
+          <label class="check-item ${done ? 'done' : ''}">
+            <input type="checkbox" data-prep="${item.id}" ${done ? 'checked' : ''} />
+            <span>${item.text}</span>
+          </label>
+        `;
+      }).join('');
+      document.querySelectorAll('[data-prep]').forEach(chk => {
+        chk.addEventListener('change', () => {
+          saved.prep[chk.dataset.prep] = chk.checked;
+          persist();
+          renderChecklist();
+        });
+      });
+    }
+
+    // ==================== INTERACTIVE SVG MAPS & SHOPS ====================
+    let activeCorridor = 'all';
+    let activeShopCat = 'all';
+    let activePinId = null;
+
+    function createSvgEl(tag, attrs) {
+      const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+      return el;
+    }
+
+    function selectPin(shopId) {
+      activePinId = shopId;
+      document.querySelectorAll('.svg-pin').forEach(p => {
+        p.classList.toggle('active-pin', p.dataset.pin === shopId);
+      });
+
+      if (shopId === 'hotel') {
+        $('#pinPreview').innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <strong>★ Hotel Madera Hollywood (53-55 Hollywood Rd)</strong>
+            <span class="tag tag-green">Точка старта</span>
+          </div>
+          <div class="small">Направо (2 мин) — эскалатор, Vission Bakery, Tai Kwun и подъём в Ботанический сад. Налево (1–9 мин) — HULA, BangBang70s, PMQ, Gough St и весь PoHo!</div>
+        `;
+        return;
+      }
+
+      const s = SHOPS.find(x => x.id === shopId);
+      if (!s) return;
+      $('#pinPreview').innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <div style="font-weight:800; font-size:14.5px; display:flex; align-items:center; gap:6px;">
+            <span class="pin-num" style="background:${s.color};">${s.num}</span>
+            <span>${s.name}</span>
+          </div>
+          <span class="tag tag-neutral">${s.walk}</span>
+        </div>
+        <div class="small">📍 ${s.address} · 🕒 ${s.hours}</div>
+        <div style="font-size:13px;">${s.why}</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:2px;">
+          <a class="btn btn-primary btn-sm" href="${mapsUrl(s)}" target="_blank" rel="noopener">Открыть в Google Maps ↗</a>
+          <button type="button" class="btn btn-sm" id="btnJumpCard">Показать в списке ↓</button>
+        </div>
+      `;
+      $('#btnJumpCard').addEventListener('click', () => {
+        activeShopCat = 'all';
+        syncShopCatUI();
+        renderShops();
+        const card = document.querySelector(`[data-shop-card="${s.id}"]`);
+        if (card) {
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          card.classList.add('highlighted');
+          setTimeout(() => card.classList.remove('highlighted'), 2200);
+        }
+      });
+    }
+
+    function renderSvgPins() {
+      const mainLayer = $('#svgPinsLayer');
+      mainLayer.innerHTML = '';
+      SHOPS.filter(s => s.map === 'main').forEach(s => {
+        const g = createSvgEl('g', {
+          class: `svg-pin ${activeCorridor !== 'all' && s.corridor !== activeCorridor ? 'dim' : ''} ${activePinId === s.id ? 'active-pin' : ''}`,
+          'data-pin': s.id,
+          transform: `translate(${s.x}, ${s.y})`
+        });
+        const c = createSvgEl('circle', { r: '12', fill: s.color, stroke: '#ffffff', 'stroke-width': '2.4' });
+        const t = createSvgEl('text', { y: '4', 'text-anchor': 'middle', 'font-size': '11', 'font-weight': '800', fill: '#ffffff' });
+        t.textContent = String(s.num);
+        const lbl = createSvgEl('text', { y: '23', 'text-anchor': 'middle', 'font-size': '9', 'font-weight': '700', fill: '#1c1a17' });
+        lbl.textContent = s.name.split('(')[0].split('&')[0].trim().slice(0, 15);
+        g.append(c, t, lbl);
+        g.addEventListener('click', () => selectPin(s.id));
+        mainLayer.appendChild(g);
+      });
+
+      const cwbLayer = $('#svgCwbPinsLayer');
+      cwbLayer.innerHTML = '';
+      SHOPS.filter(s => s.map === 'cwb').forEach(s => {
+        const g = createSvgEl('g', {
+          class: 'svg-pin',
+          'data-pin': s.id,
+          transform: `translate(${s.x}, ${s.y})`
+        });
+        const c = createSvgEl('circle', { r: '11.5', fill: s.color, stroke: '#ffffff', 'stroke-width': '2.2' });
+        const t = createSvgEl('text', { y: '4', 'text-anchor': 'middle', 'font-size': '10.5', 'font-weight': '800', fill: '#ffffff' });
+        t.textContent = String(s.num);
+        const lbl = createSvgEl('text', { y: '22', 'text-anchor': 'middle', 'font-size': '9.5', 'font-weight': '700', fill: '#1c1a17' });
+        lbl.textContent = s.name.split('(')[0].trim();
+        g.append(c, t, lbl);
+        g.addEventListener('click', () => {
+          activeShopCat = 'all';
+          syncShopCatUI();
+          renderShops();
+          const card = document.querySelector(`[data-shop-card="${s.id}"]`);
+          if (card) {
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            card.classList.add('highlighted');
+            setTimeout(() => card.classList.remove('highlighted'), 2200);
+          }
+        });
+        cwbLayer.appendChild(g);
+      });
+
+      // Corridor dimming
+      document.querySelectorAll('.svg-corridor').forEach(el => {
+        el.classList.toggle('dim', activeCorridor !== 'all' && el.dataset.path !== activeCorridor);
+      });
+    }
+
+    document.querySelector('[data-pin="hotel"]').addEventListener('click', () => selectPin('hotel'));
+
+    document.querySelectorAll('#corridorPills .pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCorridor = btn.dataset.corridor;
+        document.querySelectorAll('#corridorPills .pill').forEach(b => b.classList.toggle('active', b === btn));
+        renderSvgPins();
+      });
+    });
+
+    function syncShopCatUI() {
+      document.querySelectorAll('#shopCatPills .pill').forEach(b => {
+        b.classList.toggle('active', b.dataset.cat === activeShopCat);
+      });
+    }
+    document.querySelectorAll('#shopCatPills .pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeShopCat = btn.dataset.cat;
+        syncShopCatUI();
+        renderShops();
+      });
+    });
+
+    function renderShops() {
+      const list = activeShopCat === 'all' ? SHOPS : SHOPS.filter(s => s.cat === activeShopCat);
+      $('#shopsGrid').innerHTML = list.map(s => {
+        const done = Boolean(saved.visited[s.id]);
+        return `
+          <article class="shop-card ${done ? 'visited' : ''}" data-shop-card="${s.id}">
+            <div class="shop-top">
+              <div class="shop-name">
+                <span class="pin-num" style="background:${s.color};">${s.num}</span>
+                <span>${s.name}</span>
+              </div>
+              <span class="tag tag-neutral">${s.walk}</span>
+            </div>
+            <div class="small">📍 ${s.address} · 🕒 ${s.hours}</div>
+            <div style="font-size:12.5px; color:var(--text-muted);">${s.why}</div>
+            <div class="shop-foot">
+              <label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; cursor:pointer; font-weight:600;">
+                <input type="checkbox" data-visited="${s.id}" ${done ? 'checked' : ''} style="width:16px; height:16px; accent-color:var(--accent);" />
+                <span>${done ? 'Были ✓' : 'Отметить'}</span>
+              </label>
+              <a class="btn btn-sm" href="${mapsUrl(s)}" target="_blank" rel="noopener">Карта ↗</a>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      document.querySelectorAll('[data-visited]').forEach(chk => {
+        chk.addEventListener('change', () => {
+          saved.visited[chk.dataset.visited] = chk.checked;
+          persist();
+          renderShops();
+        });
+      });
+    }
+
+    // ==================== DAYS TAB ====================
+    function renderDays() {
+      $('#daysList').innerHTML = DAYS.map(d => `
+        <article class="day-card" style="border-left-color:${d.color};">
+          <div class="day-head">
+            <h3>${d.date} · ${d.title}</h3>
+            <span class="tag tag-neutral">${d.badge}</span>
+          </div>
+          <div class="check-list">
+            ${d.items.map((txt, idx) => {
+              const key = `${d.id}_${idx}`;
+              const done = Boolean(saved.days[key]);
+              return `
+                <label class="check-item ${done ? 'done' : ''}">
+                  <input type="checkbox" data-day="${key}" ${done ? 'checked' : ''} />
+                  <span>${txt}</span>
+                </label>
+              `;
+            }).join('')}
+          </div>
+        </article>
+      `).join('');
+
+      document.querySelectorAll('[data-day]').forEach(chk => {
+        chk.addEventListener('change', () => {
+          saved.days[chk.dataset.day] = chk.checked;
+          persist();
+          renderDays();
+        });
+      });
+    }
+
+    // ==================== THEME & OFFLINE PWA ====================
+    const savedTheme = localStorage.getItem('hk-trip-theme');
+    if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    $('#btnTheme').addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('hk-trip-theme', next);
+    });
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./trip-sw.js').then(() => {
+        $('#offlineBadge').textContent = '✓ Офлайн кэш';
+      }).catch(() => {
+        $('#offlineBadge').textContent = 'Автономный HTML';
+      });
+    }
+
+    // Initial render
+    renderChecklist();
+    renderSvgPins();
+    renderShops();
+    renderDays();
+    selectPin('hula');
+  </script>
+</body>
+</html>
