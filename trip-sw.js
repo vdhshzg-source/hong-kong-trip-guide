@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hk-trip-guide-v1';
+const CACHE_NAME = 'hk-trip-guide-v2';
 const ASSETS = [
   './trip.html',
   './trip-manifest.json'
