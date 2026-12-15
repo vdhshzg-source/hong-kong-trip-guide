@@ -303,6 +303,38 @@
     .day-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
     .day-head h3 { font-size: 15px; font-weight: 800; }
 
+    /* Payments Matrix Table */
+    .pay-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 8px;
+    }
+    table.pay-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      min-width: 440px;
+    }
+    table.pay-table th, table.pay-table td {
+      padding: 8px 9px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.pay-table th {
+      background: var(--surface-alt);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-subtle);
+      font-weight: 700;
+    }
+    table.pay-table tr:last-child td { border-bottom: none; }
+    .pay-ok { color: var(--accent); font-weight: 700; }
+    .pay-warn { color: var(--amber); font-weight: 700; }
+    .pay-no { color: var(--terra); font-weight: 700; }
+
     /* Bottom iPhone Tab Bar */
     .bottom-nav {
       position: fixed;
@@ -310,17 +342,17 @@
       z-index: 60;
       background: var(--surface);
       border-top: 1px solid var(--border);
-      padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+      padding: 6px 6px calc(8px + env(safe-area-inset-bottom));
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 3px;
       box-shadow: 0 -4px 18px rgba(0,0,0,0.06);
     }
     .bnav-btn {
       border: none; background: transparent; color: var(--text-muted);
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-      padding: 5px 4px; border-radius: 10px; cursor: pointer; font-family: inherit;
-      font-size: 11px; font-weight: 600;
+      padding: 5px 2px; border-radius: 10px; cursor: pointer; font-family: inherit;
+      font-size: 10.5px; font-weight: 600;
     }
     .bnav-btn .ico { font-size: 19px; line-height: 1.1; }
     .bnav-btn[aria-selected="true"] {
@@ -820,7 +852,167 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 4: FLEXIBLE 5-DAY RHYTHM ==================== -->
+    <!-- ==================== TAB 4: PAYMENTS & OCTOPUS ==================== -->
+    <section id="tabPay" role="tabpanel" class="hidden">
+      <div class="section">
+        <div class="section-title">
+          <span>Как платить в Гонконге (актуально 2026)</span>
+          <span class="tag tag-green">Коротко и точно</span>
+        </div>
+
+        <!-- GOLDEN FORMULA -->
+        <div class="card" style="border-left:4px solid var(--accent);">
+          <div class="card-head">
+            <div>
+              <h3>💡 Оптимальная связка на 5 дней</h3>
+              <div class="small">Чтобы нигде не встать и не переплатить на комиссиях</div>
+            </div>
+          </div>
+          <div class="steps-list">
+            <div class="step-row">
+              <span class="step-num">1</span>
+              <div><strong>Apple Pay (Visa / Mastercard)</strong> — база для <strong>75% трат</strong>: рестораны, кофейни, бутики (HULA, INK, DELstore, kapok), <strong>Airport Express</strong> (с мая 2026!), <strong>метро MTR</strong> (голубые турникеты), <strong>трамваи</strong> и <strong>Uber</strong>.</div>
+            </div>
+            <div class="step-row">
+              <span class="step-num">2</span>
+              <div><strong>Octopus (в Apple Wallet или пластик)</strong> — ваш «кошелёк мелочи» (~HK$250–350 на человека): <strong>любые турникеты MTR без очереди</strong>, <strong>такси</strong> (с апреля 2026 закон обязал такси принимать безнал, чаще всего именно Octopus!), маршрутки, Star Ferry, 7-Eleven, локальные пекарни и чайные.</div>
+            </div>
+            <div class="step-row">
+              <span class="step-num">3</span>
+              <div><strong>Наличные HKD</strong> — держите запас <strong>HK$1 000–1 500 на двоих</strong>: маленькие винтажные и аниме-лавки (<em>Select 18, In's Point, Sino Centre</em>), старые лапшичные и быстрый расчёт в такси в Сай Кунге / у Cape D'Aguilar.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- QUICK MATRIX -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>📊 Матрица: где чем платить</h3>
+              <div class="small">Проверено по правилам Гонконга на декабрь 2026</div>
+            </div>
+          </div>
+          <div class="pay-table-wrap">
+            <table class="pay-table">
+              <thead>
+                <tr>
+                  <th>Где / за что</th>
+                  <th>Apple Pay (карта)</th>
+                  <th>Octopus</th>
+                  <th>Наличные HKD</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Airport Express</strong></td>
+                  <td class="pay-ok">✓ Да (с мая 2026)</td>
+                  <td class="pay-ok">✓ Да</td>
+                  <td>Касса / автомат</td>
+                </tr>
+                <tr>
+                  <td><strong>Метро MTR</strong></td>
+                  <td class="pay-ok">✓ Голубые турникеты</td>
+                  <td class="pay-ok">✓ Все турникеты</td>
+                  <td>Только билет в автомате</td>
+                </tr>
+                <tr>
+                  <td><strong>Трамвай «Динг-Динг»</strong></td>
+                  <td class="pay-ok">✓ Да (Visa -HK$1 до 31.12)</td>
+                  <td class="pay-ok">✓ Да (HK$3.3)</td>
+                  <td>Точная сумма без сдачи</td>
+                </tr>
+                <tr>
+                  <td><strong>Автобусы и Star Ferry</strong></td>
+                  <td class="pay-ok">✓ Да (почти везде)</td>
+                  <td class="pay-ok">✓ 100% везде</td>
+                  <td>Точная сумма без сдачи</td>
+                </tr>
+                <tr>
+                  <td><strong>Маршрутки (9A в Сай Кунг)</strong></td>
+                  <td class="pay-no">✕ Нет</td>
+                  <td class="pay-ok">✓ Да</td>
+                  <td class="pay-warn">Только без сдачи</td>
+                </tr>
+                <tr>
+                  <td><strong>Красное / зелёное такси</strong></td>
+                  <td class="pay-warn">Не у всех (через Uber — да)</td>
+                  <td class="pay-ok">✓ Почти все (закон 2026)</td>
+                  <td class="pay-ok">✓ Самый быстрый способ</td>
+                </tr>
+                <tr>
+                  <td><strong>Кофейни, рестораны, бутики</strong></td>
+                  <td class="pay-ok">✓ Везде (лучший курс)</td>
+                  <td class="pay-ok">✓ В кофейнях и сетях</td>
+                  <td class="pay-ok">✓ Везде</td>
+                </tr>
+                <tr>
+                  <td><strong>Винтаж / Аниме-лавки</strong></td>
+                  <td class="pay-warn">Часто лимит или +2–3%</td>
+                  <td class="pay-warn">Редко</td>
+                  <td class="pay-ok">✓ Лучше всего</td>
+                </tr>
+                <tr>
+                  <td><strong>7-Eleven, чайные, пекарни</strong></td>
+                  <td class="pay-warn">В чайных часто нет</td>
+                  <td class="pay-ok">✓ 100% везде</td>
+                  <td class="pay-ok">✓ Везде</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- OCTOPUS: NEEDED OR NOT? -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>🐙 Octopus: можно ли без него и как лучше оформить</h3>
+            </div>
+          </div>
+          <p class="muted" style="margin-bottom:8px;">
+            <strong>Можно ли вообще обойтись без Octopus?</strong> В 2026 — <em>технически да</em>, если ездить на MTR через голубые турникеты с Apple Pay, а в такси/мелких лавках платить наличными. <strong>Но с Octopus заметно проще:</strong> не надо искать именно голубой турникет в час пик, не нужно возиться с мелочью в маршрутках/чайных, и в такси с апреля 2026 Octopus принимают почти все водители.
+          </p>
+          <div class="steps-list">
+            <div class="step-row">
+              <span class="step-num">A</span>
+              <div><strong>На iPhone (приложение «Octopus for Tourists»):</strong> выпускаете виртуальную карту прямо в Apple Wallet (депозит HK$50 возвращается при закрытии карты в приложении) и включаете <em>Express Transit</em> — прикладываете телефон даже без Face ID. <strong>Нюанс:</strong> при пополнении иностранной картой через приложение есть скрытая комиссия конвертации (~2–3%), поэтому кладите туда только <strong>HK$250–350</strong> на транспорт/мелочи, а не на шопинг!</div>
+            </div>
+            <div class="step-row">
+              <span class="step-num">B</span>
+              <div><strong>Пластиковый On-Loan Octopus (без комиссии FX):</strong> покупается в зале прилёта аэропорта на стойке MTR (HK$200 = депозит HK$50 + баланс HK$150) и пополняется наличными в любом 7-Eleven. В конце поездки сдаёте на стойке MTR в аэропорту и забираете остаток + депозит.</div>
+            </div>
+          </div>
+          <div class="callout">
+            <strong>Правило для Apple Pay в метро MTR:</strong> на входе и выходе нужно прикладывать <strong>одно и то же устройство</strong> (если вошли iPhone — выходите iPhone, а не физическим пластиком той же карты, иначе спишет максимальный тариф). И каждому пассажиру нужна <strong>своя карта / свой телефон</strong> — вдвоём по одному iPhone пройти нельзя.
+          </div>
+        </div>
+
+        <!-- CASH & EXCHANGE -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>💵 Наличные HKD: где менять и что учесть</h3>
+            </div>
+          </div>
+          <div class="steps-list">
+            <div class="step-row">
+              <span class="step-num">1</span>
+              <div><strong>Сколько брать:</strong> HK$1 000–1 500 (~$130–190) на двоих на 5 дней хватит с запасом (такси в Сай Кунг/Cape D'Aguilar, Select 18, аниме-лавки, мелкие кафе). Крупные купюры HK$1 000 многие таксисты и лавки не берут — просите купюры по <strong>HK$100 и HK$500</strong> (легко разменять в 7-Eleven).</div>
+            </div>
+            <div class="step-row">
+              <span class="step-num">2</span>
+              <div><strong>Как получить лучший курс:</strong> в зале прилёта HKG <strong>не меняйте в обменниках Travelex</strong> (плохой спред ~8–12%) — лучше снять HKD в официальном банкомате <strong>HSBC или Hang Seng</strong> прямо в аэропорту (выбирайте списание <em>«Without conversion / в HKD»</em>!). В городе хороший обмен наличных USD/THB — в лицензированных обменниках в Central (World-Wide House) или Chungking Mansions.</div>
+            </div>
+            <div class="step-row">
+              <span class="step-num">3</span>
+              <div><strong>Чаевые и чеки:</strong> в ресторанах и кафе Гонконга в счёт уже автоматически добавляют <strong>+10% service charge</strong> — дополнительные чаевые оставлять не нужно. В такси принято просто округлять мелочь до HK$1–2.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: FLEXIBLE 5-DAY RHYTHM ==================== -->
     <section id="tabDays" role="tabpanel" class="hidden">
       <div class="section">
         <div class="section-title">
@@ -840,10 +1032,13 @@
       <span class="ico">✈️</span><span>База</span>
     </button>
     <button type="button" class="bnav-btn" role="tab" data-tab="tabAround" aria-selected="false">
-      <span class="ico">🗺</span><span>Вокруг отеля</span>
+      <span class="ico">🗺</span><span>Отель</span>
     </button>
     <button type="button" class="bnav-btn" role="tab" data-tab="tabNature" aria-selected="false">
       <span class="ico">🌋</span><span>Природа</span>
+    </button>
+    <button type="button" class="bnav-btn" role="tab" data-tab="tabPay" aria-selected="false">
+      <span class="ico">💳</span><span>Оплата</span>
     </button>
     <button type="button" class="bnav-btn" role="tab" data-tab="tabDays" aria-selected="false">
       <span class="ico">📅</span><span>5 дней</span>
@@ -1110,7 +1305,7 @@
 
     // ==================== TAB SWITCHING ====================
     function openTab(tabId) {
-      ['tabBase', 'tabAround', 'tabNature', 'tabDays'].forEach(id => {
+      ['tabBase', 'tabAround', 'tabNature', 'tabPay', 'tabDays'].forEach(id => {
         $('#' + id).classList.toggle('hidden', id !== tabId);
       });
       document.querySelectorAll('.bnav-btn').forEach(btn => {
